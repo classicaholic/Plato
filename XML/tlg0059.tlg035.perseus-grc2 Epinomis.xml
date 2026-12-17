@@ -1,0 +1,910 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader xml:lang="eng">
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="grc">Ἐπινομίς</title>
+        <author>Plato</author>
+        <editor>John Burnet</editor>
+        <sponsor>Perseus Project, Tufts University</sponsor>
+        <principal>Gregory Crane</principal>
+        <respStmt>
+          <resp>Prepared under the supervision of</resp>
+          <name>Lisa Cerrato</name>
+          <name>William Merrill</name>
+          <name>Elli Mylonas</name>
+          <name>David Smith</name>
+        </respStmt>
+        <funder n="org:AnnCPB">The Annenberg CPB/Project</funder>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>Trustees of Tufts University</publisher>
+        <pubPlace>Medford, MA</pubPlace>
+        <authority>Perseus Project</authority>
+        <date type="release">1996</date>
+        <availability>
+          <licence target="https://creativecommons.org/licenses/by-sa/4.0/">Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license.</licence>
+          <p>Reuse must credit the Perseus Digital Library in a standard bibliographic format, including a link to <ref target="https://www.perseus.tufts.edu/">https://www.perseus.tufts.edu/</ref>. Each text reused should be individually identified and linked to its source GitHub repository whenever possible, either in its citation or in an accompanying source list. All corrections must be offered to the Perseus Digital Library.</p>
+        </availability>
+      </publicationStmt>
+      <notesStmt>
+        <note anchored="true">Text was scanned at St. Olaf Spring, 1992.</note>
+        <note>Perseus 2.0</note>
+      </notesStmt>
+      <sourceDesc>
+        <biblStruct>
+          <monogr>
+            <author>Plato</author>
+            <title xml:lang="lat">Platonis Opera</title>
+            <editor>John Burnet</editor>
+            <imprint>
+              <pubPlace>Oxford</pubPlace>
+              <publisher>Clarendon Press</publisher>
+              <date>1915</date>
+            </imprint>
+            <biblScope unit="volume">5.2</biblScope>
+          </monogr>
+          <ref target="https://archive.org/details/p2operarecognovitb05platuoft/page/n158/mode/1up">Internet Archive</ref>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <refsDecl n="CTS">
+        <cRefPattern n="section" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
+          <p>This pointer pattern extracts section</p>
+        </cRefPattern>
+      </refsDecl>
+      <!--<refsDecl doctype="TEI.2"> <state unit="text"/> <state unit="section"/> </refsDecl> <refsDecl doctype="TEI.2"> <state unit="text"/> <state unit="page"/> </refsDecl>-->
+      <refsDecl xml:id="CTS">
+        <citeStructure match="/TEI/text/body" use="@xml:base">
+          <citeStructure unit="section" delim=":" match="div/div[@subtype='section']" use="@n"/>
+        </citeStructure>
+      </refsDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="grc">Greek</language>
+        <language ident="eng">English</language>
+      </langUsage>
+      <particDesc>
+        <person>
+          <persName>Κλεινίας Κρής</persName>
+        </person>
+        <person>
+          <persName>Ἀθηναῖος Ξένος</persName>
+        </person>
+        <person>
+          <persName>Μέγιλλος Λακεδαιμόνιος</persName>
+        </person>
+      </particDesc>
+    </profileDesc>
+    <revisionDesc>
+      <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
+            <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
+      <change when="2017-09-25" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
+      <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
+      <change when="1992-07-01" who="WPM">Tagged in conformance with Prose.e dtd.</change>
+    </revisionDesc>
+  </teiHeader>
+
+  <text xml:lang="grc">
+    <body xml:base="urn:cts:greekLit:tlg0059.tlg035.perseus-grc2">
+      <div n="urn:cts:greekLit:tlg0059.tlg035.perseus-grc2" type="edition" xml:lang="grc">
+        <div type="textpart" subtype="section" resp="perseus" n="973">
+          <p><said who="#Κλεινίας"><milestone n="973" unit="page"/><milestone unit="section" resp="Stephanus" n="973a"/><label>ΚΛ.</label>
+          <milestone unit="line" ed="Burnet" n="973a1"/>πρὸς μὲν τὸ τῆς ὁμολογίας ἥκομεν ἅπαντες ὀρθῶς,
+          <milestone unit="line" ed="Burnet" n="973a2"/>ὦ ξένε, τρεῖς ὄντες, ἐγὼ καὶ σὺ καὶ Μέγιλλος ὅδε, τὸ τῆς
+          <milestone unit="line" ed="Burnet" n="973a3"/>φρονήσεως ἐπισκεψόμενοι τίνι ποτὲ χρὴ λόγῳ διεξελθεῖν, ὃ
+          <milestone unit="line" ed="Burnet" n="973a4"/>τὴν ἀνθρωπίνην ἕξιν φαμέν, ὅταν διανοηθῇ, κάλλιστʼ ἔχειν
+          <milestone unit="line" ed="Burnet" n="973a5"/>ποιεῖν πρὸς φρόνησιν ὅσην δυνατὸν ἀνθρώπῳ σχεῖν. τὰ μὲν <milestone unit="section" resp="Stephanus" n="973b"/>
+          <milestone unit="line" ed="Burnet" n="973b1"/>γὰρ ἄλλα, ὥς φαμεν, ἅπαντα διεξήλθομεν ὅσα ἦν περὶ νόμων
+          <milestone unit="line" ed="Burnet" n="973b2"/>θέσιν· ὃ δὲ μέγιστον εὑρεῖν τε καὶ εἰπεῖν, τί ποτε μαθὼν
+          <milestone unit="line" ed="Burnet" n="973b3"/>θνητὸς ἄνθρωπος σοφὸς ἂν εἴη, τοῦτο οὔτε εἴπομεν οὔτε
+          <milestone unit="line" ed="Burnet" n="973b4"/>ηὕρομεν, νῦν τε πειρώμεθα τοῦτο μὴ καταλιπεῖν· σχεδὸν γὰρ
+          <milestone unit="line" ed="Burnet" n="973b5"/>ἀτελὲς ἂν πράξαιμεν οὗ χάριν ἅπαντες ὡρμήσαμεν, ὡς φανερὰ
+          <milestone unit="line" ed="Burnet" n="973b6"/>ποιήσοντες ἐξ ἀρχῆς μέχρι τέλους.</said></p>
+          <p><said who="#Ἀθηναῖος"><label>ΑΘ.</label>
+          <milestone unit="line" ed="Burnet" n="973b7"/>ὦ φίλε Κλεινία, καλῶς μὲν λέγεις, ἄτοπον μὴν
+          <milestone unit="line" ed="Burnet" n="973b8"/>ἀκούσεσθαί σε λόγον οἶμαι, καί τινα τρόπον οὐκ ἄτοπον αὖ. <milestone unit="section" resp="Stephanus" n="973c"/>
+          <milestone unit="line" ed="Burnet" n="973c1"/>πολλοὶ γὰρ δὴ προστυχεῖς τῷ βίῳ γιγνόμενοι τὸν αὐτὸν λόγον
+          <milestone unit="line" ed="Burnet" n="973c2"/>φέρουσιν, ὡς οὐκ ἔσται μακάριον τὸ τῶν ἀνθρώπων γένος οὐδʼ
+          <milestone unit="line" ed="Burnet" n="973c3"/>εὔδαιμον. ἕπου δὴ καὶ σύνιδε ἄν σοι δοκῶ κἀγὼ μετʼ αὐτῶν
+          <milestone unit="line" ed="Burnet" n="973c4"/>καλῶς τοῦ τοιούτου πέρι λέγειν. οὔ φημι εἶναι δυνατὸν ἀνθρώποις
+          <milestone unit="line" ed="Burnet" n="973c5"/>μακαρίοις τε καὶ εὐδαίμοσιν γενέσθαι πλὴν ὀλίγων—
+          <milestone unit="line" ed="Burnet" n="973c6"/>μέχριπερ ἂν ζῶμεν τοῦτο διορίζομαι· καλὴ δὲ ἐλπὶς τελευτήσαντι
+          <milestone unit="line" ed="Burnet" n="973c7"/>τυχεῖν ἁπάντων ὧν ἕνεκά τις προθυμοῖτʼ ἂν ζῶν τε
+          <milestone unit="line" ed="Burnet" n="973c8"/>ὡς κάλλιστʼ ἂν ζῆν κατὰ δύναμιν καὶ τελευτήσας τελευτῆς <milestone unit="section" resp="Stephanus" n="973d"/>
+          <milestone unit="line" ed="Burnet" n="973d1"/>τοιαύτης τυχεῖν—λέγω δʼ οὐδὲν σοφόν, ἀλλʼ ὅπερ ἅπαντες
+          <milestone unit="line" ed="Burnet" n="973d2"/>Ἕλληνές τε καὶ
+          <milestone unit="line" ed="Burnet" n="973d3"/>βάρβαροι γιγνώσκομέν τινα τρόπον, ὡς ἐξ
+          <milestone unit="line" ed="Burnet" n="973d4"/>ἀρχῆς τὸ γενέσθαι χαλεπὸν ἅπαντι ζῴῳ· πρῶτον μὲν τὸ
+          <milestone unit="line" ed="Burnet" n="973d5"/>μετασχεῖν τῆς τῶν κυουμένων ἕξεως, ἔπειτʼ αὖ τὸ γίγνεσθαι,
+          <milestone unit="line" ed="Burnet" n="973d6"/>καὶ ἔτι τὸ τρέφεσθαι καὶ παιδεύεσθαι, διὰ πόνων μυρίων <milestone n="974" unit="page"/><milestone unit="section" resp="Stephanus" n="974a"/>
+          <milestone unit="line" ed="Burnet" n="974a1"/>ταῦτα γίγνεσθαι σύμπαντα, ὥς φαμεν ἅπαντες.</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="974">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> καὶ χρόνος
+          <milestone unit="line" ed="Burnet" n="974a2"/>βραχὺς ἄν τις εἴη πρὸς λογισμὸν μή τοι τῶν μοχθηρῶν, ἀλλʼ
+          <milestone unit="line" ed="Burnet" n="974a3"/>ὃ πᾶς ἂν ὑπολάβοι μέτριον. οὗτος δὲ σχεδὸν ἀναπνοὴν
+          <milestone unit="line" ed="Burnet" n="974a4"/>δοκεῖ ποιεῖν τινα κατὰ μέσον πῃ βίον τὸν ἀνθρώπινον· ταχύ
+          <milestone unit="line" ed="Burnet" n="974a5"/>γε μὴν ἐπιλαβὸν γῆρας ὁντινοῦν ποιήσειʼ ἂν μήποτʼ ἐθελῆσαι
+          <milestone unit="line" ed="Burnet" n="974a6"/>πάλιν ἀναβιῶναι, λογισάμενον τὸν βεβιωμένον ἑαυτῷ βίον,
+          <milestone unit="line" ed="Burnet" n="974a7"/>ὅστις μὴ τυγχάνει παιδικῆς δόξης μεστὸς ὤν. τούτων δὴ τί
+          <milestone unit="line" ed="Burnet" n="974a8"/>ποτέ μοι τεκμήριον; ὅτι πέφυκεν ταύτῃ τὸ νῦν ζητούμενον <milestone unit="section" resp="Stephanus" n="974b"/>
+          <milestone unit="line" ed="Burnet" n="974b1"/>τῷ λόγῳ. ζητοῦμεν δὲ δὴ τίνα τρόπον σοφοὶ γενησόμεθα,
+          <milestone unit="line" ed="Burnet" n="974b2"/>ὡς οὔσης τινὸς ἑκάστοις ταύτης τῆς δυνάμεως· ἡ δὲ φυγῇ
+          <milestone unit="line" ed="Burnet" n="974b3"/>φεύγει τότε ὅταν τις πρός τινα φρόνησιν ἴῃ τῶν λεγομένων
+          <milestone unit="line" ed="Burnet" n="974b4"/>τεχνῶν ἢ φρονήσεων ἤ τινων ἄλλων τοιούτων ὡς οἰόμεθα
+          <milestone unit="line" ed="Burnet" n="974b5"/>ἐπιστημῶν, ὡς ἀξίας τούτων οὐδεμιᾶς οὔσης ἐπίκλησιν
+          <milestone unit="line" ed="Burnet" n="974b6"/>ῥηθῆναι τῆς περὶ ταῦτα σοφίας τἀνθρώπινα, τῆς δὲ ψυχῆς
+          <milestone unit="line" ed="Burnet" n="974b7"/>σφόδρα πεποιθυίας καὶ μαντευομένης ὡς οὔσης αὐτῇ κατά <milestone unit="section" resp="Stephanus" n="974c"/>
+          <milestone unit="line" ed="Burnet" n="974c1"/>τινα φύσιν ταύτης, τίς δέ ἐστιν καὶ πότε καὶ πῶς, οὐ πάνυ
+          <milestone unit="line" ed="Burnet" n="974c2"/>δυναμένης ἐξευρίσκειν. ἆρʼ οὐ τούτῳ σφόδρα προσέοιχʼ
+          <milestone unit="line" ed="Burnet" n="974c3"/>ἡμῶν ἡ περὶ σοφίαν ἀπορία καὶ ζήτησις, πλείων τῆς ἐλπίδος
+          <milestone unit="line" ed="Burnet" n="974c4"/>ἑκάστῳ γιγνομένη τῶν ὅσοι ἐν ἡμῖν δυνατοὶ γίγνονται φρονίμως
+          <milestone unit="line" ed="Burnet" n="974c5"/>αὑτοὺς ἄλλους τε ἐξετάσαι συμφώνως διὰ λόγων
+          <milestone unit="line" ed="Burnet" n="974c6"/>πάντων καὶ πάντῃ λεγομένων; ταῦτα οὐχ οὕτως ἢ ταύτῃ
+          <milestone unit="line" ed="Burnet" n="974c7"/>συμφήσομεν ἔχειν;</said></p>
+          <p><said who="#Κλεινίας"><label>ΚΛ.</label>
+          <milestone unit="line" ed="Burnet" n="974c8"/>συμφήσομεν ἐπʼ ἐλπίδι σοι ἴσως ταῦτʼ, ὦ ξένε, τῇ <milestone unit="section" resp="Stephanus" n="974d"/>
+          <milestone unit="line" ed="Burnet" n="974d1"/>μετὰ σοῦ κατὰ χρόνον ἂν γενομένῃ, δοξάσαι περὶ αὐτῶν εἰς
+          <milestone unit="line" ed="Burnet" n="974d2"/>αὖθις τὸ ἀληθέστατον.</said></p>
+          <p><said who="#Ἀθηναῖος"><label>ΑΘ.</label>
+          <milestone unit="line" ed="Burnet" n="974d3"/>τὰς ἄλλας τοίνυν ὅσαι ἐπιστῆμαι μέν εἰσιν λεγόμεναι,
+          <milestone unit="line" ed="Burnet" n="974d4"/>σοφὸν δὲ οὐκ ἀποτελοῦσιν τὸν λαμβάνοντά τε
+          <milestone unit="line" ed="Burnet" n="974d5"/>αὐτὰς καὶ ἔχοντα, πρῶτον διεξιτέον, ὅπως ταύτας ἐκποδὼν
+          <milestone unit="line" ed="Burnet" n="974d6"/>θέμενοι, πειρώμεθα ἐκείνας ὧν δεόμεθα παραθέσθαι τε καὶ
+          <milestone unit="line" ed="Burnet" n="974d7"/>παραθέμενοι μανθάνειν. <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="974d8"/>πρῶτον μὲν τοίνυν ὧν πρῶτον δεῖ θνητῷ γένει, ἴδωμεν <milestone unit="section" resp="Stephanus" n="974e"/>
+          <milestone unit="line" ed="Burnet" n="974e1"/>ὡς εἰσὶ μὲν ἀναγκαιόταται σχεδὸν ἀληθῶς τε πρῶται, ὁ δὲ
+          <milestone unit="line" ed="Burnet" n="974e2"/>ἐπιστήμων αὐτῶν γιγνόμενος, εἰ καὶ κατʼ ἀρχὰς ἔδοξέν τις
+          <milestone unit="line" ed="Burnet" n="974e3"/>εἶναί ποτε σοφός, οὔκουν νῦν γε οὔτε σοφὸς εἶναι δοξάζεται <milestone n="975" unit="page"/><milestone unit="section" resp="Stephanus" n="975a"/>
+          <milestone unit="line" ed="Burnet" n="975a1"/>ὀνείδη τε ἴσχει μᾶλλον ἀπὸ τῆς τοιαύτης ἐπιστήμης.</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="975">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> ἐροῦμεν
+          <milestone unit="line" ed="Burnet" n="975a2"/>δὴ αἵ τʼ εἰσὶν καὶ ὅτι πᾶς ἀνὴρ αὐτάς, σχεδὸν ὅσοις
+          <milestone unit="line" ed="Burnet" n="975a3"/>ἀγὼν πρόκειται τοῦ δοκεῖν ὡς ἄριστον ἄνδρα συμβῆναι
+          <milestone unit="line" ed="Burnet" n="975a4"/>γενόμενον ἄν, φεύγει διὰ τὰς κτήσεις τῆς φρονήσεώς τε καὶ
+          <milestone unit="line" ed="Burnet" n="975a5"/>ἐπιτηδεύσεως. ἔστω δὴ πρῶτον μὲν ἡ τῆς ἀλληλοφαγίας
+          <milestone unit="line" ed="Burnet" n="975a6"/>τῶν ζῴων ἡμᾶς τῶν μέν, ὡς ὁ μῦθός ἐστιν, τὸ παράπαν
+          <milestone unit="line" ed="Burnet" n="975a7"/>ἀποστήσασα, τῶν δὲ εἰς τὴν νόμιμον ἐδωδὴν καταστήσασα.
+          <milestone unit="line" ed="Burnet" n="975a8"/>ἵλεῳ δʼ ἡμῖν οἱ πρόσθεν εἴησάν τε καὶ εἰσίν—οἵτινες μὲν <milestone unit="section" resp="Stephanus" n="975b"/>
+          <milestone unit="line" ed="Burnet" n="975b1"/>γὰρ <sic>οὖν</sic> ἐλέγομεν, πρῶτοι χαιρέτωσαν—ἡ δʼ οὖν ἀλφίτων
+          <milestone unit="line" ed="Burnet" n="975b2"/>τε καὶ ἀλεύρων ποίησις ἅμα καὶ τροφὴ καλὴ μὲν καὶ ἀγαθή,
+          <milestone unit="line" ed="Burnet" n="975b3"/>σοφὸν δὲ ἄνδρα τελέως οὐκ ἐθελήσει ποτὲ ἀπεργάσασθαι·
+          <milestone unit="line" ed="Burnet" n="975b4"/>τοῦτο γὰρ αὐτό, ἡ τῆς ποιήσεως ἐπίκλησις, τῶν ποιουμένων
+          <milestone unit="line" ed="Burnet" n="975b5"/>αὐτῶν δυσχέρειαν ἀπεργάζοιτʼ ἄν. σχεδὸν δʼ οὐδὲ χώρας
+          <milestone unit="line" ed="Burnet" n="975b6"/>συμπάσης γεωργία· οὐ γὰρ τέχνῃ ἀλλὰ φύσει κατὰ θεὸν
+          <milestone unit="line" ed="Burnet" n="975b7"/>πάντες φαινόμεθα γῆν μετακεχειρίσθαι. καὶ μὴν οὐδʼ ἡ
+          <milestone unit="line" ed="Burnet" n="975b8"/>τῶν οἰκήσεών γε συνυφὴ καὶ σύμπασα οἰκοδομία καὶ σκευῶν <milestone unit="section" resp="Stephanus" n="975c"/>
+          <milestone unit="line" ed="Burnet" n="975c1"/>πάντων ἀπεργαστική, χαλκεία τε καὶ ἡ τῶν τεκτονικῶν καὶ
+          <milestone unit="line" ed="Burnet" n="975c2"/>πλαστικῶν καὶ πλεκτικῶν καὶ ἔτι συμπάντων ὀργάνων
+          <milestone unit="line" ed="Burnet" n="975c3"/>παρασκευή, δήμῳ τὸ πρόσφορον ἔχουσα, ἀλλʼ οὐκ ἐπʼ ἀρετῇ
+          <milestone unit="line" ed="Burnet" n="975c4"/>λεγομένη. καὶ μὴν οὐδʼ ἡ σύμπασα θηρευτική, πολλή περ
+          <milestone unit="line" ed="Burnet" n="975c5"/>καὶ τεχνικὴ γεγονυῖα, τό γε μεγαλοπρεπὲς σὺν τῷ σοφῷ οὐκ
+          <milestone unit="line" ed="Burnet" n="975c6"/>ἀποδίδωσιν. οὐ μὴν οὐδὲ μαντική γε οὐδʼ ἑρμηνευτικὴ τὸ
+          <milestone unit="line" ed="Burnet" n="975c7"/>παράπαν· τὸ λεγόμενον γὰρ οἶδεν μόνον, εἰ δʼ ἀληθές, οὐκ
+          <milestone unit="line" ed="Burnet" n="975c8"/>ἔμαθεν. <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="975c9"/>ὅτε δὴ τὴν τῶν ἀναγκαίων ὁρῶμεν κτῆσιν διὰ τέχνης μὲν <milestone unit="section" resp="Stephanus" n="975d"/>
+          <milestone unit="line" ed="Burnet" n="975d1"/>ἀπεργαζομένην, τούτων δὲ οὐδεμίαν οὐδένα σοφὸν ποιοῦσαν,
+          <milestone unit="line" ed="Burnet" n="975d2"/>τό γε μετὰ τοῦτο παιδιά τις ἂν λείποιτο, μιμητικὴ μὲν τὸ
+          <milestone unit="line" ed="Burnet" n="975d3"/>πλεῖστον ἀλλʼ οὐδαμῇ σπουδαία. πολλοῖς μὲν γὰρ ὀργάνοις
+          <milestone unit="line" ed="Burnet" n="975d4"/>μιμοῦνται, πολλοῖς δʼ αὐτῶν τῶν σωμάτων οὐ πάντως
+          <milestone unit="line" ed="Burnet" n="975d5"/>εὐσχήμοσι μιμήμασιν, τά τε κατὰ λόγους καὶ μοῦσαν πᾶσαν,
+          <milestone unit="line" ed="Burnet" n="975d6"/>καὶ ὅσων γραφικὴ μήτηρ, πολλῶν καὶ παντοίων ποικιλμάτων
+          <milestone unit="line" ed="Burnet" n="975d7"/>ἀποτελουμένων ἐν πολλοῖς ὑγροῖς καὶ ξηροῖς γένεσιν· ὧν
+          <milestone unit="line" ed="Burnet" n="975d8"/>σοφὸν οὐδένα εἰς οὐδὲν σπουδῇ τῇ μεγίστῃ δημιουργοῦντα ἡ
+          <milestone unit="line" ed="Burnet" n="975d9"/>μιμητικὴ παρέχεται. <milestone unit="section" resp="Stephanus" n="975e"/> <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="975e1"/>πάντων δʼ ἐξειργασμένων τὸ λοιπὸν βοήθεια γίγνοιτʼ ἂν
+          <milestone unit="line" ed="Burnet" n="975e2"/>μυρία μυρίοις, ἡ μὲν μεγίστη τε καὶ εἰς πλεῖστα πολεμικὴ
+          <milestone unit="line" ed="Burnet" n="975e3"/>κληθεῖσα, στρατηγικὴ τέχνη, εὐδοκιμωτάτη πρὸς χρείαν, εὐτυχίας
+          <milestone unit="line" ed="Burnet" n="975e4"/>πλείστης δεομένη, μᾶλλον δὲ ἀνδρείᾳ κατὰ φύσιν ἢ <milestone n="976" unit="page"/><milestone unit="section" resp="Stephanus" n="976a"/>
+          <milestone unit="line" ed="Burnet" n="976a1"/>σοφίᾳ δεδομένη.</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="976">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> ἣν δὲ καλοῦσι μὲν ἰατρικήν, βοήθεια δέ
+          <milestone unit="line" ed="Burnet" n="976a2"/>που καὶ αὕτη σχεδὸν ὅσων ὧραι ψύχει καὶ καύματι ἀκαίρῳ
+          <milestone unit="line" ed="Burnet" n="976a3"/>καὶ πᾶσι τοῖς τοιούτοις ληίζονται τὴν τῶν ζῴων φύσιν.
+          <milestone unit="line" ed="Burnet" n="976a4"/>εὐδόκιμον δὲ οὐδὲν τούτων εἰς σοφίαν τὴν ἀληθεστάτην·
+          <milestone unit="line" ed="Burnet" n="976a5"/>ἄμετρα γὰρ δόξαις φορεῖται τοπαζόμενα. βοηθοὺς δέ που
+          <milestone unit="line" ed="Burnet" n="976a6"/>καὶ τοὺς κυβερνήτας ἅμα καὶ τοὺς ναύτας ἐροῦμεν, καὶ τούτων
+          <milestone unit="line" ed="Burnet" n="976a7"/>ἄνδρα σοφὸν μηδένα τις ἡμᾶς παραμυθούμενος ἐξ
+          <milestone unit="line" ed="Burnet" n="976a8"/>ἁπάντων διαγγελλέτω· οὐ γὰρ ἂν εἰδείη τις πνεύματος ὀργὴν <milestone unit="section" resp="Stephanus" n="976b"/>
+          <milestone unit="line" ed="Burnet" n="976b1"/>οὐδὲ φιλίαν, ὃ προσφιλὲς ἁπάσῃ κυβερνητικῇ. καὶ μὴν
+          <milestone unit="line" ed="Burnet" n="976b2"/>οὐδʼ ὁπόσοι βοηθοὶ δίκαις ἐν τῇ τοῦ λέγειν ῥώμῃ φασὶ
+          <milestone unit="line" ed="Burnet" n="976b3"/>γίγνεσθαι, μνήμῃ καὶ τριβῇ δόξης ἤθεσιν προσέχοντες τὸν
+          <milestone unit="line" ed="Burnet" n="976b4"/>νοῦν, ἀληθείας δὲ τῶν ὄντως δικαίων ἐκτὸς παρεσφαλμένοι. <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="976b5"/>λοιπὴ δʼ ἔτι πρὸς δόξαν σοφίας ἐστίν τις ἄτοπος δύναμις,
+          <milestone unit="line" ed="Burnet" n="976b6"/>ἣν φύσιν ἂν οἱ πολλοὶ μᾶλλον ἢ σοφίαν ὀνομάσειαν, τότε
+          <milestone unit="line" ed="Burnet" n="976b7"/>ὅταν τινά τις συννοῇ ῥᾳδίως μὲν ὅτιπερ ἂν μανθάνῃ μανθάνοντα, <milestone unit="section" resp="Stephanus" n="976c"/>
+          <milestone unit="line" ed="Burnet" n="976c1"/>μάλα δὲ πολλὰ καὶ ἀσφαλῶς μνημονεύοντα, ὅταν
+          <milestone unit="line" ed="Burnet" n="976c2"/>τε τὸ πρόσφορον ἑκάστῳ διαμνημονεύῃ τις, ὅτι γιγνόμενον
+          <milestone unit="line" ed="Burnet" n="976c3"/>ἂν πρέποι, τοῦτο δὲ ταχὺ δρᾷ· ταῦτα γὰρ ἅπαντα οἱ μὲν
+          <milestone unit="line" ed="Burnet" n="976c4"/>φύσιν, οἱ δὲ σοφίαν, οἱ δὲ ἀγχίνοιαν θήσουσιν φύσεως,
+          <milestone unit="line" ed="Burnet" n="976c5"/>σοφὸν δὲ ὄντως οὐδενὶ τούτων οὐδεὶς τῶν ἐμφρόνων ἐθελήσει
+          <milestone unit="line" ed="Burnet" n="976c6"/>ποτὲ καλεῖν. <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="976c7"/>ἀλλὰ μὴν δεῖ φανῆναί γέ τινα ἐπιστήμην ἣν ἔχων
+          <milestone unit="line" ed="Burnet" n="976c8"/>σοφὸς γίγνοιτʼ ἂν ὁ σοφὸς ὄντως ὢν καὶ μὴ μόνον δοξαζόμενος.
+          <milestone unit="line" ed="Burnet" n="976c9"/>ἴδωμεν δή. χαλεπῷ μὲν γὰρ λόγῳ παντάπασιν <milestone unit="section" resp="Stephanus" n="976d"/>
+          <milestone unit="line" ed="Burnet" n="976d1"/>ἐπιχειροῦμεν, ἑτέραν πάρεξ τῶν εἰρημένων εὑρεῖν, ἣ σοφία
+          <milestone unit="line" ed="Burnet" n="976d2"/>μὲν λέγοιτʼ ἂν ὄντως τε καὶ εἰκότως, ὁ δὲ λαβὼν οὔτε
+          <milestone unit="line" ed="Burnet" n="976d3"/>βάναυσος οὔτʼ ἠλίθιος ἔσται, σοφὸς δὲ καὶ ἀγαθὸς διʼ αὐτὴν
+          <milestone unit="line" ed="Burnet" n="976d4"/>πολίτης τε καὶ ἄρχων καὶ ἀρχόμενος ἐνδίκως ἔσται πόλεως
+          <milestone unit="line" ed="Burnet" n="976d5"/>ἅμα καὶ ἐμμελής. κατίδωμεν δὴ ταύτην πρώτην, τίς ποτʼ
+          <milestone unit="line" ed="Burnet" n="976d6"/>ἐκ τῆς ἀνθρωπίνης φύσεως ἐπιστήμη μία διεξελθοῦσα ἢ μὴ
+          <milestone unit="line" ed="Burnet" n="976d7"/>παραγενομένη τῶν νῦν παρουσῶν ἀνοητότατον ἂν καὶ ἀφρονέστατον
+          <milestone unit="line" ed="Burnet" n="976d8"/>παράσχοιτο ζῷον τὸ τῶν ἀνθρώπων. οὐ δὴ <milestone unit="section" resp="Stephanus" n="976e"/>
+          <milestone unit="line" ed="Burnet" n="976e1"/>τοῦτό γε πάνυ χαλεπὸν τὸ κατιδεῖν. μία γὰρ ὡς εἰπεῖν
+          <milestone unit="line" ed="Burnet" n="976e2"/>πρὸς μίαν ἡ τὸν ἀριθμὸν δοῦσα παντὶ τῷ θνητῷ γένει τοῦτʼ
+          <milestone unit="line" ed="Burnet" n="976e3"/>ἂν δράσειεν· θεὸν δʼ αὐτὸν μᾶλλον ἤ τινα τύχην ἡγοῦμαι
+          <milestone unit="line" ed="Burnet" n="976e4"/>δόντα ἡμῖν σῴζειν ἡμᾶς.</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="977">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> ὃν δὲ θεὸν ἡγοῦμαι, φράζειν χρή,
+          <milestone unit="line" ed="Burnet" n="976e5"/>καίπερ ἄτοπον ὄντα, καί πως οὐκ ἄτοπον αὖ· πῶς γὰρ τὸ <milestone n="977" unit="page"/><milestone unit="section" resp="Stephanus" n="977a"/>
+          <milestone unit="line" ed="Burnet" n="977a1"/>ἀγαθῶν αἴτιον ἡμῖν συμπάντων οὐ καὶ τοῦ πολὺ μεγίστου,
+          <milestone unit="line" ed="Burnet" n="977a2"/>τῆς φρονήσεως, αἴτιον ἡγεῖσθαι δεῖ γεγονέναι; τίνα δὴ καὶ
+          <milestone unit="line" ed="Burnet" n="977a3"/>σεμνύνων ποτὲ λέγω θεόν, ὦ Μέγιλλέ τε καὶ Κλεινία;
+          <milestone unit="line" ed="Burnet" n="977a4"/>σχεδὸν Οὐρανόν, ὃν καὶ δικαιότατον, ὡς σύμπαντες ἄλλοι
+          <milestone unit="line" ed="Burnet" n="977a5"/>δαίμονες ἅμα καὶ θεοί, τιμᾶν τε καὶ εὔχεσθαι διαφερόντως
+          <milestone unit="line" ed="Burnet" n="977a6"/>αὐτῷ. τὸ δὲ καὶ τῶν ἄλλων αἴτιον ἀγαθῶν πάντων ἡμῖν
+          <milestone unit="line" ed="Burnet" n="977a7"/>αὐτὸν γεγονέναι πάντες ἂν ὁμολογοῖμεν· δοῦναι δὲ ἅμα καὶ
+          <milestone unit="line" ed="Burnet" n="977a8"/>ἀριθμὸν ἡμεῖς γε ὄντως αὐτόν φαμεν, ἔτι δὲ καὶ δώσειν, ἐάν <milestone unit="section" resp="Stephanus" n="977b"/>
+          <milestone unit="line" ed="Burnet" n="977b1"/>τις θέλῃ συνακολουθεῖν. ἐὰν γὰρ ἴῃ τις ἐπὶ θεωρίαν ὀρθὴν
+          <milestone unit="line" ed="Burnet" n="977b2"/>τὴν τοῦδε, εἴτε κόσμον εἴτε ὄλυμπον εἴτε οὐρανὸν ἐν ἡδονῇ
+          <milestone unit="line" ed="Burnet" n="977b3"/>τῳ λέγειν, λεγέτω μέν, ἀκολουθείτω δὲ ὅπῃ ποικίλλων αὑτὸν
+          <milestone unit="line" ed="Burnet" n="977b4"/>καὶ τὰ ἐν αὑτῷ στρέφων ἄστρα πάσας διεξόδους ὥρας τε καὶ
+          <milestone unit="line" ed="Burnet" n="977b5"/>τροφὴν πᾶσιν παρέχεται. καὶ τὴν ἄλλην δὲ οὖν φρόνησιν,
+          <milestone unit="line" ed="Burnet" n="977b6"/>ὡς φαῖμεν ἄν, σὺν ἀριθμῷ παντί, καὶ τἆλλʼ ἀγαθά· τοῦτο
+          <milestone unit="line" ed="Burnet" n="977b7"/>δὲ μέγιστον, ἐάν τις τὴν ἀριθμῶν αὐτοῦ δόσιν δεξάμενος
+          <milestone unit="line" ed="Burnet" n="977b8"/>ἐπεξέλθῃ πᾶσαν τὴν περίοδον. <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="977b9"/>ἔτι δὲ σμικρὸν ἐπανελθόντες πως τοῖς λόγοις ἀναμνησθῶμεν <milestone unit="section" resp="Stephanus" n="977c"/>
+          <milestone unit="line" ed="Burnet" n="977c1"/>ὅτι καὶ μάλʼ ὀρθῶς ἐνοήσαμεν ὡς, εἴπερ ἀριθμὸν ἐκ
+          <milestone unit="line" ed="Burnet" n="977c2"/>τῆς ἀνθρωπίνης φύσεως ἐξέλοιμεν, οὐκ ἄν ποτέ τι φρόνιμοι
+          <milestone unit="line" ed="Burnet" n="977c3"/>γενοίμεθα. οὐ γὰρ ἂν ἔτι ποτὲ ψυχὴ τούτου τοῦ ζῴου πᾶσαν
+          <milestone unit="line" ed="Burnet" n="977c4"/>ἀρετὴν λάβοι σχεδόν, ὅτου λόγος ἀπείη· ζῷον δὲ ὅτι μὴ
+          <milestone unit="line" ed="Burnet" n="977c5"/>γιγνώσκοι δύο καὶ τρία μηδὲ περιττὸν μηδὲ ἄρτιον, ἀγνοοῖ
+          <milestone unit="line" ed="Burnet" n="977c6"/>δὲ τὸ παράπαν ἀριθμόν, οὐκ ἄν ποτε διδόναι λόγον ἔχοι περὶ
+          <milestone unit="line" ed="Burnet" n="977c7"/>ὧν αἰσθήσεις καὶ μνήμας <del>ἔχοι</del> μόνον εἴη κεκτημένον, τὴν <milestone unit="section" resp="Stephanus" n="977d"/>
+          <milestone unit="line" ed="Burnet" n="977d1"/>δὲ ἄλλην ἀρετήν, ἀνδρείαν καὶ σωφροσύνην, οὐδὲν ἀποκωλύει.
+          <milestone unit="line" ed="Burnet" n="977d2"/>στερόμενος δὲ ἀληθοῦς λόγου σοφὸς οὐκ ἄν ποτε γένοιτο,
+          <milestone unit="line" ed="Burnet" n="977d3"/>ὅτῳ δὲ σοφία μὴ προσείη, πάσης ἀρετῆς τὸ μέγιστον μέρος,
+          <milestone unit="line" ed="Burnet" n="977d4"/>οὐκ ἂν ἔτι τελέως ἀγαθὸς γενόμενος εὐδαίμων ποτὲ γένοιτο.
+          <milestone unit="line" ed="Burnet" n="977d5"/>οὕτως ἀριθμὸν μὲν ἀνάγκη πᾶσα ὑποτίθεσθαι· διότι δὲ τοῦτο
+          <milestone unit="line" ed="Burnet" n="977d6"/>ἀνάγκη, λόγος ἔτι πλείων πάντων γίγνοιτʼ ἂν τῶν εἰρημένων.
+          <milestone unit="line" ed="Burnet" n="977d7"/>ἀλλὰ καὶ ὁ νῦν ὀρθῶς ῥηθήσεται, ὅτι καὶ τὰ τῶν ἄλλων
+          <milestone unit="line" ed="Burnet" n="977d8"/>τεχνῶν λεγόμενα, ἃ νυνδὴ διήλθομεν ἐῶντες εἶναι πάσας τὰς <milestone unit="section" resp="Stephanus" n="977e"/>
+          <milestone unit="line" ed="Burnet" n="977e1"/>τέχνας, οὐδὲ τούτων ἓν οὐδὲν μένει, πάντα δʼ ἀπολείπεται
+          <milestone unit="line" ed="Burnet" n="977e2"/>τὸ παράπαν, ὅταν ἀριθμητικήν τις ἀνέλῃ.</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="978">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="977e3"/>δόξειε δʼ ἂν ἴσως τις βραχέων ἕνεκα ἀριθμοῦ δεῖσθαι τὸ
+          <milestone unit="line" ed="Burnet" n="977e4"/>τῶν ἀνθρώπων γένος, εἰς τὰς τέχνας ἀποβλέψας—καίτοι μέγα
+          <milestone unit="line" ed="Burnet" n="977e5"/>μὲν καὶ τοῦτο—εἰ δέ τις ἴδοι τὸ θεῖον τῆς γενέσεως καὶ τὸ
+          <milestone unit="line" ed="Burnet" n="977e6"/>θνητόν, ἐν ᾧ καὶ τὸ θεοσεβὲς γνωρισθήσεται καὶ ὁ ἀριθμὸς <milestone n="978" unit="page"/><milestone unit="section" resp="Stephanus" n="978a"/>
+          <milestone unit="line" ed="Burnet" n="978a1"/>ὄντως, οὐκ ἂν ἔτι πᾶς ἄν τις γνοίη σύμπαντα ἀριθμὸν ὅσης
+          <milestone unit="line" ed="Burnet" n="978a2"/>ἡμῖν δυνάμεως αἴτιος ἂν εἴη συγγιγνόμενος—ἐπεὶ καὶ τὰ κατὰ
+          <milestone unit="line" ed="Burnet" n="978a3"/>μουσικὴν πᾶσαν διαριθμουμένων κινήσεώς τε καὶ φθόγγων
+          <milestone unit="line" ed="Burnet" n="978a4"/>δῆλον ὅτι δεῖ—καὶ τὸ μέγιστον, ἀγαθῶν ὡς πάντων αἴτιον,
+          <milestone unit="line" ed="Burnet" n="978a5"/>ὅτι δὲ κακῶν οὐδενός, εὖ τοῦτο γνωστέον, ὃ καὶ τάχα γένοιτʼ
+          <milestone unit="line" ed="Burnet" n="978a6"/>ἄν. ἀλλʼ ἡ σχεδὸν ἀλόγιστός τε καὶ ἄτακτος ἀσχήμων τε
+          <milestone unit="line" ed="Burnet" n="978a7"/>καὶ ἄρρυθμος ἀνάρμοστός τε φορά, καὶ πάνθʼ ὁπόσα κακοῦ <milestone unit="section" resp="Stephanus" n="978b"/>
+          <milestone unit="line" ed="Burnet" n="978b1"/>κεκοινώνηκέν τινος, ἐπιλέλειπται παντὸς ἀριθμοῦ, καὶ δεῖ
+          <milestone unit="line" ed="Burnet" n="978b2"/>τοῦθʼ οὕτω διανοεῖσθαι τὸν μέλλοντα εὐδαίμονα τελευτήσειν·
+          <milestone unit="line" ed="Burnet" n="978b3"/>καὶ τό γε δὴ δίκαιόν τε καὶ ἀγαθὸν καὶ καλὸν καὶ πάντα
+          <milestone unit="line" ed="Burnet" n="978b4"/>τὰ τοιαῦτα οὐδείς ποτε μὴ γιγνώσκων, ἀληθοῦς δόξης ἐπιλαβόμενος,
+          <milestone unit="line" ed="Burnet" n="978b5"/>διαριθμήσεται πρὸς τὸ ἑαυτόν τε καὶ ἕτερον πεῖσαι
+          <milestone unit="line" ed="Burnet" n="978b6"/>τὸ παράπαν. <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="978b7"/>ἴωμεν δὴ σκεψόμενοι πρὸς τοῦτʼ αὐτό, πῶς ἐμάθομεν
+          <milestone unit="line" ed="Burnet" n="978b8"/>ἀριθμεῖν. φέρε· τὸ γὰρ ἓν δὴ καὶ δύο γέγονε πόθεν ἡμῖν <milestone unit="section" resp="Stephanus" n="978c"/>
+          <milestone unit="line" ed="Burnet" n="978c1"/>ὥστʼ ἐννοῆσαι, φύσιν ταύτην ἔχουσιν ἐκ τοῦ παντὸς πρὸς
+          <milestone unit="line" ed="Burnet" n="978c2"/>τὸ δυνατοὺς ἐννοεῖν εἶναι; πολλοῖς δὲ ἄλλοις αὖ τῶν ζῴων
+          <milestone unit="line" ed="Burnet" n="978c3"/>οὐδʼ εἰς αὐτὸ τοῦθʼ ἡ φύσις παραγέγονεν, ὥστε μαθεῖν δυνατοῖς
+          <milestone unit="line" ed="Burnet" n="978c4"/>εἶναι παρὰ τοῦ πατρὸς ἀριθμεῖν, παρὰ δʼ ἡμῖν τοῦτʼ
+          <milestone unit="line" ed="Burnet" n="978c5"/>αὐτὸ πρῶτον ἐνῴκισεν ὁ θεός, ὥστε ἱκανοῖς εἶναι δεικνύμενον
+          <milestone unit="line" ed="Burnet" n="978c6"/>συννοεῖν, ἔπειτʼ ἔδειξεν καὶ δείκνυσιν· ὧν τί κάλλιον
+          <milestone unit="line" ed="Burnet" n="978c7"/>ἓν ἑνὸς ἄν τις θεάσαιτο πλὴν τὸ τῆς ἡμέρας γένος, εἶτα εἰς τὸ
+          <milestone unit="line" ed="Burnet" n="978c8"/>τῆς νυκτὸς ἔλθοι μέρος ἔχων ὄψιν, ὅθεν ἕτερον πᾶν αὐτῷ <milestone unit="section" resp="Stephanus" n="978d"/>
+          <milestone unit="line" ed="Burnet" n="978d1"/>φαίνοιτʼ ἄν; καὶ ἑλίττων δὴ ταῦτα αὐτὰ ὅταν μὴ παύηται
+          <milestone unit="line" ed="Burnet" n="978d2"/>πολλὰς μὲν νύκτας, πολλὰς δὲ ἡμέρας <del>ἃς</del> οὐρανός, οὐδέποτε
+          <milestone unit="line" ed="Burnet" n="978d3"/>παύεται διδάσκων ἀνθρώπους ἕν τε καὶ δύο, πρὶν ἂν καὶ ὁ
+          <milestone unit="line" ed="Burnet" n="978d4"/>δυσμαθέστατος ἱκανῶς μάθῃ ἀριθμεῖν· ὡς γὰρ καὶ τρία καὶ
+          <milestone unit="line" ed="Burnet" n="978d5"/>τέτταρα καὶ πολλά, ἕκαστος ἡμῶν ἐπινοήσειεν ἂν ὁρῶν ταῦτα.
+          <milestone unit="line" ed="Burnet" n="978d6"/>καὶ ἐκ τούτων ἓν ἐποίησεν τὴν σελήνην ὁ θεὸς ἀπεργασάμενος,
+          <milestone unit="line" ed="Burnet" n="978d7"/>ἣ τοτὲ μὲν μείζων φαινομένη, τοτὲ δʼ ἐλάττων, διεξῆλθεν <milestone unit="section" resp="Stephanus" n="978e"/>
+          <milestone unit="line" ed="Burnet" n="978e1"/>ἄλλην ἀεὶ φαίνουσα ἡμέραν, μέχρι πεντεκαίδεκα ἡμερῶν καὶ
+          <milestone unit="line" ed="Burnet" n="978e2"/>νυκτῶν· αὕτη δʼ ἔστιν περίοδος, εἰ βούλεταί τις τὸν κύκλον
+          <milestone unit="line" ed="Burnet" n="978e3"/>ἕνα ὅλον εἰς ἓν τιθέναι, ὥστε ὡς ἔπος εἰπεῖν καὶ τὸ δυσμαθέστατον
+          <milestone unit="line" ed="Burnet" n="978e4"/>ἂν μαθεῖν ζῷον, οἷς παρέδωκεν φύσιν ὁ θεὸς τοῦ
+          <milestone unit="line" ed="Burnet" n="978e5"/>δυνατοῖς εἶναι μανθάνειν.</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="979">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> καὶ μέχρι μὲν τούτων τε καὶ ἐν
+          <milestone unit="line" ed="Burnet" n="978e6"/>τούτοις σύμπαν τὸ δυνατὸν τῶν ζῴων μάλα ἀριθμητικὸν <milestone n="979" unit="page"/><milestone unit="section" resp="Stephanus" n="979a"/>
+          <milestone unit="line" ed="Burnet" n="979a1"/>γέγονε, τὸ καθʼ ἓν αὐτὸ σκοποῦν· τὸ δὲ πρὸς ἄλληλα
+          <milestone unit="line" ed="Burnet" n="979a2"/>πάντα ἀριθμὸν ἀεὶ λογίζεσθαι, δοκῶ μὲν μείζονος ἕνεκα, καὶ
+          <milestone unit="line" ed="Burnet" n="979a3"/>τούτου δὲ σελήνην, καθάπερ εἴπομεν, αὐξανομένην καὶ
+          <milestone unit="line" ed="Burnet" n="979a4"/>φθίνουσαν ἐμποιήσας, μῆνας πρὸς τὸν ἐνιαυτὸν συνεστήσατο,
+          <milestone unit="line" ed="Burnet" n="979a5"/>καὶ πάντα ἀριθμὸν πρὸς ἀριθμὸν ἤρξατο συνορᾶν εὐδαίμονι
+          <milestone unit="line" ed="Burnet" n="979a6"/>τύχῃ. διὰ δὲ ταῦθʼ ἡμῖν καρποί τε καὶ ἐγκύμων ἡ γῆ γέγονεν,
+          <milestone unit="line" ed="Burnet" n="979a7"/>ὥστʼ εἶναι τροφὴν πᾶσι τοῖς ζῴοις, ἀνέμων τε καὶ
+          <milestone unit="line" ed="Burnet" n="979a8"/>ὑετῶν γιγνομένων οὐκ ἐξαισίων οὐδὲ ἀμέτρων· ἀλλʼ εἴ τι <milestone unit="section" resp="Stephanus" n="979b"/>
+          <milestone unit="line" ed="Burnet" n="979b1"/>παρὰ ταῦτα γίγνεται πρὸς τὸ φλαῦρον, οὐ τὴν θείαν ἀλλὰ
+          <milestone unit="line" ed="Burnet" n="979b2"/>τὴν ἀνθρωπίνην αἰτιᾶσθαι χρὴ φύσιν, οὐκ ἐν δίκῃ διανέμουσαν
+          <milestone unit="line" ed="Burnet" n="979b3"/>τὸν αὑτῶν βίον. ἡμῖν δʼ οὖν ζητοῦσιν περὶ νόμων
+          <milestone unit="line" ed="Burnet" n="979b4"/>σχεδὸν ἔδοξεν τὰ μὲν ἄλλα ῥᾴδιά τʼ εἶναι γνῶναι τὰ βέλτιστα
+          <milestone unit="line" ed="Burnet" n="979b5"/>ἀνθρώποις, καὶ πᾶς ἂν ἱκανὸς γίγνεσθαι καὶ συνεῖναι
+          <milestone unit="line" ed="Burnet" n="979b6"/>τὰ λεγόμενα καὶ ποιεῖν, εἰ γνοίη τί ποτʼ ἔστιν ὃ συμφέρειν
+          <milestone unit="line" ed="Burnet" n="979b7"/>εἰκὸς καὶ τί τὸ μὴ συμφέρον· ἔδοξε δὴ καὶ νῦν ἔτι δοκεῖ τὰ <milestone unit="section" resp="Stephanus" n="979c"/>
+          <milestone unit="line" ed="Burnet" n="979c1"/>μὲν ἄλλα ἐπιτηδεύματα πάντα οὐ σφόδρα χαλεπὰ εἶναι, τὸ
+          <milestone unit="line" ed="Burnet" n="979c2"/>δὲ τίνα τρόπον χρὴ γίγνεσθαι χρηστοὺς ἀνθρώπους παγχάλεπον.
+          <milestone unit="line" ed="Burnet" n="979c3"/>καὶ τὰ μὲν ἄλλα αὖ πάντα κτᾶσθαι χρηστά, τὸ λεγόμενόν <del>τε</del>,
+          <milestone unit="line" ed="Burnet" n="979c4"/>καὶ δυνατὸν καὶ οὐ χαλεπόν, οὐσίαν τε ὅσην δεῖ
+          <milestone unit="line" ed="Burnet" n="979c5"/>καὶ μὴ δεῖ, καὶ σῶμα οἷόν τε δεῖ καὶ μή· καὶ ψυχὴν ὅτι μὲν
+          <milestone unit="line" ed="Burnet" n="979c6"/>ἀγαθὴν δεῖ, συγχωρεῖ πᾶς παντί, τὸ δʼ ὅντινα τρόπον ἀγαθήν,
+          <milestone unit="line" ed="Burnet" n="979c7"/>ὅτι μὲν αὖ δικαίαν καὶ σώφρονα καὶ ἀνδρείαν, καὶ ταῦτα, ὅτι
+          <milestone unit="line" ed="Burnet" n="979c8"/>δὲ σοφήν, φησὶ μὲν πᾶς δεῖν, ἥντινα δὲ σοφίαν, ὡς ἄρτι <milestone unit="section" resp="Stephanus" n="979d"/>
+          <milestone unit="line" ed="Burnet" n="979d1"/>διεληλύθαμεν, οὐδεὶς οὐδενὶ τὸ παράπαν ἔτι συνομολογεῖ
+          <milestone unit="line" ed="Burnet" n="979d2"/>τῶν πολλῶν. νῦν οὖν δὴ παρὰ πάσας τὰς πρόσθεν σοφίας οὐ
+          <milestone unit="line" ed="Burnet" n="979d3"/>φαύλην τινὰ ἀνευρίσκομεν εἰς αὐτά γε ταῦτα, τὸ δοκεῖν σοφὸν
+          <milestone unit="line" ed="Burnet" n="979d4"/>εἶναι τόν γε μεμαθηκότα ἅπερ καὶ διεληλύθαμεν· εἰ δʼ ἔστιν
+          <milestone unit="line" ed="Burnet" n="979d5"/>σοφὸς ὁ ταῦτʼ ἐπιστήμων καὶ ἀγαθός, τούτου δὴ πέρι λόγον
+          <milestone unit="line" ed="Burnet" n="979d6"/>δεῖ λαβεῖν.</said></p>
+          <p><said who="#Κλεινίας"><label>ΚΛ.</label>
+          <milestone unit="line" ed="Burnet" n="979d7"/>ὦ ξένε, ὡς εἰκότως εἶπες ὅτι περὶ μεγάλων μεγάλα
+          <milestone unit="line" ed="Burnet" n="979d8"/>ἐπιχειρεῖς φράζειν. <milestone unit="section" resp="Stephanus" n="979e"/></said></p>
+          <p><said who="#Ἀθηναῖος"><label>ΑΘ.</label>
+          <milestone unit="line" ed="Burnet" n="979e1"/>οὐ γὰρ σμικρά, ὦ Κλεινία· τὸ δὲ χαλεπώτερον, ὅτι
+          <milestone unit="line" ed="Burnet" n="979e2"/>παντάπασι καὶ πάντως ἀληθῆ.</said></p>
+          <p><said who="#Κλεινίας"><label>ΚΛ.</label>
+          <milestone unit="line" ed="Burnet" n="979e3"/>σφόδρα γε, ὦ ξένε· ἀλλʼ ὅμως μὴ ἀποκάμῃς λέγων
+          <milestone unit="line" ed="Burnet" n="979e4"/>ὃ φῄς.</said></p>
+          <p><said who="#Ἀθηναῖος"><label>ΑΘ.</label> ναί, μηδὲ σφὼ τοίνυν ἀκούοντε.</said></p>
+          <p><said who="#Κλεινίας"><label>ΚΛ.</label>
+          <milestone unit="line" ed="Burnet" n="979e5"/>ταῦτʼ ἔσται· καὶ ὑπὲρ ἀμφοῖν ἐγώ σοι φράζω.</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="980">
+          <p><said who="#Ἀθηναῖος"><milestone n="980" unit="page"/><milestone unit="section" resp="Stephanus" n="980a"/><label>ΑΘ.</label>
+          <milestone unit="line" ed="Burnet" n="980a1"/>καλῶς. ἐξ ἀρχῆς δὴ ῥητέον ἀνάγκῃ πρῶτον, ὡς
+          <milestone unit="line" ed="Burnet" n="980a2"/>φαίνεται, μάλιστα μὲν ἄν, εἰ δυνάμεθα ἑνὶ λαβεῖν ὀνόματι,
+          <milestone unit="line" ed="Burnet" n="980a3"/>τίς ἐστιν ἣν οἰόμεθα σοφίαν εἶναι, τοῦτο δʼ εἰ σφόδρα
+          <milestone unit="line" ed="Burnet" n="980a4"/>ἀδυνατοῦμεν, τὸ δεύτερον, τίνες εἰσίν ποτε καὶ ὁπόσαι τινές,
+          <milestone unit="line" ed="Burnet" n="980a5"/>ἅς τις λαβὼν σοφὸς ἂν εἴη κατὰ τὸν ἡμέτερον μῦθον.</said></p>
+          <p><said who="#Κλεινίας"><label>ΚΛ.</label>
+          <milestone unit="line" ed="Burnet" n="980a6"/>λέγοις ἄν.</said></p>
+          <p><said who="#Ἀθηναῖος"><label>ΑΘ.</label> τὸ δὴ μετὰ τοῦτο ἀνεμέσητον τῷ νομοθέτῃ τὸ
+          <milestone unit="line" ed="Burnet" n="980a7"/>κάλλιον τῶν πρότερον εἰρημένων περὶ θεῶν καὶ ἄμεινον
+          <milestone unit="line" ed="Burnet" n="980a8"/>ἀπεικάζοντι λέγειν, οἷον παιδιᾷ καλῇ χρωμένῳ καὶ τιμῶντι <milestone unit="section" resp="Stephanus" n="980b"/>
+          <milestone unit="line" ed="Burnet" n="980b1"/>θεούς, ὕμνοις τε καὶ εὐδαιμονίᾳ γεραίροντι διάγειν τὸν αὑτοῦ
+          <milestone unit="line" ed="Burnet" n="980b2"/>βίον.</said></p>
+          <p><said who="#Κλεινίας"><label>ΚΛ.</label>
+          <milestone unit="line" ed="Burnet" n="980b3"/>ἦ καλῶς, ὦ ξένε, λέγεις. εἰ γάρ σοι τοῦτο τέλος
+          <milestone unit="line" ed="Burnet" n="980b4"/>εἴη τῶν νόμων, θεοὺς προσπαίσαντι καθαρώτερον δὲ διαγαγόντι
+          <milestone unit="line" ed="Burnet" n="980b5"/>τὸν βίον τῆς ἅμα τελευτῆς ἀρίστης τε καὶ καλλίστης
+          <milestone unit="line" ed="Burnet" n="980b6"/>τυχεῖν.</said></p>
+          <p><said who="#Ἀθηναῖος"><label>ΑΘ.</label>
+          <milestone unit="line" ed="Burnet" n="980b7"/>πῶς οὖν, ὦ Κλεινία, λέγομεν; ἦ δοκεῖ τοὺς θεοὺς
+          <milestone unit="line" ed="Burnet" n="980b8"/>ὑμνοῦντες σφόδρα τιμῶμεν, εὐχόμενοι τὰ κάλλιστα καὶ
+          <milestone unit="line" ed="Burnet" n="980b9"/>ἄριστα περὶ αὐτῶν ἐπιέναι λέγειν ἡμῖν; οὕτως ἢ πῶς λέγεις;</said></p>
+          <p><said who="#Κλεινίας"><milestone unit="section" resp="Stephanus" n="980c"/><label>ΚΛ.</label>
+          <milestone unit="line" ed="Burnet" n="980c1"/>θαυμαστῶς μὲν οὖν οὕτως. ἀλλʼ, ὦ δαιμόνιε,
+          <milestone unit="line" ed="Burnet" n="980c2"/>πιστεύσας τοῖς θεοῖς εὔχου τε καὶ λέγε τὸν ἐπιόντα σοι
+          <milestone unit="line" ed="Burnet" n="980c3"/>λόγον τῶν καλῶν περὶ τοὺς θεούς τε καὶ τὰς θεάς.</said></p>
+          <p><said who="#Ἀθηναῖος"><label>ΑΘ.</label>
+          <milestone unit="line" ed="Burnet" n="980c4"/>ἔσται ταῦτα, ἂν αὐτὸς ὁ θεὸς ἡμῖν ὑφηγῆται.
+          <milestone unit="line" ed="Burnet" n="980c5"/>συνεύχου μόνον.</said></p>
+          <p><said who="#Κλεινίας"><label>ΚΛ.</label>
+          <milestone unit="line" ed="Burnet" n="980c6"/>λέγοις ἂν τὸ μετὰ τοῦτο.</said></p>
+          <p><said who="#Ἀθηναῖος"><label>ΑΘ.</label>
+          <milestone unit="line" ed="Burnet" n="980c7"/>θεογονίαν τοίνυν καὶ ζῳογονίαν ἀναγκαῖον, ὡς
+          <milestone unit="line" ed="Burnet" n="980c8"/>ἔοικεν, πρῶτόν μοι, κακῶς ἀπεικασάντων τῶν ἔμπροσθεν,
+          <milestone unit="line" ed="Burnet" n="980c9"/>βέλτιον ἀπεικάσαι κατὰ τὸν ἔμπροσθεν λόγον, ἀναλαβόντα <milestone unit="section" resp="Stephanus" n="980d"/>
+          <milestone unit="line" ed="Burnet" n="980d1"/>ὃν πρὸς τοὺς ἀσεβεῖς ἐπικεχείρηκα λέγων, φράζων ὡς εἰσὶν
+          <milestone unit="line" ed="Burnet" n="980d2"/>θεοὶ ἐπιμελούμενοι πάντων, σμικρῶν καὶ μειζόνων, καὶ
+          <milestone unit="line" ed="Burnet" n="980d3"/>σχεδὸν ἀπαραμύθητοι τῶν περὶ τὰ δίκαιά εἰσιν πράγματα—
+          <milestone unit="line" ed="Burnet" n="980d4"/>εἰ δὴ μέμνησθέ γε, ὦ Κλεινία· ἐλάβετε μὲν γὰρ δὴ καὶ
+          <milestone unit="line" ed="Burnet" n="980d5"/>ὑπομνήματα—καὶ γὰρ ἦν τὰ ῥηθέντα τότε καὶ μάλα ἀληθῆ·
+          <milestone unit="line" ed="Burnet" n="980d6"/>τόδε δὲ αὐτῶν ἦν τὸ μέγιστον, ὅτι πρεσβύτερον εἴη ψυχὴ
+          <milestone unit="line" ed="Burnet" n="980d7"/>σώματος ἅπασα παντός—ἆρα μέμνησθε; ἢ πάντως που
+          <milestone unit="line" ed="Burnet" n="980d8"/>τοῦτό γε; —ὃ γὰρ ἄμεινον καὶ παλαιότερον καὶ θεοειδέστερον, <milestone unit="section" resp="Stephanus" n="980e"/>
+          <milestone unit="line" ed="Burnet" n="980e1"/>πιθανὸν ὅτι τοῦ <sic>νέου</sic> καὶ νεωτέρου καὶ ἀτιμοτέρου, πανταχῇ
+          <milestone unit="line" ed="Burnet" n="980e2"/>τε ἄρχον ἀρχομένου πρεσβύτερον καὶ ἄγον ἀγομένου πάντῃ.
+          <milestone unit="line" ed="Burnet" n="980e3"/>λάβωμεν δὴ τοῦτό γε, ὡς ψυχὴ πρεσβύτερόν ἐστι σώματος.</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="981">
+          <p><said who="#Ἀθηναῖος" rend="merge"><milestone n="981" unit="page"/><milestone unit="section" resp="Stephanus" n="981a"/><label>ΑΘ.</label>
+          <milestone unit="line" ed="Burnet" n="981a1"/>εἰ δʼ ἔχει τοῦτο οὕτως, τό γε πρῶτον ἡμῖν τοῦ πρώτου τῆς
+          <milestone unit="line" ed="Burnet" n="981a2"/>γενέσεως πιθανώτερον ἂν εἴη σχεδὸν ὑπηργμένον· καὶ θῶμεν
+          <milestone unit="line" ed="Burnet" n="981a3"/>δὴ τὴν ἀρχὴν τῆς ἀρχῆς εὐσχημονέστερον ἔχειν, καὶ τῶν
+          <milestone unit="line" ed="Burnet" n="981a4"/>μεγίστων σοφίας περὶ θεῶν γενέσεως ὀρθότατα ἐπιβαίνειν
+          <milestone unit="line" ed="Burnet" n="981a5"/>ἡμᾶς.</said></p>
+          <p><said who="#Κλεινίας"><label>ΚΛ.</label>
+          <milestone unit="line" ed="Burnet" n="981a6"/>ἔστω ταῦτα εἰς δύναμιν λεγόμενα.</said></p>
+          <p><said who="#Ἀθηναῖος"><label>ΑΘ.</label>
+          <milestone unit="line" ed="Burnet" n="981a7"/>φέρε δή, ζῷόν γε ἀληθέστατα λέγεσθαι κατὰ φύσιν
+          <milestone unit="line" ed="Burnet" n="981a8"/>φῶμεν τοῦτό γε, ὅταν μία συνελθοῦσα σύστασις ψυχῆς καὶ
+          <milestone unit="line" ed="Burnet" n="981a9"/>σώματος ἀποτέκῃ μίαν μορφήν;</said></p>
+          <p><said who="#Κλεινίας"><label>ΚΛ.</label>
+          <milestone unit="line" ed="Burnet" n="981a10"/>ὀρθῶς. <milestone unit="section" resp="Stephanus" n="981b"/></said></p>
+          <p><said who="#Ἀθηναῖος"><label>ΑΘ.</label>
+          <milestone unit="line" ed="Burnet" n="981b1"/>ζῷον μὲν δὴ τὸ τοιοῦτον καλεῖται δικαιότατα;</said></p>
+          <p><said who="#Κλεινίας"><label>ΚΛ.</label>
+          <milestone unit="line" ed="Burnet" n="981b2"/>ναί.</said></p>
+          <p><said who="#Ἀθηναῖος"><label>ΑΘ.</label>
+          <milestone unit="line" ed="Burnet" n="981b3"/>στερεὰ δὲ σώματα λέγεσθαι χρὴ κατὰ τὸν εἰκότα
+          <milestone unit="line" ed="Burnet" n="981b4"/>λόγον πέντε, ἐξ ὧν κάλλιστα καὶ ἄριστά τις ἂν πλάττοι, τὸ
+          <milestone unit="line" ed="Burnet" n="981b5"/>δὲ ἄλλο γένος ἅπαν ἔχει μορφὴν μίαν· οὐ γάρ ἐστιν ἀσώματον
+          <milestone unit="line" ed="Burnet" n="981b6"/>ὅτι τʼ ἄλλο γίγνοιτʼ ἂν καὶ χρῶμα οὐδὲν οὐδαμῶς
+          <milestone unit="line" ed="Burnet" n="981b7"/>οὐδέποτʼ ἔχον, πλὴν τὸ θειότατον ὄντως ψυχῆς γένος. τοῦτο δʼ
+          <milestone unit="line" ed="Burnet" n="981b8"/>ἐστὶ σχεδὸν ᾧ μόνῳ πλάττειν καὶ δημιουργεῖν προσήκει, <milestone unit="section" resp="Stephanus" n="981c"/>
+          <milestone unit="line" ed="Burnet" n="981c1"/>σώματι δέ, ὃ λέγομεν, πλάττεσθαι καὶ γίγνεσθαι καὶ ὁρᾶσθαι·
+          <milestone unit="line" ed="Burnet" n="981c2"/>τῷ δέ—λέγωμεν πάλιν· οὐ γὰρ ἅπαξ ῥητέον—ἀοράτῳ
+          <milestone unit="line" ed="Burnet" n="981c3"/>τε εἶναι καὶ γιγνώσκοντι νοητῷ τε, μνήμης μεταλαβόντι
+          <milestone unit="line" ed="Burnet" n="981c4"/>λογισμοῦ τε ἐν περιτταῖς τε καὶ ἀρτίαις ἅμα μεταβολαῖς.
+          <milestone unit="line" ed="Burnet" n="981c5"/>πέντε οὖν ὄντων τῶν σωμάτων, πῦρ χρὴ φάναι καὶ ὕδωρ
+          <milestone unit="line" ed="Burnet" n="981c6"/>εἶναι καὶ τρίτον ἀέρα, τέταρτον δὲ γῆν, πέμπτον δὲ αἰθέρα,
+          <milestone unit="line" ed="Burnet" n="981c7"/>τούτων δʼ ἐν ἡγεμονίαις ἕκαστον ζῷον πολὺ καὶ παντοδαπὸν
+          <milestone unit="line" ed="Burnet" n="981c8"/>ἀποτελεῖσθαι. μαθεῖν δὲ καθʼ ἓν ὧδʼ ἔστιν χρεών. γήινον <milestone unit="section" resp="Stephanus" n="981d"/>
+          <milestone unit="line" ed="Burnet" n="981d1"/>μὲν τιθῶμεν τὸ πρῶτον ἡμῖν ἕν, πάντας μὲν ἀνθρώπους,
+          <milestone unit="line" ed="Burnet" n="981d2"/>πάντα δὲ ὅσα πολύποδα καὶ ἄποδα, καὶ ὅσα πορεύσιμα καὶ
+          <milestone unit="line" ed="Burnet" n="981d3"/>ὅσα μόνιμα, διειλημμένα ῥίζαις· τὸ δὲ ἓν αὐτοῦ τόδε νομίζειν
+          <milestone unit="line" ed="Burnet" n="981d4"/>δεῖ, ὡς πάντα μὲν ἐξ ἁπάντων ταῦτʼ ἔστιν τῶν γενῶν, τὸ δὲ
+          <milestone unit="line" ed="Burnet" n="981d5"/>πολὺ τούτου γῆς ἐστιν καὶ τῆς στερεμνίας φύσεως. ἄλλο
+          <milestone unit="line" ed="Burnet" n="981d6"/>δὲ χρὴ ζῴου γένος θεῖναι δεύτερον γιγνόμενον ἅμα καὶ
+          <milestone unit="line" ed="Burnet" n="981d7"/>δυνατὸν ὁρᾶσθαι· τὸ γὰρ πλεῖστον πυρὸς ἔχει, ἔχει μὴν γῆς <milestone unit="section" resp="Stephanus" n="981e"/>
+          <milestone unit="line" ed="Burnet" n="981e1"/>τε καὶ ἀέρος, ἔχει δὲ καὶ ἁπάντων τῶν ἄλλων βραχέα μέρη,
+          <milestone unit="line" ed="Burnet" n="981e2"/>διὸ δὴ ζῷά τε ἐξ αὐτῶν παντοδαπὰ γίγνεσθαι χρὴ φάναι καὶ
+          <milestone unit="line" ed="Burnet" n="981e3"/>ὁρώμενα, νομίσαι δὲ δὴ δεῖ πάλιν τὰ κατʼ οὐρανὸν ζῴων
+          <milestone unit="line" ed="Burnet" n="981e4"/>γένη, ὃ δὴ πᾶν χρὴ φάναι θεῖον γένος ἄστρων γεγονέναι,
+          <milestone unit="line" ed="Burnet" n="981e5"/>σώματος μὲν τυχὸν καλλίστου, ψυχῆς δʼ εὐδαιμονεστάτης
+          <milestone unit="line" ed="Burnet" n="981e6"/>τε καὶ ἀρίστης. δυοῖν δὲ αὐτοῖς μοιρῶν τὴν ἑτέραν χρὴ
+          <milestone unit="line" ed="Burnet" n="981e7"/>δόξῃ μεταδιδόναι σχεδόν· ἢ γὰρ ἀνώλεθρόν τε καὶ ἀθάνατον <milestone n="982" unit="page"/><milestone unit="section" resp="Stephanus" n="982a"/>
+          <milestone unit="line" ed="Burnet" n="982a1"/>ἕκαστον αὐτῶν εἶναι καὶ θεῖον τὸ παράπαν ἐξ ἁπάσης ἀνάγκης,
+          <milestone unit="line" ed="Burnet" n="982a2"/>ἤ τινα μακραίωνα βίον ἔχειν ἱκανὸν ἑκάστῳ ζωῆς, ἧς
+          <milestone unit="line" ed="Burnet" n="982a3"/>οὐδέν τι πλείονος ἂν προσδεῖσθαί ποτε.</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="982">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="982a4"/>νοήσωμεν οὖν πρῶτον, ὃ λέγομεν, δύο τὰ τοιαῦτα εἶναι
+          <milestone unit="line" ed="Burnet" n="982a5"/>ζῷα—πάλιν γὰρ λέγωμεν—ὁρατὰ μὲν ἀμφότερα, τὸ μὲν ἐκ
+          <milestone unit="line" ed="Burnet" n="982a6"/>πυρός, ὡς δόξειεν ἄν, ὅλον, τὸ δʼ ἐκ γῆς, καὶ τὸ μὲν γήινον
+          <milestone unit="line" ed="Burnet" n="982a7"/>ἐν ἀταξίᾳ, τὸ δʼ ἐκ πυρὸς ἐν τάξει πάσῃ κινούμενον. τὸ μὲν
+          <milestone unit="line" ed="Burnet" n="982a8"/>οὖν ἐν ἀταξίᾳ κινούμενον ἄφρον χρὴ νομίζειν, ὅπερ ὡς τὸ <milestone unit="section" resp="Stephanus" n="982b"/>
+          <milestone unit="line" ed="Burnet" n="982b1"/>πολὺ δρᾷ τὸ περὶ ἡμᾶς ζῷον, τὸ δὲ ἐν τάξει τε καὶ οὐρανῷ
+          <milestone unit="line" ed="Burnet" n="982b2"/>πόρον ἔχον μέγα τεκμήριον χρὴ ποιεῖσθαι τοῦ φρόνιμον εἶναι·
+          <milestone unit="line" ed="Burnet" n="982b3"/>κατὰ ταὐτὰ γὰρ ἂν καὶ ὡσαύτως πορευόμενον ἀεὶ καὶ ποιοῦν
+          <milestone unit="line" ed="Burnet" n="982b4"/>καὶ πάσχον τεκμήριον ἱκανὸν τοῦ φρονίμως ζῆν εἴη παρεχόμενον.
+          <milestone unit="line" ed="Burnet" n="982b5"/>ἡ ψυχῆς δὲ ἀνάγκη νοῦν κεκτημένης ἁπασῶν
+          <milestone unit="line" ed="Burnet" n="982b6"/>ἀναγκῶν πολὺ μεγίστη γίγνοιτʼ ἄν—ἄρχουσα γὰρ ἀλλʼ οὐκ
+          <milestone unit="line" ed="Burnet" n="982b7"/>ἀρχομένη νομοθετεῖ—τὸ δὲ ἀμετάστροφον, ὅταν ψυχὴ τὸ <milestone unit="section" resp="Stephanus" n="982c"/>
+          <milestone unit="line" ed="Burnet" n="982c1"/>ἄριστον κατὰ τὸν ἄριστον βουλεύσηται νοῦν, τὸ τέλεον
+          <milestone unit="line" ed="Burnet" n="982c2"/>ἐκβαίνει τῷ ὄντι κατὰ νοῦν, καὶ οὐδὲ ἀδάμας ἂν αὐτοῦ
+          <milestone unit="line" ed="Burnet" n="982c3"/>κρεῖττον οὐδὲ ἀμεταστροφώτερον ἄν ποτε γένοιτο, ἀλλʼ ὄντως
+          <milestone unit="line" ed="Burnet" n="982c4"/>τρεῖς Μοῖραι κατέχουσαι φυλάττουσι τέλεον εἶναι τὸ βελτίστῃ
+          <milestone unit="line" ed="Burnet" n="982c5"/>βουλῇ βεβουλευμένον ἑκάστοις θεῶν. τοῖς δὲ ἀνθρώποις
+          <milestone unit="line" ed="Burnet" n="982c6"/>ἐχρῆν τεκμήριον εἶναι τοῦ νοῦν ἔχειν ἄστρα τε καὶ
+          <milestone unit="line" ed="Burnet" n="982c7"/>σύμπασαν ταύτην τὴν διαπορείαν, ὅτι τὰ αὐτὰ ἀεὶ πράττει
+          <milestone unit="line" ed="Burnet" n="982c8"/>διὰ τὸ βεβουλευμένα πάλαι πράττειν θαυμαστόν τινα χρόνον <milestone unit="section" resp="Stephanus" n="982d"/>
+          <milestone unit="line" ed="Burnet" n="982d1"/>ὅσον, ἀλλʼ οὐ μεταβουλευόμενον ἄνω καὶ κάτω, τοτὲ μὲν
+          <milestone unit="line" ed="Burnet" n="982d2"/>ἕτερα, ἄλλοτε δὲ ἄλλα πρᾶττον, πλανᾶσθαί τε καὶ μετακυκλεῖσθαι.
+          <milestone unit="line" ed="Burnet" n="982d3"/>τοῦθʼ ἡμῶν τοῖς πολλοῖς αὐτὸ τοὐναντίον ἔδοξεν,
+          <milestone unit="line" ed="Burnet" n="982d4"/>ὅτι τὰ αὐτὰ καὶ ὡσαύτως πράττει, ψυχὴν οὐκ ἔχειν· οὕτω
+          <milestone unit="line" ed="Burnet" n="982d5"/>τοῖς ἄφροσι συνεφέσπετο τὸ πλῆθος, ὡς τὸ μὲν ἀνθρώπινον
+          <milestone unit="line" ed="Burnet" n="982d6"/>ἔμφρον καὶ ζῶν ὡς κινούμενον ὑπολαβεῖν, τὸ δὲ θεῖον ἄφρον
+          <milestone unit="line" ed="Burnet" n="982d7"/>ὡς μένον ἐν ταῖς αὐταῖς φοραῖς· ἐξῆν δὲ ἀνθρώπῳ γε ἐπὶ <milestone unit="section" resp="Stephanus" n="982e"/>
+          <milestone unit="line" ed="Burnet" n="982e1"/>τὰ καλλίω καὶ βελτίω καὶ φίλα τιθεμένῳ λαμβάνειν ὡς
+          <milestone unit="line" ed="Burnet" n="982e2"/>διὰ τοῦτο αὐτὸ ἔμφρον δεῖ νομίζειν τὸ κατὰ ταὐτὰ καὶ
+          <milestone unit="line" ed="Burnet" n="982e3"/>ὡσαύτως καὶ διὰ ταὐτὰ πρᾶττον ἀεί, τοῦτο δʼ εἶναι τὴν τῶν
+          <milestone unit="line" ed="Burnet" n="982e4"/>ἄστρων φύσιν, ἰδεῖν μὲν καλλίστην, πορείαν δὲ καὶ χορείαν
+          <milestone unit="line" ed="Burnet" n="982e5"/>πάντων χορῶν καλλίστην καὶ μεγαλοπρεπεστάτην χορεύοντα
+          <milestone unit="line" ed="Burnet" n="982e6"/>πᾶσι τοῖς ζῶσι τὸ δέον ἀποτελεῖν.</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="983">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> καὶ μὴν ὅτι γε δικαίως <milestone n="983" unit="page"/><milestone unit="section" resp="Stephanus" n="983a"/>
+          <milestone unit="line" ed="Burnet" n="983a1"/>ἔμψυχα αὐτὰ λέγομεν, πρῶτον τὸ μέγεθος αὐτῶν διανοηθῶμεν.
+          <milestone unit="line" ed="Burnet" n="983a2"/>οὐ γάρ, ὡς σμικρὰ φαντάζεται, τηλικαῦτα ὄντως
+          <milestone unit="line" ed="Burnet" n="983a3"/>ἐστίν, ἀλλʼ ἀμήχανον ἕκαστον αὐτῶν τὸν ὄγκον—πιστεῦσαι
+          <milestone unit="line" ed="Burnet" n="983a4"/>δʼ ἄξιον· ἀποδείξεσιν γὰρ ἱκαναῖς λαμβάνεται—τὸν γὰρ
+          <milestone unit="line" ed="Burnet" n="983a5"/>ἥλιον ὅλον τῆς γῆς ὅλης μείζω διανοηθῆναι δυνατὸν ὀρθῶς,
+          <milestone unit="line" ed="Burnet" n="983a6"/>καὶ πάντα δὴ τὰ φερόμενα ἄστρα θαυμαστόν τι μέγεθος ἔχει.
+          <milestone unit="line" ed="Burnet" n="983a7"/>λάβωμεν δὴ τίς τρόπος ἂν εἴη τοσοῦτον περιφέρειν ὄγκον
+          <milestone unit="line" ed="Burnet" n="983a8"/>τινὰ φύσιν τὸν αὐτὸν ἀεὶ χρόνον, ὅσον καὶ νῦν περιφέρεται. <milestone unit="section" resp="Stephanus" n="983b"/>
+          <milestone unit="line" ed="Burnet" n="983b1"/>θεὸν δή φημι τὸν αἴτιον ἔσεσθαι, καὶ οὔποθʼ ἑτέρως εἶναι
+          <milestone unit="line" ed="Burnet" n="983b2"/>δυνατόν· ἔμψυχον μὲν γὰρ οὔποτε γένοιτʼ ἂν ἑτέρᾳ πλὴν
+          <milestone unit="line" ed="Burnet" n="983b3"/>διὰ θεόν, ὡς ἡμεῖς ἀπεφηνάμεθα. ὅτε δὲ τοῦτο οἷός τέ
+          <milestone unit="line" ed="Burnet" n="983b4"/>ἐστιν θεός, ἅπασα αὐτῷ ῥᾳστώνη γέγονεν τοῦ πρῶτον μὲν
+          <milestone unit="line" ed="Burnet" n="983b5"/>ζῷον γεγονέναι πᾶν σῶμα καὶ ὄγκον σύμπαντα, ἔπειτα, ᾗπερ
+          <milestone unit="line" ed="Burnet" n="983b6"/>ἂν διανοηθῇ βέλτιστα, ταύτῃ φέρειν. νῦν δὴ περὶ ἁπάντων
+          <milestone unit="line" ed="Burnet" n="983b7"/>τούτων ἕνα λόγον λέγοιμεν ἀληθῆ· οὐκ ἔστιν γῆν τε καὶ <milestone unit="section" resp="Stephanus" n="983c"/>
+          <milestone unit="line" ed="Burnet" n="983c1"/>οὐρανὸν ἅπαντάς τε ἀστέρας ὄγκους τε ἐκ τούτων σύμπαντας,
+          <milestone unit="line" ed="Burnet" n="983c2"/>μὴ ψυχῆς πρὸς ἑκάστῳ γενομένης ἢ καὶ ἐν ἑκάστοις, εἶτα
+          <milestone unit="line" ed="Burnet" n="983c3"/>εἰς ἀκρίβειαν κατʼ ἐνιαυτὸν οὕτω πορεύεσθαι κατὰ μῆνάς τε
+          <milestone unit="line" ed="Burnet" n="983c4"/>καὶ ἡμέρας, καὶ σύμπαντα τὰ γιγνόμενα σύμπασιν ἡμῖν ἀγαθὰ
+          <milestone unit="line" ed="Burnet" n="983c5"/>γίγνεσθαι. <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="983c6"/>δεῖ δέ, ὅσῳ φλαυρότερόν ἐστʼ ἄνθρωπος, μή τοι
+          <milestone unit="line" ed="Burnet" n="983c7"/>ληροῦντά γε, σαφῶς δέ τι λέγοντα φαίνεσθαι. ῥύμας
+          <milestone unit="line" ed="Burnet" n="983c8"/>μὲν οὖν εἴ τις αἰτίας τινὰς ἐρεῖ σωμάτων ἢ φύσεις ἤ τι
+          <milestone unit="line" ed="Burnet" n="983c9"/>τοιοῦτον, οὐδὲν σαφὲς ἐρεῖ· τὸ δὲ παρʼ ἡμῶν εἰρημένον <milestone unit="section" resp="Stephanus" n="983d"/>
+          <milestone unit="line" ed="Burnet" n="983d1"/>σφόδρʼ ἀναλαβεῖν χρή, πότερον ἔχει λόγον ὁ λόγος ἢ πάντως
+          <milestone unit="line" ed="Burnet" n="983d2"/>ὑστερεῖ, τὸ πρῶτον μὲν τὰ ὄντα εἶναι δύο, τὸ μὲν ψυχήν, τὸ
+          <milestone unit="line" ed="Burnet" n="983d3"/>δὲ σῶμα, καὶ πολλὰ ἑκατέρου, πάντα δὲ ἀλλήλων ἄλλα καὶ
+          <milestone unit="line" ed="Burnet" n="983d4"/>ἑκάτερα ἑκατέρων, καὶ τρίτον ἄλλο οὐδὲν κοινὸν οὐδενί,
+          <milestone unit="line" ed="Burnet" n="983d5"/>διαφέρειν δὲ ψυχὴν σώματος. ἔμφρον μέν που, τὸ δὲ ἄφρον
+          <milestone unit="line" ed="Burnet" n="983d6"/>θήσομεν, ἄρχον δέ, τὸ δὲ ἀρχόμενον, καὶ τὸ μὲν αἴτιον
+          <milestone unit="line" ed="Burnet" n="983d7"/>ἁπάντων, τὸ δὲ ἀναίτιον πάσης πάθης· ὥστε τά γε δὴ κατʼ <milestone unit="section" resp="Stephanus" n="983e"/>
+          <milestone unit="line" ed="Burnet" n="983e1"/>οὐρανὸν ὑπʼ ἄλλου του φάναι γεγονέναι, καὶ μὴ ψυχῆς τε
+          <milestone unit="line" ed="Burnet" n="983e2"/>καὶ σώματος οὕτως εἶναι γεννήματα, πολλὴ μωρία τε καὶ
+          <milestone unit="line" ed="Burnet" n="983e3"/>ἀλογία. εἰ δʼ οὖν δεῖ νικᾶν τοὺς περὶ ἁπάντων τῶν τοιούτων
+          <milestone unit="line" ed="Burnet" n="983e4"/>λόγους καὶ πιστῶς θεῖα φαίνεσθαι γεγονέναι τὰ τοιαῦτα
+          <milestone unit="line" ed="Burnet" n="983e5"/>σύμπαντα, δυοῖν τοι θάτερα θετέον αὐτά·</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="984">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> ἢ γὰρ θεοὺς αὐτοὺς
+          <milestone unit="line" ed="Burnet" n="983e6"/>ταῦτα ὑμνητέον ὀρθότατα, ἢ θεῶν εἰκόνας ὡς ἀγάλματα <milestone n="984" unit="page"/><milestone unit="section" resp="Stephanus" n="984a"/>
+          <milestone unit="line" ed="Burnet" n="984a1"/>ὑπολαβεῖν γεγονέναι, θεῶν αὐτῶν ἐργασαμένων· οὐ γὰρ
+          <milestone unit="line" ed="Burnet" n="984a2"/>ἀνοήτων γε οὐδὲ βραχέος ἀξίων, ἀλλʼ ὅπερ εἰρήκαμεν, τούτων
+          <milestone unit="line" ed="Burnet" n="984a3"/>ἡμῖν θάτερα θετέα, τὰ δὲ τεθέντα τιμητέον πάντων
+          <milestone unit="line" ed="Burnet" n="984a4"/>ἀγαλμάτων διαφερόντως· οὐ γὰρ μήποτε φανῇ καλλίω καὶ
+          <milestone unit="line" ed="Burnet" n="984a5"/>κοινότερα συμπάντων ἀνθρώπων ἀγάλματα, οὐδʼ ἐν διαφέρουσιν
+          <milestone unit="line" ed="Burnet" n="984a6"/>τόποις ἱδρυμένα, καθαριότητι καὶ σεμνότητι καὶ συμπάσῃ <milestone unit="section" resp="Stephanus" n="984b"/>
+          <milestone unit="line" ed="Burnet" n="984b1"/>ζωῇ διαφέροντα ἢ ταύτῃ ὡς πάντῃ ταύτῃ γεγένηται.
+          <milestone unit="line" ed="Burnet" n="984b2"/>νῦν οὖν δὴ περὶ θεῶν ἐγχειρῶμεν τό γε τοσοῦτον, τὰ δύο
+          <milestone unit="line" ed="Burnet" n="984b3"/>κατιδόντες ζῷα ὁρατὰ ἡμῖν, ἅ φαμεν ἀθάνατον, τὸ δὲ γήινον
+          <milestone unit="line" ed="Burnet" n="984b4"/>ἅπαν θνητὸν γεγονέναι, τὰ τρία τὰ μέσα τῶν πέντε τὰ μεταξὺ
+          <milestone unit="line" ed="Burnet" n="984b5"/>τούτων σαφέστατα κατὰ δόξαν τὴν ἐπιεικῆ γεγονότα πειραθῆναι
+          <milestone unit="line" ed="Burnet" n="984b6"/>λέγειν. αἰθέρα μὲν γὰρ μετὰ τὸ πῦρ θῶμεν, ψυχὴν
+          <milestone unit="line" ed="Burnet" n="984b7"/>δʼ ἐξ αὐτοῦ τιθῶμεν πλάττειν ζῷα δύναμιν ἔχοντα, ὥσπερ <milestone unit="section" resp="Stephanus" n="984c"/>
+          <milestone unit="line" ed="Burnet" n="984c1"/>τῶν ἄλλων γενῶν, τὸ πολὺ μὲν τῆς αὐτοῦ φύσεως, τὰ δὲ
+          <milestone unit="line" ed="Burnet" n="984c2"/>σμικρότερα συνδέσμου χάριν ἐκ τῶν ἄλλων γενῶν· μετὰ
+          <milestone unit="line" ed="Burnet" n="984c3"/>δὲ τὸν αἰθέρα ἐξ ἀέρος πλάττειν τὴν ψυχὴν γένος ἕτερον
+          <milestone unit="line" ed="Burnet" n="984c4"/>ζῴων, καὶ τὸ τρίτον ἐξ ὕδατος. πάντα δὲ δημιουργήσασαν
+          <milestone unit="line" ed="Burnet" n="984c5"/>ταῦτα ψυχὴν ζῴων εἰκὸς ὅλον οὐρανὸν ἐμπλῆσαι, χρησαμένην
+          <milestone unit="line" ed="Burnet" n="984c6"/>πᾶσι τοῖς γένεσι κατὰ δύναμιν, πάντων μὲν μετόχων τοῦ ζῆν
+          <milestone unit="line" ed="Burnet" n="984c7"/>γεγονότων· δεύτερα δὲ καὶ τρίτα καὶ τέταρτα καὶ πέμπτα, <milestone unit="section" resp="Stephanus" n="984d"/>
+          <milestone unit="line" ed="Burnet" n="984d1"/>ἀπὸ θεῶν τῶν φανερῶν ἀρξάμενα γενέσεως, εἰς ἡμᾶς τοὺς
+          <milestone unit="line" ed="Burnet" n="984d2"/>ἀνθρώπους ἀποτελευτᾶν. <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="984d3"/>θεοὺς μὲν δή, Δία τε καὶ Ἥραν καὶ τοὺς ἄλλους πάντας,
+          <milestone unit="line" ed="Burnet" n="984d4"/>ὅπῃ τις ἐθέλει, ταύτῃ κατὰ τὸν αὐτὸν τιθέσθω νόμον καὶ
+          <milestone unit="line" ed="Burnet" n="984d5"/>πάγιον ἐχέτω τοῦτον τὸν λόγον· θεοὺς δὲ δὴ τοὺς ὁρατούς,
+          <milestone unit="line" ed="Burnet" n="984d6"/>μεγίστους καὶ τιμιωτάτους καὶ ὀξύτατον ὁρῶντας πάντῃ, τοὺς
+          <milestone unit="line" ed="Burnet" n="984d7"/>πρώτους τὴν τῶν ἄστρων φύσιν λεκτέον καὶ ὅσα μετὰ τούτων
+          <milestone unit="line" ed="Burnet" n="984d8"/>αἰσθανόμεθα γεγονότα, μετὰ δὲ τούτους καὶ ὑπὸ τούτοις ἑξῆς <milestone unit="section" resp="Stephanus" n="984e"/>
+          <milestone unit="line" ed="Burnet" n="984e1"/>δαίμονας, ἀέριον δὲ γένος, ἔχον ἕδραν τρίτην καὶ μέσην, τῆς
+          <milestone unit="line" ed="Burnet" n="984e2"/>ἑρμηνείας αἴτιον, εὐχαῖς τιμᾶν μάλα χρεὼν χάριν τῆς εὐφήμου
+          <milestone unit="line" ed="Burnet" n="984e3"/>διαπορείας.</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="985">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> τῶν δὲ δύο τούτων ζῴων, τοῦ τʼ ἐξ αἰθέρος ἐφεξῆς
+          <milestone unit="line" ed="Burnet" n="984e4"/>τε ἀέρος ὄν, διορώμενον ὅλον αὐτῶν ἑκάτερον εἶναι—παρὸν
+          <milestone unit="line" ed="Burnet" n="984e5"/>δὴ πλησίον οὐ κατάδηλον ἡμῖν γίγνεσθαι—μετέχοντα δὲ <milestone n="985" unit="page"/><milestone unit="section" resp="Stephanus" n="985a"/>
+          <milestone unit="line" ed="Burnet" n="985a1"/>φρονήσεως θαυμαστῆς, ἅτε γένους ὄντα εὐμαθοῦς τε καὶ
+          <milestone unit="line" ed="Burnet" n="985a2"/>μνήμονος, γιγνώσκειν μὲν σύμπασαν τὴν ἡμετέραν αὐτὰ
+          <milestone unit="line" ed="Burnet" n="985a3"/>διάνοιαν λέγωμεν, καὶ τόν τε καλὸν ἡμῶν καὶ ἀγαθὸν ἅμα
+          <milestone unit="line" ed="Burnet" n="985a4"/>θαυμαστῶς ἀσπάζεσθαι καὶ τὸν σφόδρα κακὸν μισεῖν, ἅτε
+          <milestone unit="line" ed="Burnet" n="985a5"/>λύπης μετέχοντα ἤδη—θεὸν μὲν γὰρ δὴ τὸν τέλος ἔχοντα
+          <milestone unit="line" ed="Burnet" n="985a6"/>τῆς θείας μοίρας ἔξω τούτων εἶναι, λύπης τε καὶ ἡδονῆς, τοῦ
+          <milestone unit="line" ed="Burnet" n="985a7"/>δὲ φρονεῖν καὶ τοῦ γιγνώσκειν κατὰ πάντα μετειληφέναι— <milestone unit="section" resp="Stephanus" n="985b"/>
+          <milestone unit="line" ed="Burnet" n="985b1"/>καὶ συμπλήρους δὴ ζῴων οὐρανοῦ γεγονότος, ἑρμηνεύεσθαι
+          <milestone unit="line" ed="Burnet" n="985b2"/>πρὸς ἀλλήλους τε καὶ τοὺς ἀκροτάτους θεοὺς πάντας τε καὶ
+          <milestone unit="line" ed="Burnet" n="985b3"/>πάντα, διὰ τὸ φέρεσθαι τὰ μέσα τῶν ζῴων ἐπί τε γῆν καὶ ἐπὶ
+          <milestone unit="line" ed="Burnet" n="985b4"/>τὸν ὅλον οὐρανὸν ἐλαφρᾷ φερόμενα ῥύμῃ. τὸ δὲ ὕδατος
+          <milestone unit="line" ed="Burnet" n="985b5"/>πέμπτον ὂν ἡμίθεον μὲν ἀπεικάσειεν ἄν τις ὀρθῶς ἀπεικάζων
+          <milestone unit="line" ed="Burnet" n="985b6"/>ἐξ αὐτοῦ γεγονέναι, καὶ τοῦτʼ εἶναι τοτὲ μὲν ὁρώμενον, ἄλλοτε
+          <milestone unit="line" ed="Burnet" n="985b7"/>δὲ ἀποκρυφθὲν ἄδηλον γιγνόμενον, θαῦμα κατʼ ἀμυδρὰν ὄψιν <milestone unit="section" resp="Stephanus" n="985c"/>
+          <milestone unit="line" ed="Burnet" n="985c1"/>παρεχόμενον. τούτων δὴ τῶν πέντε ὄντως ὄντων ζῴων, ὅπῃ
+          <milestone unit="line" ed="Burnet" n="985c2"/>τινὲς ἐνέτυχον ἡμῶν, ἢ καθʼ ὕπνον ἐν ὀνειροπολίᾳ προστυχόντες,
+          <milestone unit="line" ed="Burnet" n="985c3"/>ἢ κατὰ φήμας τε καὶ μαντείας λεχθέν τισιν ἐν ἀκοαῖς
+          <milestone unit="line" ed="Burnet" n="985c4"/>ὑγιαίνουσιν ἢ καὶ κάμνουσιν, ἢ καὶ τελευτῇ βίου προστυχέσι
+          <milestone unit="line" ed="Burnet" n="985c5"/>γενομένοις, ἰδίᾳ τε καὶ δημοσίᾳ δόξας παραγενομένας, ὅθεν
+          <milestone unit="line" ed="Burnet" n="985c6"/>ἱερὰ πολλὰ πολλῶν γέγονεν, τὰ δὲ γενήσεται, τούτων πάντων
+          <milestone unit="line" ed="Burnet" n="985c7"/>νομοθέτης, ὅστις νοῦν κέκτηται καὶ τὸν βραχύτατον, οὔποτε
+          <milestone unit="line" ed="Burnet" n="985c8"/>μὴ τολμήσῃ καινοτομῶν, ἐπὶ θεοσέβειαν ἥτις μὴ σαφὲς ἔχει <milestone unit="section" resp="Stephanus" n="985d"/>
+          <milestone unit="line" ed="Burnet" n="985d1"/>τι τρέψαι πόλιν ἑαυτοῦ· καὶ μὴν οὐδʼ ὧν ὁ πάτριος νόμος
+          <milestone unit="line" ed="Burnet" n="985d2"/>εἴρηκεν περὶ θυσιῶν ἀποκωλύσει, μηδὲν τὸ παράπαν εἰδώς,
+          <milestone unit="line" ed="Burnet" n="985d3"/>ὥσπερ οὐδʼ ὂν δυνατὸν εἰδέναι τῇ θνητῇ φύσει τῶν τοιούτων
+          <milestone unit="line" ed="Burnet" n="985d4"/>πέρι. τοὺς δὲ ὄντως ἡμῖν φανεροὺς ὄντας θεοὺς ἆρʼ οὐχ
+          <milestone unit="line" ed="Burnet" n="985d5"/>αὑτὸς λόγος ἔχει κακίστους εἶναι τοὺς μὴ τολμῶντας λέγειν
+          <milestone unit="line" ed="Burnet" n="985d6"/>ἡμῖν καὶ φανεροὺς ποιεῖν ἀνοργιάστους τε ὄντας ἑτέρους
+          <milestone unit="line" ed="Burnet" n="985d7"/>θεοὺς καὶ τιμὰς μὴ δεχομένους τὰς προσηκούσας αὐτοῖς; νῦν <milestone unit="section" resp="Stephanus" n="985e"/>
+          <milestone unit="line" ed="Burnet" n="985e1"/>δὲ δὴ συμβαίνει γιγνόμενον ἅμα τὸ τοιοῦτον·</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="986">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> οἷον γὰρ εἴ
+          <milestone unit="line" ed="Burnet" n="985e2"/>ποτέ τις ἡμῶν ἥλιον ἢ σελήνην ἑωρακὼς ἦν γιγνομένους
+          <milestone unit="line" ed="Burnet" n="985e3"/>ἐφορῶντάς τε ἡμᾶς πάντας, καὶ μὴ ἔφραζεν ἀδύνατος ὤν πῃ
+          <milestone unit="line" ed="Burnet" n="985e4"/>φράζειν, τιμῆς τε ἀμοίρους ὄντας ἅμα καὶ μὴ προθυμοῖτο τό
+          <milestone unit="line" ed="Burnet" n="985e5"/>γε αὑτοῦ μέρος, εἰς ἔντιμον χώραν καταφανεῖς ἄγων αὐτούς,
+          <milestone unit="line" ed="Burnet" n="985e6"/>ἑορτάς τε αὐτοῖς γίγνεσθαι ποιεῖν καὶ θυσίας, ἀπολαμβανόμενόν
+          <milestone unit="line" ed="Burnet" n="985e7"/>τε χρόνον ἑκάστοις μειζόνων καὶ ἐλαττόνων πολλάκις <milestone n="986" unit="page"/><milestone unit="section" resp="Stephanus" n="986a"/>
+          <milestone unit="line" ed="Burnet" n="986a1"/>ἐνιαυτῶν ὥρας διανέμειν, ἆρʼ οὐκ ἂν κακὸς ἑαυτῷ τε καὶ
+          <milestone unit="line" ed="Burnet" n="986a2"/>ἄλλῳ τῷ γιγνώσκοντι λεγόμενος ἐν δίκῃ συνεδόκει λέγεσθαί
+          <milestone unit="line" ed="Burnet" n="986a3"/>ποτʼ ἄν;</said></p>
+          <p><said who="#Κλεινίας"><label>ΚΛ.</label>
+          <milestone unit="line" ed="Burnet" n="986a4"/>πῶς γὰρ οὔκ, ὦ ξένε; κάκιστος μὲν οὖν.</said></p>
+          <p><said who="#Ἀθηναῖος"><label>ΑΘ.</label>
+          <milestone unit="line" ed="Burnet" n="986a5"/>τοῦτο τοίνυν, ὦ Κλεινία φίλε, περὶ ἐμὲ νῦν γιγνόμενον
+          <milestone unit="line" ed="Burnet" n="986a6"/>ἴσθι φανερῶς.</said></p>
+          <p><said who="#Κλεινίας"><label>ΚΛ.</label>
+          <milestone unit="line" ed="Burnet" n="986a7"/>πῶς λέγεις;</said></p>
+          <p><said who="#Ἀθηναῖος"><label>ΑΘ.</label>
+          <milestone unit="line" ed="Burnet" n="986a8"/>ἴστε ὀκτὼ δυνάμεις τῶν περὶ ὅλον οὐρανὸν γεγονυίας
+          <milestone unit="line" ed="Burnet" n="986a9"/>ἀδελφὰς ἀλλήλων, ὧν καθεώρακα ἐγώ—καὶ οὐδὲν μέγα διαπέπραγμαι· <milestone unit="section" resp="Stephanus" n="986b"/>
+          <milestone unit="line" ed="Burnet" n="986b1"/>ῥᾴδιον γὰρ καὶ ἑτέρῳ—τούτων δʼ εἰσὶ τρεῖς αὗται,
+          <milestone unit="line" ed="Burnet" n="986b2"/>μία μὲν ἡλίου, μία δὲ σελήνης, μία δὲ τῶν <del>πλανητῶν</del> ἄστρων
+          <milestone unit="line" ed="Burnet" n="986b3"/>ὧν ἐμνήσθημεν ὀλίγον ἔμπροσθεν, πέντε δὲ ἕτεραι. ταύτας
+          <milestone unit="line" ed="Burnet" n="986b4"/>δὴ πάσας καὶ τούτους τοὺς ἐν ταύταισιν εἴτε αὐτοὺς ἰόντας εἴτε
+          <milestone unit="line" ed="Burnet" n="986b5"/>φερομένους ἐν ὀχήμασι πορεύεσθαι ταύτῃ, μηδεὶς ἄλλως ποτὲ
+          <milestone unit="line" ed="Burnet" n="986b6"/>νομίσῃ πάντων ἡμῶν ὡς οἱ μὲν θεοί εἰσιν αὐτῶν, οἱ δʼ οὔ,
+          <milestone unit="line" ed="Burnet" n="986b7"/>μηδʼ ὡς οἱ μὲν γνήσιοι, οἱ δὲ τοιοῦτοί τινες οἵους οὐδὲ θέμις
+          <milestone unit="line" ed="Burnet" n="986b8"/>εἰπεῖν ἡμῶν οὐδενί, πάντες δὲ δὴ πάντας λέγωμέν τε καὶ <milestone unit="section" resp="Stephanus" n="986c"/>
+          <milestone unit="line" ed="Burnet" n="986c1"/>φῶμεν ἀδελφούς τʼ εἶναι καὶ ἐν ἀδελφαῖς μοίραις, καὶ τιμὰς
+          <milestone unit="line" ed="Burnet" n="986c2"/>ἀποδιδῶμεν μὴ τῷ μὲν ἐνιαυτόν, τῷ δὲ μῆνα, τοῖς δὲ μήτε
+          <milestone unit="line" ed="Burnet" n="986c3"/>τινὰ μοῖραν τάττωμεν μήτε τινὰ χρόνον ἐν ᾧ διεξέρχεται
+          <milestone unit="line" ed="Burnet" n="986c4"/>τὸν αὑτοῦ πόλον, συναποτελῶν κόσμον ὃν ἔταξεν λόγος ὁ
+          <milestone unit="line" ed="Burnet" n="986c5"/>πάντων θειότατος ὁρατόν· ὃν ὁ μὲν εὐδαίμων πρῶτον μὲν
+          <milestone unit="line" ed="Burnet" n="986c6"/>ἐθαύμασεν, ἔπειτα δὲ ἔρωτα ἔσχεν τοῦ καταμαθεῖν ὁπόσα
+          <milestone unit="line" ed="Burnet" n="986c7"/>θνητῇ φύσει δυνατά, ἡγούμενος ἄρισθʼ οὕτως εὐτυχέστατά τε <milestone unit="section" resp="Stephanus" n="986d"/>
+          <milestone unit="line" ed="Burnet" n="986d1"/>διάξειν τὸν βίον τελευτήσας τε εἰς τόπους ἥξειν προσήκοντας
+          <milestone unit="line" ed="Burnet" n="986d2"/>ἀρετῇ, καὶ μεμυημένος ἀληθῶς τε καὶ ὄντως, μεταλαβὼν
+          <milestone unit="line" ed="Burnet" n="986d3"/>φρονήσεως εἷς ὢν μιᾶς, τὸν ἐπίλοιπον χρόνον θεωρὸς τῶν
+          <milestone unit="line" ed="Burnet" n="986d4"/>καλλίστων γενόμενος, ὅσα κατʼ ὄψιν, διατελεῖ. νῦν δὴ τὸ
+          <milestone unit="line" ed="Burnet" n="986d5"/>μετὰ τοῦθʼ ἡμῖν λοιπὸν λέγειν ὅσοι τʼ εἰσίν, καὶ τίνες· οὐ γὰρ <milestone unit="section" resp="Stephanus" n="986e"/>
+          <milestone unit="line" ed="Burnet" n="986e1"/>μήποτε φανῶμεν ψευδεῖς. βεβαίως δὴ διισχυρίζομαι τό γε
+          <milestone unit="line" ed="Burnet" n="986e2"/>τοσοῦτον. λέγω γὰρ πάλιν ὀκτὼ μὲν εἶναι, τῶν δὲ ὀκτὼ
+          <milestone unit="line" ed="Burnet" n="986e3"/>τρεῖς μὲν εἰρῆσθαι, πέντε δʼ ἔτι λοιπάς. ἡ τετάρτη δὲ φορὰ
+          <milestone unit="line" ed="Burnet" n="986e4"/>καὶ διέξοδος ἅμα καὶ πέμπτη τάχει μὲν ἡλίῳ σχεδὸν ἴση, καὶ
+          <milestone unit="line" ed="Burnet" n="986e5"/>οὔτε βραδυτέρα οὔτε θάττων τό γʼ ἐπίπαν. δεῖ τούτων τριῶν
+          <milestone unit="line" ed="Burnet" n="986e6"/>ὄντων τὸν νοῦν ἱκανὸν ἔχοντα ἡγεῖσθαι. λέγωμεν δὴ ταύτας
+          <milestone unit="line" ed="Burnet" n="986e7"/>ἡλίου τʼ εἶναι καὶ ἑωσφόρου, καὶ τρίτου—ὡς μὲν ὀνόματι
+          <milestone unit="line" ed="Burnet" n="986e8"/>φράζειν οὐκ ἔστιν διὰ τὸ μὴ γιγνώσκεσθαι, τούτου δʼ αἴτιος
+          <milestone unit="line" ed="Burnet" n="986e9"/>ὁ πρῶτος ταῦτα κατιδὼν βάρβαρος ὤν·</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="987">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> παλαιὸς γὰρ δὴ <milestone n="987" unit="page"/><milestone unit="section" resp="Stephanus" n="987a"/>
+          <milestone unit="line" ed="Burnet" n="987a1"/>τρόπος ἔθρεψεν τοὺς πρώτους ταῦτα ἐννοήσαντας διὰ τὸ
+          <milestone unit="line" ed="Burnet" n="987a2"/>κάλλος τῆς θερινῆς ὥρας, ἣν Αἴγυπτός τε Συρία θʼ ἱκανῶς
+          <milestone unit="line" ed="Burnet" n="987a3"/>κέκτηται, φανεροὺς μὲν ὡς ἔπος εἰπεῖν ἀστέρας ἀεὶ σύμπαντας
+          <milestone unit="line" ed="Burnet" n="987a4"/>καθορῶντας, ἅτε νεφῶν καὶ ὑδάτων ἀπόπροσθεν ἀεὶ
+          <milestone unit="line" ed="Burnet" n="987a5"/>τοῦ κόσμου κεκτημένους, ὅθεν καὶ πανταχόσε καὶ δεῦρʼ
+          <milestone unit="line" ed="Burnet" n="987a6"/>ἐξήκει, βεβασανισμένα χρόνῳ μυριετεῖ τε καὶ ἀπείρῳ. διὸ
+          <milestone unit="line" ed="Burnet" n="987a7"/>θαρροῦντα χρὴ ταῦτα εἰς νόμους θέσθαι—τὸ γὰρ μὴ τίμια
+          <milestone unit="line" ed="Burnet" n="987a8"/>τὰ θεῖα εἶναι, τὰ δὲ τίμια, σαφῶς οὐκ ἐμφρόνων—ὅτι δὲ οὐκ <milestone unit="section" resp="Stephanus" n="987b"/>
+          <milestone unit="line" ed="Burnet" n="987b1"/>ὀνόματα ἔσχηκεν, τήν γε αἰτίαν χρὴ λέγεσθαι ταύτην. ἀλλὰ
+          <milestone unit="line" ed="Burnet" n="987b2"/>γὰρ ἐπωνυμίαν εἰλήφασιν θεῶν· ὁ μὲν γὰρ ἑωσφόρος ἕσπερός
+          <milestone unit="line" ed="Burnet" n="987b3"/>τε ὢν αὑτὸς ἀφροδίτης εἶναι σχεδὸν ἔχει λόγον καὶ μάλα
+          <milestone unit="line" ed="Burnet" n="987b4"/>Συρίῳ νομοθέτῃ πρέπον, ὁ δʼ ὁμόδρομος ἡλίῳ τε ἅμα καὶ
+          <milestone unit="line" ed="Burnet" n="987b5"/>τούτῳ σχεδὸν Ἑρμοῦ. τρεῖς δʼ ἔτι φορὰς λέγωμεν ἐπὶ δεξιὰ
+          <milestone unit="line" ed="Burnet" n="987b6"/>πορευομένων μετὰ σελήνης τε καὶ ἡλίου. ἕνα δὲ τὸν ὄγδοον
+          <milestone unit="line" ed="Burnet" n="987b7"/>χρὴ λέγειν, ὃν μάλιστά τις ἂν κόσμον προσαγορεύοι, ὃς ἐναντίος
+          <milestone unit="line" ed="Burnet" n="987b8"/>ἐκείνοις σύμπασιν πορεύεται, <add>οὐκ</add> ἄγων τοὺς ἄλλους,
+          <milestone unit="line" ed="Burnet" n="987b9"/>ὥς γε ἀνθρώποις φαίνοιτʼ ἂν ὀλίγα τούτων εἰδόσιν. ὅσα δὲ <milestone unit="section" resp="Stephanus" n="987c"/>
+          <milestone unit="line" ed="Burnet" n="987c1"/>ἱκανῶς ἴσμεν, ἀνάγκη λέγειν καὶ λέγομεν· ἡ γὰρ ὄντως
+          <milestone unit="line" ed="Burnet" n="987c2"/>οὖσα σοφία ταύτῃ πῃ φαίνεται τῷ καὶ σμικρὰ συννοίας ὀρθῆς
+          <milestone unit="line" ed="Burnet" n="987c3"/>θείας τε μετειληφότι. λοιποὶ δὴ τρεῖς ἀστέρες, ὧν εἷς μὲν
+          <milestone unit="line" ed="Burnet" n="987c4"/>βραδυτῆτι διαφέρων αὐτῶν ἐστι, Κρόνου δʼ αὐτόν τινες ἐπωνυμίαν
+          <milestone unit="line" ed="Burnet" n="987c5"/>φθέγγονται· τὸν δὲ μετὰ τοῦτον βραδυτῆτι λέγειν
+          <milestone unit="line" ed="Burnet" n="987c6"/>χρὴ Διός, Ἄρεως δὲ ὁ μετὰ τοῦτον, πάντων δὲ οὗτος
+          <milestone unit="line" ed="Burnet" n="987c7"/>ἐρυθρώτατον ἔχει χρῶμα. χαλεπὸν δὲ οὐδὲν τούτων κατανοῆσαί <milestone unit="section" resp="Stephanus" n="987d"/>
+          <milestone unit="line" ed="Burnet" n="987d1"/>τινα φράζοντός τινος, ἀλλὰ μαθόντα, ὡς λέγομεν,
+          <milestone unit="line" ed="Burnet" n="987d2"/>ἡγεῖσθαι δεῖ. <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="987d3"/>τόδε γε μὴν διανοηθῆναι χρὴ πάντʼ ἄνδρα Ἕλληνα, ὡς
+          <milestone unit="line" ed="Burnet" n="987d4"/>τόπον ἔχομεν τὸν τῶν Ἑλλήνων πρὸς ἀρετὴν ἐν τοῖς σχεδὸν
+          <milestone unit="line" ed="Burnet" n="987d5"/>ἄριστον· τὸ δʼ ἐπαινετὸν αὐτοῦ χρὴ λέγειν ὅτι μέσος ἂν εἴη
+          <milestone unit="line" ed="Burnet" n="987d6"/>χειμώνων τε καὶ τῆς θερινῆς φύσεως, ἡ δʼ ὑστεροῦσα ἡμῖν
+          <milestone unit="line" ed="Burnet" n="987d7"/>εἰς τὸ θερινὸν φύσις τοῦ περὶ τὸν ἐκεῖ τόπον, ὅπερ εἴπομεν,
+          <milestone unit="line" ed="Burnet" n="987d8"/>ὕστερον αὐτοῖς παραδέδωκεν τὸ τούτων τῶν θεῶν τοῦ κόσμου
+          <milestone unit="line" ed="Burnet" n="987d9"/>κατανόημα. λάβωμεν δὲ ὡς ὅτιπερ ἂν Ἕλληνες βαρβάρων <milestone unit="section" resp="Stephanus" n="987e"/>
+          <milestone unit="line" ed="Burnet" n="987e1"/>παραλάβωσι, κάλλιον τοῦτο εἰς τέλος ἀπεργάζονται·</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="988">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> καὶ δὴ
+          <milestone unit="line" ed="Burnet" n="987e2"/>καὶ περὶ τὰ νῦν λεγόμενα ταὐτὸν δεῖ διανοηθῆναι τοῦτο, ὡς
+          <milestone unit="line" ed="Burnet" n="987e3"/>χαλεπὸν μὲν πάντα τὰ τοιαῦτα ἀναμφισβητήτως ἐξευρίσκειν, <milestone n="988" unit="page"/><milestone unit="section" resp="Stephanus" n="988a"/>
+          <milestone unit="line" ed="Burnet" n="988a1"/>πολλὴ δʼ ἐλπὶς ἅμα καὶ καλὴ κάλλιον καὶ δικαιότερον
+          <milestone unit="line" ed="Burnet" n="988a2"/>ὄντως τῆς ἐκ τῶν βαρβάρων ἐλθούσης φήμης τε ἅμα καὶ
+          <milestone unit="line" ed="Burnet" n="988a3"/>θεραπείας πάντων τούτων τῶν θεῶν ἐπιμελήσεσθαι τοὺς
+          <milestone unit="line" ed="Burnet" n="988a4"/>Ἕλληνας, παιδείαις τε καὶ ἐκ Δελφῶν μαντείαις χρωμένους
+          <milestone unit="line" ed="Burnet" n="988a5"/>καὶ πάσῃ τῇ κατὰ νόμους θεραπείᾳ. τόδε δὲ μηδείς
+          <milestone unit="line" ed="Burnet" n="988a6"/>ποτε φοβηθῇ τῶν Ἑλλήνων, ὡς οὐ χρὴ περὶ τὰ θεῖά ποτε
+          <milestone unit="line" ed="Burnet" n="988a7"/>πραγματεύεσθαι θνητοὺς ὄντας, πᾶν δὲ τούτῳ διανοηθῆναι
+          <milestone unit="line" ed="Burnet" n="988a8"/>τοὐναντίον, ὡς οὔτε ἄφρον ἐστίν ποτε τὸ θεῖον οὔτε ἀγνοεῖ <milestone unit="section" resp="Stephanus" n="988b"/>
+          <milestone unit="line" ed="Burnet" n="988b1"/>που τὴν ἀνθρωπίνην φύσιν, ἀλλʼ οἶδεν ὅτι διδάσκοντος αὐτοῦ
+          <milestone unit="line" ed="Burnet" n="988b2"/>συνακολουθήσει καὶ μαθήσεται τὰ διδασκόμενα. ὅτι δὲ
+          <milestone unit="line" ed="Burnet" n="988b3"/>διδάσκει τοῦτο αὐτὸ ἡμᾶς, μανθάνομεν δὲ ἡμεῖς ἀριθμόν τε καὶ
+          <milestone unit="line" ed="Burnet" n="988b4"/>ἀριθμεῖν, οἶδεν δήπου. πάντων γὰρ ἀφρονέστατον ἂν εἴη
+          <milestone unit="line" ed="Burnet" n="988b5"/>τοῦτο ἀγνοοῦν· τὸ λεγόμενον γὰρ ἂν ὄντως αὐτὸ αὑτὸ ἀγνοοῖ,
+          <milestone unit="line" ed="Burnet" n="988b6"/>χαλεπαῖνον τῷ δυναμένῳ μανθάνειν, ἀλλʼ οὐ συγχαῖρον ἄνευ
+          <milestone unit="line" ed="Burnet" n="988b7"/>φθόνου διὰ θεὸν ἀγαθῷ γενομένῳ. λόγον δὴ καὶ πολὺν καὶ <milestone unit="section" resp="Stephanus" n="988c"/>
+          <milestone unit="line" ed="Burnet" n="988c1"/>καλὸν ἔχει, τότε μέν, ὅτε περὶ θεῶν ἦν ἀνθρώποις διανοήματα
+          <milestone unit="line" ed="Burnet" n="988c2"/>πρῶτα, ὥς τε ἐγένοντο οἷοί τε ἐγίγνοντο καὶ ὁ μὲν καὶ οἵας
+          <milestone unit="line" ed="Burnet" n="988c3"/>μετεχειρίζοντο πράξεις, μὴ κατὰ νοῦν τοῖς σώφροσιν λέγεσθαι
+          <milestone unit="line" ed="Burnet" n="988c4"/>μηδὲ φίλως, μηδʼ ὡς οἱ δεύτεροι, ἐν οἷς πρεσβύτατα μὲν τὰ
+          <milestone unit="line" ed="Burnet" n="988c5"/>πυρὸς ἐλέγετο καὶ ὕδατος καὶ τῶν ἄλλων σωμάτων, ὕστερα δὲ
+          <milestone unit="line" ed="Burnet" n="988c6"/>τὰ τῆς θαυμαστῆς ψυχῆς, καὶ φορὰ κρείττων καὶ τιμιωτέρα, ἣν
+          <milestone unit="line" ed="Burnet" n="988c7"/>σῶμα εἴληχεν φέρειν αὐτό τε ἑαυτὸ θερμότητι καὶ ψύξεσιν
+          <milestone unit="line" ed="Burnet" n="988c8"/>καὶ πᾶσιν τοῖς τοιούτοις, ἀλλʼ οὐ ψυχὴ σῶμά τε καὶ ἑαυτήν· <milestone unit="section" resp="Stephanus" n="988d"/>
+          <milestone unit="line" ed="Burnet" n="988d1"/>νῦν δʼ ὅτε λέγομεν ψυχὴν μέν, ἄνπερ ἐν σώματι γένηται,
+          <milestone unit="line" ed="Burnet" n="988d2"/>θαῦμα οὐδὲν κινεῖν τε καὶ περιφέρειν τοῦτο καὶ ἑαυτήν, οὐδʼ
+          <milestone unit="line" ed="Burnet" n="988d3"/>ἡμῖν ἀπιστεῖ ψυχὴ κατὰ λόγον οὐδένα ὡς βάρος οὐδὲν περιφέρειν
+          <milestone unit="line" ed="Burnet" n="988d4"/>δυναμένη. διὸ καὶ νῦν ἡμῶν ἀξιούντων, ψυχῆς οὔσης
+          <milestone unit="line" ed="Burnet" n="988d5"/>αἰτίας τοῦ ὅλου, καὶ πάντων μὲν τῶν ἀγαθῶν ὄντων τοιούτων,
+          <milestone unit="line" ed="Burnet" n="988d6"/>τῶν δὲ αὖ φλαύρων τοιούτων ἄλλων, τῆς μὲν φορᾶς πάσης <milestone unit="section" resp="Stephanus" n="988e"/>
+          <milestone unit="line" ed="Burnet" n="988e1"/>καὶ κινήσεως ψυχὴν αἰτίαν εἶναι θαῦμα οὐδέν, τὴν δʼ ἐπὶ
+          <milestone unit="line" ed="Burnet" n="988e2"/>τἀγαθὸν φορὰν καὶ κίνησιν τῆς ἀρίστης ψυχῆς εἶναι, τὴν δʼ
+          <milestone unit="line" ed="Burnet" n="988e3"/>ἐπὶ τοὐναντίον ἐναντίαν, νενικηκέναι δεῖ καὶ νικᾶν τὰ ἀγαθὰ
+          <milestone unit="line" ed="Burnet" n="988e4"/>τὰ μὴ τοιαῦτα.</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="989">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="988e5"/>ταῦτα ἡμῖν εἴρηται πάντα κατὰ τὴν τῶν ἀνοσίων τιμωρὸν <del>δὲ</del>
+          <milestone unit="line" ed="Burnet" n="988e6"/>δίκην· περὶ δὲ δὴ τὸ δοκιμαζόμενον οὐχ οἷόν τε ἡμῖν
+          <milestone unit="line" ed="Burnet" n="988e7"/>ἀπιστεῖν ὡς οὐ δεῖ τόν γε ἀγαθὸν σοφὸν ἡμᾶς ἡγεῖσθαι, <milestone n="989" unit="page"/><milestone unit="section" resp="Stephanus" n="989a"/>
+          <milestone unit="line" ed="Burnet" n="989a1"/>τὴν δὲ σοφίαν ταύτην, ἣν ζητοῦμεν πάλαι, ἴδωμεν ἄν ποτʼ
+          <milestone unit="line" ed="Burnet" n="989a2"/>ἄρα ἐπινοήσωμεν ἢ κατὰ παιδείαν ἢ κατὰ τέχνην, ἥντινα τοῦ
+          <milestone unit="line" ed="Burnet" n="989a3"/>γιγνώσκειν ἐνδεεῖς ὄντες τῶν δικαίων, ἀγνώμονες ἂν εἶμεν
+          <milestone unit="line" ed="Burnet" n="989a4"/>ὄντες τοιοῦτοι. δοκοῦμεν δή μοι, καὶ λεκτέον· ἄνω γὰρ καὶ
+          <milestone unit="line" ed="Burnet" n="989a5"/>κάτω ζητῶν ᾗ μοι καταφανὴς γέγονεν, πειράσομαι δήλην
+          <milestone unit="line" ed="Burnet" n="989a6"/>ὑμῖν αὐτὴν ἀποτελεῖν. τὸ δὴ μέγιστον ἀρετῆς οὐ καλῶς
+          <milestone unit="line" ed="Burnet" n="989a7"/>πραττόμενον ἡμῖν γέγονεν αἴτιον, ὡς ἄρτι σημαίνειν ἐκ τῶν <milestone unit="section" resp="Stephanus" n="989b"/>
+          <milestone unit="line" ed="Burnet" n="989b1"/>εἰρημένων μοι σφόδρα δοκεῖ. μεῖζον μὲν γὰρ ἀρετῆς μηδεὶς
+          <milestone unit="line" ed="Burnet" n="989b2"/>ἡμᾶς ποτε πείσῃ τῆς εὐσεβείας εἶναι τῷ θνητῷ γένει· τοῦτο
+          <milestone unit="line" ed="Burnet" n="989b3"/>δʼ ὅτι διʼ ἀμαθίαν τὴν μεγίστην ἐν ταῖς ἀρίσταις φύσεσιν
+          <milestone unit="line" ed="Burnet" n="989b4"/>οὐ γέγονεν, λεκτέον. ἄρισται δʼ εἰσὶν αἱ χαλεπώτατα μὲν ἂν
+          <milestone unit="line" ed="Burnet" n="989b5"/>γενόμεναι, μέγιστον δὲ ὄφελος, ἂν γίγνωνται· τά τε γὰρ τῆς
+          <milestone unit="line" ed="Burnet" n="989b6"/>βραδείας τε καὶ τῆς ἐναντίας φύσεως μετρίως ἀποδεχομένη
+          <milestone unit="line" ed="Burnet" n="989b7"/>ψυχὴ καὶ πρᾴως, εὔκολος ἂν εἴη, τήν τε ἀνδρείαν ἀγαμένη,
+          <milestone unit="line" ed="Burnet" n="989b8"/>καὶ πρὸς τὸ σωφρονεῖν εὐπειθής, καὶ τό γε μέγιστον, ἐν <milestone unit="section" resp="Stephanus" n="989c"/>
+          <milestone unit="line" ed="Burnet" n="989c1"/>ταύταις ταῖς φύσεσιν δυναμένη μανθάνειν καὶ μνήμων οὖσα,
+          <milestone unit="line" ed="Burnet" n="989c2"/>εὖ μάλα χαίρειν τούτοις αὐτοῖς δύναιτʼ ἂν φιλομαθὴς ὥστʼ
+          <milestone unit="line" ed="Burnet" n="989c3"/>εἶναι. ταῦτα γὰρ οὔτε ῥᾴδια φύεσθαι, γενόμενά τε, καὶ
+          <milestone unit="line" ed="Burnet" n="989c4"/>τροφῆς καὶ παιδείας τυχόντα ἧς δεῖ, τοὺς πλείστους αὐτῶν
+          <milestone unit="line" ed="Burnet" n="989c5"/>καὶ χείρους κατέχειν ὀρθότατα δύναιτʼ ἂν τῷ φρονεῖν καὶ
+          <milestone unit="line" ed="Burnet" n="989c6"/>πράττειν καὶ λέγειν περὶ θεοὺς ἕκαστα ὡς δεῖ τε καὶ ὅτε δεῖ,
+          <milestone unit="line" ed="Burnet" n="989c7"/>περὶ θυσίας τε καὶ καθαρμοὺς τῶν περὶ θεούς τε καὶ ἀνθρώπους,
+          <milestone unit="line" ed="Burnet" n="989c8"/>οὐ σχήμασι τεχνάζοντας, ἀλλὰ ἀληθείᾳ τιμῶντας <milestone unit="section" resp="Stephanus" n="989d"/>
+          <milestone unit="line" ed="Burnet" n="989d1"/>ἀρετήν, ὃ δὴ καὶ μέγιστόν ἐστι συμπάντων πάσῃ τῇ πόλει.
+          <milestone unit="line" ed="Burnet" n="989d2"/>τοῦτο δὴ οὖν τὸ μέρος εἶναί φαμεν φύσει κυριώτατον καὶ
+          <milestone unit="line" ed="Burnet" n="989d3"/>δυνατὸν ὡς οἷόν τε κάλλιστα καὶ ἄριστα μαθεῖν, εἰ διδάσκοι
+          <milestone unit="line" ed="Burnet" n="989d4"/>τις. ἀλλʼ οὐδʼ ἂν διδάξειεν, εἰ μὴ θεὸς ὑφηγοῖτο· εἰ τʼ οὖν
+          <milestone unit="line" ed="Burnet" n="989d5"/>διδάσκοι, κατὰ τρόπον δὲ μὴ δρῷ τὸ τοιοῦτον, κρεῖττον μὴ
+          <milestone unit="line" ed="Burnet" n="989d6"/>μανθάνειν. ὅμως δʼ ἐκ τῶν νῦν λεγομένων ἀνάγκη μαθεῖν
+          <milestone unit="line" ed="Burnet" n="989d7"/>ταῦτα καὶ ἐμὲ λέγειν τὴν τοιαύτην τε καὶ ἀρίστην φύσιν. <milestone unit="section" resp="Stephanus" n="989e"/>
+          <milestone unit="line" ed="Burnet" n="989e1"/>πειρώμεθα δὴ τῷ τε λόγῳ διεξελθεῖν ἅ τʼ ἐστὶν καὶ οἷα καὶ
+          <milestone unit="line" ed="Burnet" n="989e2"/>ὡς δεῖ μανθάνειν, κατὰ δύναμιν τήν τʼ ἐμὴν τοῦ λέγοντος <milestone n="990" unit="page"/><milestone unit="section" resp="Stephanus" n="990a"/>
+          <milestone unit="line" ed="Burnet" n="990a1"/>καὶ τὴν τῶν δυναμένων εἰσακοῦσαι, θεοσεβείας ᾧτινι τρόπῳ
+          <milestone unit="line" ed="Burnet" n="990a2"/>τις τίνα μαθήσεται.</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="990">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> σχεδὸν μὲν οὖν ἐστιν ἄτοπον ἀκούσαντι,
+          <milestone unit="line" ed="Burnet" n="990a3"/>τὸ δʼ ὄνομα αὐτοῦ λέγομεν ἡμεῖς γε, ὅ τις οὐκ ἄν ποτε
+          <milestone unit="line" ed="Burnet" n="990a4"/>δόξειεν διʼ ἀπειρίαν τοῦ πράγματος—ἀστρονομίαν—ἀγνοεῖ τε
+          <milestone unit="line" ed="Burnet" n="990a5"/>ὅτι σοφώτατον ἀνάγκη τὸν ἀληθῶς ἀστρονόμον εἶναι, μὴ τὸν
+          <milestone unit="line" ed="Burnet" n="990a6"/>καθʼ Ἡσίοδον ἀστρονομοῦντα καὶ πάντας τοὺς τοιούτους, οἷον
+          <milestone unit="line" ed="Burnet" n="990a7"/>δυσμάς τε καὶ ἀνατολὰς ἐπεσκεμμένον, ἀλλὰ τὸν τῶν ὀκτὼ
+          <milestone unit="line" ed="Burnet" n="990a8"/>περιόδων τὰς ἑπτὰ περιόδους, διεξιούσης τὸν αὑτῶν κύκλον <milestone unit="section" resp="Stephanus" n="990b"/>
+          <milestone unit="line" ed="Burnet" n="990b1"/>ἑκάστης οὕτως ὡς οὐκ ἂν ῥᾳδίως ποτὲ πᾶσα φύσις ἱκανὴ
+          <milestone unit="line" ed="Burnet" n="990b2"/>γένοιτο θεωρῆσαι, μὴ θαυμαστῆς μετέχουσα φύσεως. ὃ νῦν
+          <milestone unit="line" ed="Burnet" n="990b3"/>εἰρήκαμεν ἐροῦμέν τε, ὥς φαμεν, ὅπῃ δεῖ τε καὶ ὅπως χρεὼν
+          <milestone unit="line" ed="Burnet" n="990b4"/>μανθάνειν· πρῶτον δʼ ἡμῖν τόδε λεγέσθω. <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="990b5"/>σελήνη μὲν περίοδον τὴν αὑτῆς τάχιστα διέξεισιν, ἄγουσα
+          <milestone unit="line" ed="Burnet" n="990b6"/>μῆνα καὶ πανσέληνον πρώτην· δεύτερον δὲ κατανοεῖν δεῖ
+          <milestone unit="line" ed="Burnet" n="990b7"/>τὸν ἥλιον, τροπὰς ἄγοντα διὰ πάσης τῆς αὑτοῦ περιόδου, καὶ
+          <milestone unit="line" ed="Burnet" n="990b8"/>τούτῳ τοὺς συνδρόμους. ἵνα δὲ μὴ πολλάκις ταὐτὰ περὶ <milestone unit="section" resp="Stephanus" n="990c"/>
+          <milestone unit="line" ed="Burnet" n="990c1"/>τῶν αὐτῶν διαλεγώμεθα, τὰς ἄλλας ὅσας ἐν τῷ πρόσθεν
+          <milestone unit="line" ed="Burnet" n="990c2"/>διεξήλθομεν ὁδοὺς τούτων οὐ ῥᾴδιον συννοεῖν, ἐπὶ δὲ ταῦτα
+          <milestone unit="line" ed="Burnet" n="990c3"/>παρασκευάζοντας φύσεις οἵας δυνατὸν εἶναι, χρεὼν πολλὰ
+          <milestone unit="line" ed="Burnet" n="990c4"/>προδιδάσκοντα καὶ ἐθίζοντα ἀεὶ διαπονήσασθαι παῖδα ὄντα
+          <milestone unit="line" ed="Burnet" n="990c5"/>καὶ νεανίσκον. διὸ μαθημάτων δέον ἂν εἴη· τὸ δὲ μέγιστόν
+          <milestone unit="line" ed="Burnet" n="990c6"/>τε καὶ πρῶτον καὶ ἀριθμῶν αὐτῶν ἀλλʼ οὐ σώματα ἐχόντων,
+          <milestone unit="line" ed="Burnet" n="990c7"/>ἀλλὰ ὅλης τῆς τοῦ περιττοῦ τε καὶ ἀρτίου γενέσεώς τε καὶ
+          <milestone unit="line" ed="Burnet" n="990c8"/>δυνάμεως, ὅσην παρέχεται πρὸς τὴν τῶν ὄντων φύσιν. <milestone unit="section" resp="Stephanus" n="990d"/>
+          <milestone unit="line" ed="Burnet" n="990d1"/>ταῦτα δὲ μαθόντι τούτοις ἐφεξῆς ἐστιν ὃ καλοῦσι μὲν
+          <milestone unit="line" ed="Burnet" n="990d2"/>σφόδρα γελοῖον ὄνομα γεωμετρίαν, τῶν οὐκ ὄντων δὲ
+          <milestone unit="line" ed="Burnet" n="990d3"/>ὁμοίων ἀλλήλοις φύσει ἀριθμῶν ὁμοίωσις πρὸς τὴν τῶν
+          <milestone unit="line" ed="Burnet" n="990d4"/>ἐπιπέδων μοῖραν γεγονυῖά ἐστιν διαφανής· ὃ δὴ θαῦμα οὐκ
+          <milestone unit="line" ed="Burnet" n="990d5"/>ἀνθρώπινον ἀλλὰ γεγονὸς θεῖον φανερὸν ἂν γίγνοιτο τῷ
+          <milestone unit="line" ed="Burnet" n="990d6"/>δυναμένῳ συννοεῖν. μετὰ δὲ ταύτην τοὺς τρὶς ηὐξημένους
+          <milestone unit="line" ed="Burnet" n="990d7"/>καὶ τῇ στερεᾷ φύσει ὁμοίους· τοὺς δὲ ἀνομοίους αὖ γεγονότας
+          <milestone unit="line" ed="Burnet" n="990d8"/>ἑτέρᾳ τέχνῃ ὁμοιοῖ, ταύτῃ ἣν δὴ στερεομετρίαν ἐκάλεσαν <milestone unit="section" resp="Stephanus" n="990e"/>
+          <milestone unit="line" ed="Burnet" n="990e1"/>οἱ προστυχεῖς αὐτῇ γεγονότες· ὃ δὲ θεῖόν τʼ ἐστὶν καὶ θαυμαστὸν
+          <milestone unit="line" ed="Burnet" n="990e2"/>τοῖς ἐγκαθορῶσί τε καὶ διανοουμένοις ὡς περὶ τὸ
+          <milestone unit="line" ed="Burnet" n="990e3"/>διπλάσιον ἀεὶ στρεφομένης τῆς δυνάμεως καὶ τῆς ἐξ ἐναντίας
+          <milestone unit="line" ed="Burnet" n="990e4"/>ταύτῃ καθʼ ἑκάστην ἀναλογίαν εἶδος καὶ γένος ἀποτυποῦται <milestone n="991" unit="page"/><milestone unit="section" resp="Stephanus" n="991a"/>
+          <milestone unit="line" ed="Burnet" n="991a1"/>πᾶσα ἡ φύσις.</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="991">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> ἡ μὲν δὴ πρώτη τοῦ διπλασίου κατʼ ἀριθμὸν
+          <milestone unit="line" ed="Burnet" n="991a2"/>ἓν πρὸς δύο κατὰ λόγον φερομένη, διπλάσιον δὲ ἡ κατὰ
+          <milestone unit="line" ed="Burnet" n="991a3"/>δύναμιν οὖσα· ἡ δʼ εἰς τὸ στερεόν τε καὶ ἁπτὸν πάλιν αὖ
+          <milestone unit="line" ed="Burnet" n="991a4"/>διπλάσιον, ἀφʼ ἑνὸς εἰς ὀκτὼ διαπορευθεῖσα· ἡ δὲ διπλασίου
+          <milestone unit="line" ed="Burnet" n="991a5"/>μὲν εἰς μέσον, ἴσως δὲ τοῦ ἐλάττονος πλέον ἔλαττόν τε τοῦ
+          <milestone unit="line" ed="Burnet" n="991a6"/>μείζονος, τὸ δʼ ἕτερον τῷ αὐτῷ μέρει τῶν ἄκρων αὐτῶν
+          <milestone unit="line" ed="Burnet" n="991a7"/>ὑπερέχον τε καὶ ὑπερεχόμενον—ἐν μέσῳ δὲ τοῦ ἓξ πρὸς τὰ <milestone unit="section" resp="Stephanus" n="991b"/>
+          <milestone unit="line" ed="Burnet" n="991b1"/>δώδεκα συνέβη τό τε ἡμιόλιον καὶ ἐπίτριτον—τούτων αὐτῶν
+          <milestone unit="line" ed="Burnet" n="991b2"/>ἐν τῷ μέσῳ ἐπʼ ἀμφότερα στρεφομένη τοῖς ἀνθρώποις σύμφωνον
+          <milestone unit="line" ed="Burnet" n="991b3"/>χρείαν καὶ σύμμετρον ἀπενείματο παιδιᾶς ῥυθμοῦ τε
+          <milestone unit="line" ed="Burnet" n="991b4"/>καὶ ἁρμονίας χάριν, εὐδαίμονι χορείᾳ Μουσῶν δεδομένη. <milestone ed="P" unit="para"/>
+          <milestone unit="line" ed="Burnet" n="991b5"/>ταῦτα μὲν οὖν δὴ ταύτῃ γιγνέσθω τε καὶ ἐχέτω σύμπαντα·
+          <milestone unit="line" ed="Burnet" n="991b6"/>τὸ δʼ ἐπὶ τούτοις τέλος, εἰς θείαν γένεσιν ἅμα καὶ τὴν
+          <milestone unit="line" ed="Burnet" n="991b7"/>τῶν ὁρατῶν καλλίστην τε καὶ θειοτάτην φύσιν ἰτέον, ὅσην
+          <milestone unit="line" ed="Burnet" n="991b8"/>ἀνθρώποις θεὸς ἔδωκεν κατιδεῖν, ἣν οὔποτε ἄνευ τῶν νῦν <milestone unit="section" resp="Stephanus" n="991c"/>
+          <milestone unit="line" ed="Burnet" n="991c1"/>διειρημένων μὴ κατιδὼν ἐπεύξηταί τις ῥᾳστώνῃ παραλαβεῖν.
+          <milestone unit="line" ed="Burnet" n="991c2"/>πρὸς τούτοις δὲ τὸ καθʼ ἓν τῷ κατʼ εἴδη προσακτέον ἐν
+          <milestone unit="line" ed="Burnet" n="991c3"/>ἑκάσταις ταῖς συνουσίαις, ἐρωτῶντά τε καὶ ἐλέγχοντα τὰ μὴ
+          <milestone unit="line" ed="Burnet" n="991c4"/>καλῶς ῥηθέντα· πάντως γὰρ καλλίστη καὶ πρώτη βάσανος
+          <milestone unit="line" ed="Burnet" n="991c5"/>ἀνθρώποις ὀρθῶς γίγνεται, ὅσαι δὲ οὐκ οὖσαι προσποιοῦνται,
+          <milestone unit="line" ed="Burnet" n="991c6"/>ματαιότατος πόνος ἁπάντων. ἔτι δὲ τὴν ἀκρίβειαν τοῦ
+          <milestone unit="line" ed="Burnet" n="991c7"/>χρόνου ἡμῖν ληπτέον, ὡς ἀκριβῶς ἀποτελεῖ πάντα τὰ κατʼ <milestone unit="section" resp="Stephanus" n="991d"/>
+          <milestone unit="line" ed="Burnet" n="991d1"/>οὐρανὸν γιγνόμενα, ἵνʼ ὁ πιστεύσας ὡς ὁ λόγος ἀληθὴς
+          <milestone unit="line" ed="Burnet" n="991d2"/>γέγονεν ὅτι πρεσβύτερόν τʼ ἐστὶν ἅμα καὶ θειότερον ψυχὴ
+          <milestone unit="line" ed="Burnet" n="991d3"/>σώματος, ἡγήσαιτʼ ἂν παγκάλως τε καὶ ἱκανῶς εἰρῆσθαι τὸ
+          <milestone unit="line" ed="Burnet" n="991d4"/>θεῶν εἶναι πάντα πλέα καὶ μηδέποτε λήθῃ μηδὲ ἀμελείᾳ τῶν
+          <milestone unit="line" ed="Burnet" n="991d5"/>κρειττόνων ἡμᾶς παρωλιγωρῆσθαι. νοητέον δʼ ἐστὶν περὶ
+          <milestone unit="line" ed="Burnet" n="991d6"/>πάντα τὰ τοιαῦτα τόδε, ὡς, ἐὰν μέν τις ἕκαστα τούτων ὀρθῶς
+          <milestone unit="line" ed="Burnet" n="991d7"/>λαμβάνῃ, μέγʼ ὄφελος γίγνεται τῷ παραλαμβάνοντι κατὰ
+          <milestone unit="line" ed="Burnet" n="991d8"/>τρόπον, εἰ δὲ μή, θεὸν ἄμεινον ἀεὶ καλεῖν· ὁ δὲ τρόπος ὅδε <milestone unit="section" resp="Stephanus" n="991e"/> —
+          <milestone unit="line" ed="Burnet" n="991e1"/>ἀνάγκη γὰρ τό γε τοσοῦτον φράζειν—πᾶν διάγραμμα
+          <milestone unit="line" ed="Burnet" n="991e2"/>ἀριθμοῦ τε σύστημα καὶ ἁρμονίας σύστασιν ἅπασαν τῆς τε
+          <milestone unit="line" ed="Burnet" n="991e3"/>τῶν ἄστρων περιφορᾶς τὴν ὁμολογίαν οὖσαν μίαν ἁπάντων
+          <milestone unit="line" ed="Burnet" n="991e4"/>ἀναφανῆναι δεῖ τῷ κατὰ τρόπον μανθάνοντι, φανήσεται δέ,
+          <milestone unit="line" ed="Burnet" n="991e5"/>ἄν, ὃ λέγομεν, ὀρθῶς τις εἰς ἓν βλέπων μανθάνῃ—</said></p>
+        </div>
+
+        <div type="textpart" subtype="section" resp="perseus" n="992">
+          <p><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> δεσμὸς <milestone n="992" unit="page"/><milestone unit="section" resp="Stephanus" n="992a"/>
+          <milestone unit="line" ed="Burnet" n="992a1"/>γὰρ πεφυκὼς πάντων τούτων εἷς ἀναφανήσεται διανοουμένοις —
+          <milestone unit="line" ed="Burnet" n="992a2"/>εἰ δʼ ἄλλως πως ταῦτα μεταχειριεῖταί τις, τύχην δεῖ καλεῖν,
+          <milestone unit="line" ed="Burnet" n="992a3"/>ὥσπερ καὶ λέγομεν. οὐ γὰρ ἄνευ γε τούτων μήποτέ τις ἐν
+          <milestone unit="line" ed="Burnet" n="992a4"/>πόλεσιν εὐδαίμων γένηται φύσις, ἀλλʼ οὗτος ὁ τρόπος, αὕτη
+          <milestone unit="line" ed="Burnet" n="992a5"/>ἡ τροφή, ταῦτα τὰ μαθήματα· εἴτε χαλεπὰ εἴτε ῥᾴδια, ταύτῃ
+          <milestone unit="line" ed="Burnet" n="992a6"/>πορευτέον. ἀμελῆσαι δὲ οὐ θεμιτόν ἐστιν θεῶν, καταφανοῦς
+          <milestone unit="line" ed="Burnet" n="992a7"/>γενομένης τῆς πάντων αὐτῶν κατὰ τρόπον λεγομένης φήμης <milestone unit="section" resp="Stephanus" n="992b"/>
+          <milestone unit="line" ed="Burnet" n="992b1"/>εὐτυχοῦς. τὸν δὲ σύμπαντα ταῦτα οὕτως εἰληφότα, τοῦτον
+          <milestone unit="line" ed="Burnet" n="992b2"/>λέγω τὸν ἀληθέστατα σοφώτατον· ὃν καὶ διισχυρίζομαι
+          <milestone unit="line" ed="Burnet" n="992b3"/>παίζων καὶ σπουδάζων ἅμα, ὅτε θανάτῳ τις τῶν τοιούτων
+          <milestone unit="line" ed="Burnet" n="992b4"/>τὴν αὑτοῦ μοῖραν ἀναπλήσει, σχεδὸν ἐάνπερ ἔτʼ ἀποθανὼν
+          <milestone unit="line" ed="Burnet" n="992b5"/>ᾖ, μήτε μεθέξειν ἔτι πολλῶν τότε καθάπερ νῦν αἰσθήσεων,
+          <milestone unit="line" ed="Burnet" n="992b6"/>μιᾶς τε μοίρας μετειληφότα μόνον καὶ ἐκ πολλῶν ἕνα
+          <milestone unit="line" ed="Burnet" n="992b7"/>γεγονότα, εὐδαίμονά τε ἔσεσθαι καὶ σοφώτατον ἅμα καὶ
+          <milestone unit="line" ed="Burnet" n="992b8"/>μακάριον, εἴτε τις ἐν ἠπείροις εἴτʼ ἐν νήσοις μακάριος ὢν <milestone unit="section" resp="Stephanus" n="992c"/>
+          <milestone unit="line" ed="Burnet" n="992c1"/>ζῇ, κἀκεῖνον μεθέξειν τῆς τοιαύτης ἀεὶ τύχης, κεἴτε δημοσίᾳ
+          <milestone unit="line" ed="Burnet" n="992c2"/>τις ἐπιτηδεύσας ταῦτα εἴτε ἰδίᾳ διαβιῷ, τὰ αὐτὰ καὶ ὡσαύτως
+          <milestone unit="line" ed="Burnet" n="992c3"/>αὐτὸν πράξειν παρὰ θεῶν. ὃ δὲ κατʼ ἀρχάς τε ἐλέγομεν,
+          <milestone unit="line" ed="Burnet" n="992c4"/>καὶ νῦν αὑτὸς πάρεστι λόγος ἀληθὴς ὄντως, ὡς οὐ δυνατὸν
+          <milestone unit="line" ed="Burnet" n="992c5"/>ἀνθρώποις τελέως μακαρίοις τε καὶ εὐδαίμοσι γενέσθαι πλὴν
+          <milestone unit="line" ed="Burnet" n="992c6"/>ὀλίγων, ἔστιν ταῦτα ὀρθῶς εἰρημένα· ὁπόσοι γὰρ θεῖοι καὶ
+          <milestone unit="line" ed="Burnet" n="992c7"/>σώφρονες ἅμα τῆς ἄλλης τε μετέχοντες ἀρετῆς φύσει, πρὸς <milestone unit="section" resp="Stephanus" n="992d"/>
+          <milestone unit="line" ed="Burnet" n="992d1"/>δὲ τούτοις ὅσα μαθήματος ἔχεται μακαρίου πάντα εἰληφότες —
+          <milestone unit="line" ed="Burnet" n="992d2"/>ἃ δʼ ἔστιν εἰρήκαμεν—τούτοισιν μόνοις τὰ τοῦ δαιμονίου
+          <milestone unit="line" ed="Burnet" n="992d3"/>σύμπαντα ἱκανῶς εἴληχέ τε καὶ ἔχει. τοῖς μὲν οὖν ταῦτα
+          <milestone unit="line" ed="Burnet" n="992d4"/>οὕτω διαπονήσασιν ἰδίᾳ λέγομεν καὶ δημοσίᾳ κατὰ νόμον
+          <milestone unit="line" ed="Burnet" n="992d5"/>τίθεμεν, εἰς πρεσβύτου τέλος ἀφικομένοις τὰς μεγίστας
+          <milestone unit="line" ed="Burnet" n="992d6"/>ἀρχὰς παραδίδοσθαι δεῖν, τοὺς δʼ ἄλλους τούτοις συνεπομένους
+          <milestone unit="line" ed="Burnet" n="992d7"/>εὐφημεῖν πάντας θεοὺς ἅμα καὶ πάσας, καὶ τὸν
+          <milestone unit="line" ed="Burnet" n="992d8"/>νυκτερινὸν σύλλογον ἐπὶ ταύτην τὴν σοφίαν ἱκανῶς γνόντας <milestone unit="section" resp="Stephanus" n="992e"/>
+          <milestone unit="line" ed="Burnet" n="992e1"/>τε καὶ δοκιμάσαντας ἡμᾶς ὀρθότατα πάντας παρακαλεῖν.</said></p>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>
