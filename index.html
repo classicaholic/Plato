@@ -1,0 +1,3124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plato’s Dialogues - Complete Works</title>
+  <meta name="generator" content="ALEXANDREIA Press TEI-to-HTML Converter (Since 2026)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3ede0;
+      --surface: #faf6ec;
+      --border: #d5cab4;
+      --border-hover: #204468;
+      --text: #252019;
+      --text-muted: #625849;
+      --accent: #204468;
+      --accent-soft: #e6ecf0;
+      --greek: #2c261e;
+      --num: #857966;
+      --shadow: 0 1px 3px rgba(37, 32, 25, 0.06);
+      --shadow-hover: 0 4px 12px rgba(32, 68, 104, 0.12);
+      --greek-font: "Gentium Plus", "New Athena Unicode", "Noto Serif", "Palatino Linotype", Georgia, serif;
+      --ui-font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--ui-font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3.5rem;
+    }
+
+    .header-top {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin: 0 -1.25rem;
+      padding: 1.25rem 1.25rem 0.9rem;
+      background-color: var(--bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .header-top.is-scrolled {
+      border-bottom-color: #c5b89e;
+      box-shadow: 0 4px 14px rgba(37, 32, 25, 0.10);
+    }
+
+    .header-top.has-stuck-subbar {
+      border-bottom-color: var(--border);
+      box-shadow: none;
+    }
+
+    .brand-home {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-home:hover h1 {
+      color: var(--accent);
+    }
+
+    .brand-home h1 {
+      margin: 0;
+      font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      transition: color 0.14s ease, font-size 0.18s ease;
+    }
+
+    .brand-home .subtitle {
+      margin: 0.25rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      font-family: "Noto Serif", "Noto Sans KR", Georgia, serif;
+    }
+
+    .site-meta-header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-box {
+      width: 50%;
+      max-width: 100%;
+      margin-left: auto;
+      position: relative;
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 0.32rem;
+    }
+
+    .search-main-group {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: stretch;
+      gap: 0.32rem;
+    }
+
+    .search-field {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.65rem;
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      width: 100%;
+      min-width: 0;
+      padding: 0.42rem 0.65rem 0.42rem 1.95rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: var(--greek-font);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-box input::placeholder {
+      font-family: var(--ui-font);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(32, 68, 104, 0.14);
+    }
+
+    .greek-mode-btn {
+      position: relative;
+      flex-shrink: 0;
+      padding: 0 0.56rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      user-select: none;
+    }
+
+    .greek-mode-btn::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%) translateY(2px);
+      padding: 0.22rem 0.52rem;
+      border-radius: 5px;
+      background: var(--text);
+      color: var(--surface);
+      font-family: var(--ui-font);
+      font-size: 0.7rem;
+      font-weight: 500;
+      line-height: 1.3;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      box-shadow: 0 2px 6px rgba(37, 32, 25, 0.18);
+      z-index: 60;
+    }
+
+    .greek-mode-btn::before {
+      content: "";
+      position: absolute;
+      bottom: calc(100% + 3px);
+      left: 50%;
+      transform: translateX(-50%) translateY(2px);
+      border: 4px solid transparent;
+      border-top-color: var(--text);
+      border-bottom: 0;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      z-index: 60;
+    }
+
+    .greek-mode-btn:hover::after,
+    .greek-mode-btn:hover::before,
+    .greek-mode-btn:focus-visible::after,
+    .greek-mode-btn:focus-visible::before {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .greek-mode-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .greek-mode-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #faf6ec;
+    }
+
+    .search-mode-seg {
+      flex-shrink: 0;
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+      transition: opacity 0.14s ease;
+    }
+
+    .search-mode-seg.is-disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .search-mode-seg .seg-btn {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0 0.52rem;
+      font-family: var(--ui-font);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+      user-select: none;
+    }
+
+    .search-mode-seg .seg-btn + .seg-btn {
+      border-left: 1px solid var(--border);
+    }
+
+    .search-mode-seg .seg-btn:hover:not(.active) {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .search-mode-seg .seg-btn.active {
+      background: var(--accent);
+      color: #faf6ec;
+      font-weight: 600;
+    }
+
+    .search-submit-btn {
+      flex-shrink: 0;
+      padding: 0 0.78rem;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent);
+      color: #faf6ec;
+      font-family: var(--ui-font);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+      user-select: none;
+    }
+
+    .search-submit-btn:hover {
+      background: #173350;
+      border-color: #173350;
+    }
+
+    .greek-keymap-hint {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.35rem);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      align-items: flex-start;
+      gap: 0.25rem 0.5rem;
+      padding: 0.45rem 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(37, 32, 25, 0.10);
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .greek-keymap-hint .keymap-label {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .greek-keymap-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 0;
+    }
+
+    .greek-keymap-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.18rem 0.48rem;
+    }
+
+    .greek-keymap-row > span {
+      white-space: nowrap;
+    }
+
+    .search-box.greek-on .search-field:focus-within ~ .greek-keymap-hint {
+      display: flex;
+    }
+
+    .greek-keymap-hint b {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .greek-keymap-hint .hint-sep {
+      color: #b9ac95;
+    }
+
+    .latin-citations-hint {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.35rem);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 0.45rem 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(37, 32, 25, 0.10);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-height: 165px;
+      overflow-y: auto;
+    }
+
+    .search-box.latin-on .search-field:focus-within ~ .latin-citations-hint {
+      display: block;
+    }
+
+    .latin-citations-hint .citations-label {
+      font-weight: 600;
+      color: var(--text);
+      margin-right: 0.35rem;
+    }
+
+    .cit-inline-link {
+      display: inline;
+      border: none;
+      background: none;
+      padding: 0;
+      margin: 0;
+      color: var(--accent);
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: inherit;
+      line-height: inherit;
+      cursor: pointer;
+    }
+
+    .cit-inline-link:hover {
+      text-decoration: underline;
+    }
+
+    .latin-citations-hint .cit-sep {
+      color: #b9ac95;
+      margin: 0 0.25rem;
+      user-select: none;
+    }
+
+    .sources {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .source-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .source-label {
+      font-weight: 600;
+      color: var(--text);
+      min-width: 128px;
+    }
+
+    .source-val {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .sources a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .sources a:hover {
+      text-decoration: underline;
+    }
+
+    /* 전집 본문 검색 결과 패널 (검색어가 있을 때만 표시) */
+    .search-panel {
+      display: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-panel.active {
+      display: block;
+    }
+
+    .search-sticky-bar {
+      position: sticky;
+      top: calc(var(--header-h, 76px) - 1px);
+      z-index: 120;
+      background: rgba(243, 237, 224, 0.98);
+      backdrop-filter: blur(6px);
+      margin: 0 -1.25rem 1rem;
+      padding: 10px 1.25rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .search-sticky-bar.is-stuck {
+      border-bottom-color: #c5b89e;
+      box-shadow: 0 5px 14px rgba(37, 32, 25, 0.11);
+    }
+
+    .search-sticky-bar .lemma-matches-strip {
+      margin-top: 0;
+      margin-bottom: 0.58rem;
+    }
+
+    .search-bar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem 0.9rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .search-status {
+      font-weight: 500;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      line-height: 1.5;
+    }
+
+    .status-prefix {
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-right: 0.32em;
+    }
+
+    .status-query {
+      font-family: var(--greek-font);
+      font-weight: 700;
+      color: var(--text);
+      font-size: 1.04em;
+    }
+
+    .status-lemma-note {
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-left: 0.28em;
+    }
+
+    .status-lemma-grc {
+      font-family: var(--greek-font);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .status-sep {
+      color: #a89c87;
+      font-weight: 400;
+      margin: 0 0.34em;
+    }
+
+    .status-stats {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .status-empty {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .search-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .search-controls select {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.24rem 0.52rem;
+      font-size: 0.8rem;
+      line-height: 1.3;
+      font-family: inherit;
+      max-width: 245px;
+    }
+
+    .search-controls select option,
+    .search-controls select optgroup {
+      line-height: 1.2;
+      padding: 1px 4px;
+    }
+
+    @media (max-width: 720px) {
+      .search-controls select {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+
+    .search-controls .filter-toggle-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 0.24rem 0.62rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: inherit;
+      user-select: none;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .search-controls .filter-toggle-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .search-controls .filter-toggle-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #faf6ec;
+      font-weight: 500;
+    }
+
+    .search-controls .filter-toggle-btn.is-hidden {
+      display: none;
+    }
+
+    .search-controls button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.24rem 0.62rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: inherit;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .search-controls button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lemma-matches-strip {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.62rem 0.9rem;
+      background: #f5ebd2;
+      border: 1px solid #d9c8a0;
+      border-left: 3px solid #b8924a;
+      border-radius: 8px;
+      margin-bottom: 0.85rem;
+      font-size: 0.83rem;
+    }
+
+    .lemma-matches-strip.visible {
+      display: flex;
+    }
+
+    .lemma-matches-label {
+      font-weight: 600;
+      color: #593e10;
+      margin-right: 0.2rem;
+    }
+
+    .lemma-chip-btn {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.32rem;
+      padding: 0.2rem 0.62rem;
+      background: var(--surface);
+      border: 1px solid #d2c198;
+      border-radius: 999px;
+      color: var(--text);
+      font-family: var(--ui-font);
+      font-size: 0.81rem;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .lemma-chip-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lemma-chip-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #faf6ec;
+    }
+
+    .lemma-chip-btn .chip-grc {
+      font-family: var(--greek-font);
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .lemma-chip-btn .chip-meta {
+      font-size: 0.74rem;
+      opacity: 0.82;
+    }
+
+    .title-matches-strip {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--accent-soft);
+      border: 1px solid #bccad6;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.83rem;
+    }
+
+    .title-matches-strip.visible {
+      display: flex;
+    }
+
+    .title-matches-label {
+      font-weight: 600;
+      color: var(--accent);
+      margin-right: 0.25rem;
+    }
+
+    .title-match-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      padding: 0.2rem 0.6rem;
+      background: var(--surface);
+      border: 1px solid #b8c7d4;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .title-match-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .title-match-chip .chip-grc {
+      font-family: "Noto Serif", "Gentium Plus", serif;
+      color: var(--text-muted);
+      font-size: 0.9em;
+    }
+
+    .search-doc-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .search-doc-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid #e0d7c5;
+    }
+
+    .search-doc-title {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    .search-doc-title:hover .doc-en {
+      text-decoration: underline;
+    }
+
+    .search-doc-title .doc-en {
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 1.03rem;
+      font-weight: 600;
+    }
+
+    .search-doc-title .doc-grc {
+      font-family: "Noto Serif", "Gentium Plus", serif;
+      font-size: 0.95rem;
+      color: var(--greek);
+    }
+
+    .search-doc-title .doc-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .search-doc-count {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .hit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .hit-link {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text);
+      transition: background-color 0.12s ease;
+    }
+
+    .hit-link:hover {
+      background: #efe8d8;
+    }
+
+    .hit-sec {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #366590;
+      background: #e6ecf0;
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .hit-snippet {
+      font-family: "Gentium Plus", "New Athena Unicode", "Noto Serif", "Palatino Linotype", serif;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      color: #2c261e;
+      word-break: break-word;
+    }
+
+    .hit-snippet mark {
+      background: #f3de8a;
+      color: #1c1813;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .load-more-btn {
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      color: var(--accent);
+      padding: 0.45rem 1.25rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .load-more-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .search-notice {
+      padding: 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .columns-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .columns-grid.hidden {
+      display: none;
+    }
+
+    .column {
+      background: rgba(250, 246, 236, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 0.85rem;
+    }
+
+    .column.hidden {
+      display: none;
+    }
+
+    .column-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .column-header h2 {
+      margin: 0;
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+
+    .column-header .ko-title {
+      margin-top: 0.15rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .column-header .count {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .work-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .work-item.hidden {
+      display: none;
+    }
+
+    .work-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.62rem 0.72rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .work-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--num);
+      padding-top: 0.18rem;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .work-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .work-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .work-en {
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .alt-name {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .work-tlg {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .work-grc {
+      margin-top: 0.15rem;
+      font-family: "Noto Serif", "Gentium Plus", "Palatino Linotype", "Times New Roman", serif;
+      font-size: 0.92rem;
+      color: var(--greek);
+    }
+
+    .empty-msg {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .source-list-details {
+      margin-top: 2rem;
+      padding: 0.85rem 1.05rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .source-list-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .source-list-details ul {
+      margin: 0.75rem 0 0;
+      padding-left: 1.25rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+
+    .source-list-details li {
+      margin-bottom: 0.3rem;
+      break-inside: avoid;
+    }
+
+    .source-list-details a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+    }
+
+    .source-list-details a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 2.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .footer-left,
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .footer-left {
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    .footer-links {
+      margin-left: auto;
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 1140px) {
+      .search-box {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .columns-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .source-list-details ul {
+        columns: 1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 0.95rem 2.5rem;
+      }
+      .header-top {
+        margin: 0 -0.95rem;
+        padding: 0.52rem 0.95rem;
+        gap: 0.4rem;
+      }
+      .brand-home h1 {
+        font-size: 1.24rem;
+        line-height: 1.2;
+      }
+      .brand-home .subtitle {
+        margin-top: 0.08rem;
+        font-size: 0.78rem;
+      }
+      .search-box {
+        width: 100%;
+      }
+      .search-sticky-bar {
+        margin: 0 -0.95rem 0.75rem;
+        padding: 0.5rem 0.95rem 0.45rem;
+      }
+      .search-input-wrap {
+        flex-wrap: wrap;
+        gap: 0.28rem;
+      }
+      .search-main-group {
+        flex: 1 1 240px;
+        gap: 0.28rem;
+      }
+      .search-field {
+        flex: 1 1 140px;
+      }
+      .greek-keymap-hint {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      .search-submit-btn {
+        padding: 0 0.62rem;
+        font-size: 0.75rem;
+        border-radius: 7px;
+      }
+      .search-icon {
+        left: 0.55rem;
+        width: 13px;
+        height: 13px;
+      }
+      .search-box input {
+        padding: 0.36rem 0.55rem 0.36rem 1.75rem;
+        font-size: 0.86rem;
+        border-radius: 7px;
+      }
+      .search-box input::placeholder {
+        font-size: 0.76rem;
+      }
+      .greek-mode-btn {
+        padding: 0 0.48rem;
+        font-size: 0.78rem;
+        border-radius: 7px;
+      }
+      .search-mode-seg {
+        border-radius: 7px;
+      }
+      .search-mode-seg .seg-btn {
+        padding: 0 0.44rem;
+        font-size: 0.74rem;
+      }
+      .site-meta-header {
+        padding-bottom: 0.85rem;
+        margin-bottom: 1.1rem;
+      }
+      .columns-grid {
+        grid-template-columns: 1fr;
+      }
+      .source-label {
+        min-width: auto;
+      }
+      .hit-link {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-top" id="headerTop">
+      <div class="brand-home" id="brandHome" role="button" tabindex="0" title="목록으로 돌아가기 및 검색 초기화">
+        <h1>Plato’s Dialogues - Complete Works</h1>
+        <p class="subtitle">TLG 0059 · Πλάτωνος Ἅπαντα</p>
+      </div>
+      <div class="search-box greek-on" id="searchBox">
+        <form class="search-input-wrap" id="searchForm">
+          <div class="search-mode-seg" id="searchModeSeg" role="group" aria-label="Search mode">
+            <button type="button" class="seg-btn" data-mode="exact" aria-pressed="false" title="Exact spelling match">Exact Match</button>
+            <button type="button" class="seg-btn active" data-mode="lemma" aria-pressed="true" title="Search all inflected forms of the same lemma via Parser API">Lemma Search</button>
+          </div>
+          <div class="search-main-group">
+            <div class="search-field">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
+              </svg>
+              <input
+                type="search"
+                id="filterInput"
+                placeholder="Search by lemma..."
+                aria-label="Search full text of Plato's Dialogues"
+                autocomplete="off"
+                spellcheck="false"
+              >
+            </div>
+            <button
+              type="button"
+              id="greekModeBtn"
+              class="greek-mode-btn active"
+              aria-pressed="true"
+              data-tooltip="Toggle Greek / English"
+              aria-label="Toggle Greek / English"
+            >αβγ</button>
+            <button type="submit" id="searchSubmitBtn" class="search-submit-btn">Search</button>
+            <div class="latin-citations-hint" id="latinCitationsHint" onmousedown="event.preventDefault()">
+              <span class="citations-label">Citations:</span>
+          <button type="button" class="cit-inline-link" data-query="Hom. Il." title="Search citation: Hom. Il.">Hom. Il.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hom. Od." title="Search citation: Hom. Od.">Hom. Od.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. WD" title="Search citation: Hes. WD">Hes. WD</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Simonides" title="Search citation: Simonides">Simonides</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Parmenides" title="Search citation: Parmenides">Parmenides</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Unknown" title="Search citation: Unknown">Unknown</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Tyrtaeus" title="Search citation: Tyrtaeus">Tyrtaeus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Fr." title="Search citation: Aesch. Fr.">Aesch. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Pind. Fr." title="Search citation: Pind. Fr.">Pind. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Theognis" title="Search citation: Theognis">Theognis</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Niobe" title="Search citation: Aesch. Niobe">Aesch. Niobe</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch. Seven" title="Search citation: Aesch. Seven">Aesch. Seven</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Fr." title="Search citation: Eur. Fr.">Eur. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Fr. Antiope" title="Search citation: Eur. Fr. Antiope">Eur. Fr. Antiope</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Pindar" title="Search citation: Pindar">Pindar</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Solon" title="Search citation: Solon">Solon</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Soph. Fr." title="Search citation: Soph. Fr.">Soph. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aesch." title="Search citation: Aesch.">Aesch.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Alcidamas, a stylist of the school of Gorgias." title="Search citation: Alcidamas, a stylist of the school of Gorgias.">Alcidamas, a stylist of the school of Gorgias.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Anth. Pal." title="Search citation: Anth. Pal.">Anth. Pal.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Aristoph. Clouds" title="Search citation: Aristoph. Clouds">Aristoph. Clouds</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Antiope" title="Search citation: Eur. Antiope">Eur. Antiope</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Hippol." title="Search citation: Eur. Hippol.">Eur. Hippol.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Phoen." title="Search citation: Eur. Phoen.">Eur. Phoen.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Eur. Sthen. Fr." title="Search citation: Eur. Sthen. Fr.">Eur. Sthen. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hdt." title="Search citation: Hdt.">Hdt.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. Fr." title="Search citation: Hes. Fr.">Hes. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Hes. Theog." title="Search citation: Hes. Theog.">Hes. Theog.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Homeridae" title="Search citation: Homeridae">Homeridae</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Ibycus" title="Search citation: Ibycus">Ibycus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Lyr. Gr. Fr. Adesp." title="Search citation: Lyr. Gr. Fr. Adesp.">Lyr. Gr. Fr. Adesp.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Margites" title="Search citation: Margites">Margites</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Midas" title="Search citation: Midas">Midas</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Orpheus" title="Search citation: Orpheus">Orpheus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Plato" title="Search citation: Plato">Plato</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Soph. Thyest. Fr." title="Search citation: Soph. Thyest. Fr.">Soph. Thyest. Fr.</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Stasinus Cypria" title="Search citation: Stasinus Cypria">Stasinus Cypria</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Stesichorus" title="Search citation: Stesichorus">Stesichorus</button><span class="cit-sep">·</span><button type="button" class="cit-inline-link" data-query="Trag. Gr. Fr. Adesp." title="Search citation: Trag. Gr. Fr. Adesp.">Trag. Gr. Fr. Adesp.</button>
+        </div>
+            <div class="greek-keymap-hint" id="greekKeymapHint" aria-hidden="true" onmousedown="event.preventDefault()">
+              <span class="keymap-label">Greek Beta Code:</span>
+              <div class="greek-keymap-rows">
+                <div class="greek-keymap-row">
+                  <span><b>h</b>=η</span>
+                  <span><b>q</b>=θ</span>
+                  <span><b>c</b>=ξ</span>
+                  <span><b>u</b>=υ</span>
+                  <span><b>f</b>=φ</span>
+                  <span><b>x</b>=χ</span>
+                  <span><b>y</b>=ψ</span>
+                  <span><b>w</b>=ω</span>
+                </div>
+                <div class="greek-keymap-row">
+                  <span><b>)</b>=ʼ</span>
+                  <span><b>(</b>=ʻ</span>
+                  <span><b>/</b>=´</span>
+                  <span><b>\</b>=`</span>
+                  <span><b>=</b>=˜</span>
+                  <span><b>|</b>=ͺ</span>
+                  <span><b>+</b>=¨</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <header class="site-meta-header">
+      <div class="sources">
+        <div class="source-row">
+          <span class="source-label">Credit</span>
+          <span class="source-val">Plato, Platonis Opera, ed. John Burnet (Oxford: Clarendon Press, 1900–1907). Perseus Digital Library (<a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener noreferrer">https://www.perseus.tufts.edu/</a>).</span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">Original Source</span>
+          <span class="source-val"><a href="https://github.com/classicaholic/Plato-Dialogues/tree/main/tlg0059" target="_blank" rel="noopener noreferrer">https://github.com/classicaholic/Plato-Dialogues/tree/main/tlg0059</a></span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">This Repository</span>
+          <span class="source-val"><a href="https://classicaholic.synology.me/Plato/" target="_blank" rel="noopener noreferrer">https://classicaholic.synology.me/Plato/</a> · <a href="https://github.com/classicaholic/Plato-Dialogues/" target="_blank" rel="noopener noreferrer">https://github.com/classicaholic/Plato-Dialogues/</a></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="search-panel" id="searchPanel" aria-live="polite">
+        <div class="search-sticky-bar" id="searchStickyBar">
+          <div class="lemma-matches-strip" id="lemmaMatchesStrip"></div>
+          <div class="search-bar-meta">
+            <div class="search-status" id="searchStatus"></div>
+            <div class="search-controls">
+              <select id="searchDocFilter" aria-label="Filter by dialogue">
+                <option value="all">All dialogues</option>
+              </select>
+              <button type="button" id="optExact" class="filter-toggle-btn" aria-pressed="false">Exact Diacritics</button>
+              <button type="button" id="optWord" class="filter-toggle-btn" aria-pressed="false">Whole Word</button>
+              <button type="button" id="clearSearchBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+        <div class="title-matches-strip" id="titleMatchesStrip"></div>
+        <div id="searchResults"></div>
+      </section>
+
+      <div class="columns-grid" id="catalogue">
+      <section class="column" id="early">
+        <div class="column-header">
+          <div>
+            <h2>Early Dialogues</h2>
+            <div class="ko-title">초기 대화편</div>
+          </div>
+          <span class="count">15</span>
+        </div>
+        <ol class="work-list">
+          <li class="work-item" data-search="apology ἀπολογία σωκράτους tlg002 tlg0059.tlg002.perseus-grc2 apology.xml">
+            <a class="work-card" href="tlg0059.tlg002.perseus-grc2%20Apology.html">
+              <span class="work-num">01</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Apology</span>
+                  <span class="work-tlg">tlg002</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἀπολογία Σωκράτους</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="crito κρίτων tlg003 tlg0059.tlg003.perseus-grc2 crito.xml">
+            <a class="work-card" href="tlg0059.tlg003.perseus-grc2%20Crito.html">
+              <span class="work-num">02</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Crito</span>
+                  <span class="work-tlg">tlg003</span>
+                </div>
+                <div class="work-grc" lang="grc">Κρίτων</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="euthyphro εὐθύφρων tlg001 tlg0059.tlg001.perseus-grc1 euthyphro.xml">
+            <a class="work-card" href="tlg0059.tlg001.perseus-grc1%20Euthyphro.html">
+              <span class="work-num">03</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Euthyphro</span>
+                  <span class="work-tlg">tlg001</span>
+                </div>
+                <div class="work-grc" lang="grc">Εὐθύφρων</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="ion ἴων tlg027 tlg0059.tlg027.perseus-grc2 ion.xml">
+            <a class="work-card" href="tlg0059.tlg027.perseus-grc2%20Ion.html">
+              <span class="work-num">04</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Ion</span>
+                  <span class="work-tlg">tlg027</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἴων</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="laches λάχης tlg019 tlg0059.tlg019.perseus-grc2 laches.xml">
+            <a class="work-card" href="tlg0059.tlg019.perseus-grc2%20Laches.html">
+              <span class="work-num">05</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Laches</span>
+                  <span class="work-tlg">tlg019</span>
+                </div>
+                <div class="work-grc" lang="grc">Λάχης</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="hippias major greater hippias ἱππίας μείζων tlg025 tlg0059.tlg025.perseus-grc2 greater hippias.xml">
+            <a class="work-card" href="tlg0059.tlg025.perseus-grc2%20Greater%20Hippias.html">
+              <span class="work-num">06</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Hippias Major <span class="alt-name">/ Greater Hippias</span></span>
+                  <span class="work-tlg">tlg025</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἱππίας μείζων</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="hippias minor lesser hippias ἱππίας ἐλάττων tlg026 tlg0059.tlg026.perseus-grc2 lesser hippias.xml">
+            <a class="work-card" href="tlg0059.tlg026.perseus-grc2%20Lesser%20Hippias.html">
+              <span class="work-num">07</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Hippias Minor <span class="alt-name">/ Lesser Hippias</span></span>
+                  <span class="work-tlg">tlg026</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἱππίας ἐλάττων</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="euthydemus εὐθύδημος tlg021 tlg0059.tlg021.perseus-grc2 euthydemus.xml">
+            <a class="work-card" href="tlg0059.tlg021.perseus-grc2%20Euthydemus.html">
+              <span class="work-num">08</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Euthydemus</span>
+                  <span class="work-tlg">tlg021</span>
+                </div>
+                <div class="work-grc" lang="grc">Εὐθύδημος</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="lysis λύσις tlg020 tlg0059.tlg020.perseus-grc2 lysis.xml">
+            <a class="work-card" href="tlg0059.tlg020.perseus-grc2%20Lysis.html">
+              <span class="work-num">09</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Lysis</span>
+                  <span class="work-tlg">tlg020</span>
+                </div>
+                <div class="work-grc" lang="grc">Λύσις</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="charmides χαρμίδης tlg018 tlg0059.tlg018.perseus-grc2 charmides.xml">
+            <a class="work-card" href="tlg0059.tlg018.perseus-grc2%20Charmides.html">
+              <span class="work-num">10</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Charmides</span>
+                  <span class="work-tlg">tlg018</span>
+                </div>
+                <div class="work-grc" lang="grc">Χαρμίδης</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="meno μένων tlg024 tlg0059.tlg024.perseus-grc2 meno.xml">
+            <a class="work-card" href="tlg0059.tlg024.perseus-grc2%20Meno.html">
+              <span class="work-num">11</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Meno</span>
+                  <span class="work-tlg">tlg024</span>
+                </div>
+                <div class="work-grc" lang="grc">Μένων</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="gorgias γοργίας tlg023 tlg0059.tlg023.perseus-grc2 gorgias.xml">
+            <a class="work-card" href="tlg0059.tlg023.perseus-grc2%20Gorgias.html">
+              <span class="work-num">12</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Gorgias</span>
+                  <span class="work-tlg">tlg023</span>
+                </div>
+                <div class="work-grc" lang="grc">Γοργίας</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="protagoras πρωταγόρας tlg022 tlg0059.tlg022.perseus-grc2 protagoras.xml">
+            <a class="work-card" href="tlg0059.tlg022.perseus-grc2%20Protagoras.html">
+              <span class="work-num">13</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Protagoras</span>
+                  <span class="work-tlg">tlg022</span>
+                </div>
+                <div class="work-grc" lang="grc">Πρωταγόρας</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="menexenus μενέξενος tlg028 tlg0059.tlg028.perseus-grc2 menexenus.xml">
+            <a class="work-card" href="tlg0059.tlg028.perseus-grc2%20Menexenus.html">
+              <span class="work-num">14</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Menexenus</span>
+                  <span class="work-tlg">tlg028</span>
+                </div>
+                <div class="work-grc" lang="grc">Μενέξενος</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="cratylus κρατύλος tlg005 tlg0059.tlg005.perseus-grc2 cratylus.xml">
+            <a class="work-card" href="tlg0059.tlg005.perseus-grc2%20Cratylus.html">
+              <span class="work-num">15</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Cratylus</span>
+                  <span class="work-tlg">tlg005</span>
+                </div>
+                <div class="work-grc" lang="grc">Κρατύλος</div>
+              </div>
+            </a>
+          </li>
+        </ol>
+      </section>
+      <section class="column" id="middle">
+        <div class="column-header">
+          <div>
+            <h2>Middle Dialogues</h2>
+            <div class="ko-title">중기 대화편</div>
+          </div>
+          <span class="count">6</span>
+        </div>
+        <ol class="work-list">
+          <li class="work-item" data-search="republic πολιτεία tlg030 tlg0059.tlg030.perseus-grc2 republic.xml">
+            <a class="work-card" href="tlg0059.tlg030.perseus-grc2%20Republic.html">
+              <span class="work-num">01</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Republic</span>
+                  <span class="work-tlg">tlg030</span>
+                </div>
+                <div class="work-grc" lang="grc">Πολιτεία</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="symposion symposium συμπόσιον tlg011 tlg0059.tlg011.perseus-grc2 symposium.xml">
+            <a class="work-card" href="tlg0059.tlg011.perseus-grc2%20Symposium.html">
+              <span class="work-num">02</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Symposion <span class="alt-name">/ Symposium</span></span>
+                  <span class="work-tlg">tlg011</span>
+                </div>
+                <div class="work-grc" lang="grc">Συμπόσιον</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="phaedo φαίδων tlg004 tlg0059.tlg004.perseus-grc2 phaedo.xml">
+            <a class="work-card" href="tlg0059.tlg004.perseus-grc2%20Phaedo.html">
+              <span class="work-num">03</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Phaedo</span>
+                  <span class="work-tlg">tlg004</span>
+                </div>
+                <div class="work-grc" lang="grc">Φαίδων</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="phaedrus φαῖδρος tlg012 tlg0059.tlg012.perseus-grc2 phaedrus.xml">
+            <a class="work-card" href="tlg0059.tlg012.perseus-grc2%20Phaedrus.html">
+              <span class="work-num">04</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Phaedrus</span>
+                  <span class="work-tlg">tlg012</span>
+                </div>
+                <div class="work-grc" lang="grc">Φαῖδρος</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="theaetetus θεαίτητος tlg006 tlg0059.tlg006.perseus-grc2 theaetetus.xml">
+            <a class="work-card" href="tlg0059.tlg006.perseus-grc2%20Theaetetus.html">
+              <span class="work-num">05</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Theaetetus</span>
+                  <span class="work-tlg">tlg006</span>
+                </div>
+                <div class="work-grc" lang="grc">Θεαίτητος</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="parmenides παρμενίδης tlg009 tlg0059.tlg009.perseus-grc2 parmenides.xml">
+            <a class="work-card" href="tlg0059.tlg009.perseus-grc2%20Parmenides.html">
+              <span class="work-num">06</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Parmenides</span>
+                  <span class="work-tlg">tlg009</span>
+                </div>
+                <div class="work-grc" lang="grc">Παρμενίδης</div>
+              </div>
+            </a>
+          </li>
+        </ol>
+      </section>
+      <section class="column" id="late">
+        <div class="column-header">
+          <div>
+            <h2>Late Dialogues</h2>
+            <div class="ko-title">후기 대화편</div>
+          </div>
+          <span class="count">6</span>
+        </div>
+        <ol class="work-list">
+          <li class="work-item" data-search="politikos statesman πολιτικός tlg008 tlg0059.tlg008.perseus-grc2 statesman.xml">
+            <a class="work-card" href="tlg0059.tlg008.perseus-grc2%20Statesman.html">
+              <span class="work-num">01</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Politikos <span class="alt-name">/ Statesman</span></span>
+                  <span class="work-tlg">tlg008</span>
+                </div>
+                <div class="work-grc" lang="grc">Πολιτικός</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="nomoi laws νόμοι tlg034 tlg0059.tlg034.perseus-grc2 laws.xml">
+            <a class="work-card" href="tlg0059.tlg034.perseus-grc2%20Laws.html">
+              <span class="work-num">02</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Nomoi <span class="alt-name">/ Laws</span></span>
+                  <span class="work-tlg">tlg034</span>
+                </div>
+                <div class="work-grc" lang="grc">Νόμοι</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="timaeus τίμαιος tlg031 tlg0059.tlg031.perseus-grc2 timaeus.xml">
+            <a class="work-card" href="tlg0059.tlg031.perseus-grc2%20Timaeus.html">
+              <span class="work-num">03</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Timaeus</span>
+                  <span class="work-tlg">tlg031</span>
+                </div>
+                <div class="work-grc" lang="grc">Τίμαιος</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="sophistes sophist σοφιστής tlg007 tlg0059.tlg007.perseus-grc2 sophist.xml">
+            <a class="work-card" href="tlg0059.tlg007.perseus-grc2%20Sophist.html">
+              <span class="work-num">04</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Sophistes <span class="alt-name">/ Sophist</span></span>
+                  <span class="work-tlg">tlg007</span>
+                </div>
+                <div class="work-grc" lang="grc">Σοφιστής</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="philebus φίληβος tlg010 tlg0059.tlg010.perseus-grc2 philebus.xml">
+            <a class="work-card" href="tlg0059.tlg010.perseus-grc2%20Philebus.html">
+              <span class="work-num">05</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Philebus</span>
+                  <span class="work-tlg">tlg010</span>
+                </div>
+                <div class="work-grc" lang="grc">Φίληβος</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="critias κριτίας tlg032 tlg0059.tlg032.perseus-grc2 critias.xml">
+            <a class="work-card" href="tlg0059.tlg032.perseus-grc2%20Critias.html">
+              <span class="work-num">06</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Critias</span>
+                  <span class="work-tlg">tlg032</span>
+                </div>
+                <div class="work-grc" lang="grc">Κριτίας</div>
+              </div>
+            </a>
+          </li>
+        </ol>
+      </section>
+      <section class="column" id="spurious">
+        <div class="column-header">
+          <div>
+            <h2>Spurious Works</h2>
+            <div class="ko-title">위작</div>
+          </div>
+          <span class="count">9</span>
+        </div>
+        <ol class="work-list">
+          <li class="work-item" data-search="alcibiades 1 ἀλκιβιάδης αʹ tlg013 tlg0059.tlg013.perseus-grc2 alcibiades 1.xml">
+            <a class="work-card" href="tlg0059.tlg013.perseus-grc2%20Alcibiades%201.html">
+              <span class="work-num">01</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Alcibiades 1</span>
+                  <span class="work-tlg">tlg013</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἀλκιβιάδης αʹ</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="alcibiades 2 ἀλκιβιάδης βʹ tlg014 tlg0059.tlg014.perseus-grc2 alcibiades 2.xml">
+            <a class="work-card" href="tlg0059.tlg014.perseus-grc2%20Alcibiades%202.html">
+              <span class="work-num">02</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Alcibiades 2</span>
+                  <span class="work-tlg">tlg014</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἀλκιβιάδης βʹ</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="cleitophon κλειτοφῶν tlg029 tlg0059.tlg029.perseus-grc2 cleitophon.xml">
+            <a class="work-card" href="tlg0059.tlg029.perseus-grc2%20Cleitophon.html">
+              <span class="work-num">03</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Cleitophon</span>
+                  <span class="work-tlg">tlg029</span>
+                </div>
+                <div class="work-grc" lang="grc">Κλειτοφῶν</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="epinomis ἐπινομίς tlg035 tlg0059.tlg035.perseus-grc2 epinomis.xml">
+            <a class="work-card" href="tlg0059.tlg035.perseus-grc2%20Epinomis.html">
+              <span class="work-num">04</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Epinomis</span>
+                  <span class="work-tlg">tlg035</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἐπινομίς</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="hipparchus ἵππαρχος tlg015 tlg0059.tlg015.perseus-grc2 hipparchus.xml">
+            <a class="work-card" href="tlg0059.tlg015.perseus-grc2%20Hipparchus.html">
+              <span class="work-num">05</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Hipparchus</span>
+                  <span class="work-tlg">tlg015</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἵππαρχος</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="letters ἐπιστολαί tlg036 tlg0059.tlg036.perseus-grc2 letters.xml">
+            <a class="work-card" href="tlg0059.tlg036.perseus-grc2%20Letters.html">
+              <span class="work-num">06</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Letters</span>
+                  <span class="work-tlg">tlg036</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἐπιστολαί</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="lovers ἐρασταί tlg016 tlg0059.tlg016.perseus-grc2 lovers.xml">
+            <a class="work-card" href="tlg0059.tlg016.perseus-grc2%20Lovers.html">
+              <span class="work-num">07</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Lovers</span>
+                  <span class="work-tlg">tlg016</span>
+                </div>
+                <div class="work-grc" lang="grc">Ἐρασταί</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="minos μίνως tlg033 tlg0059.tlg033.perseus-grc2 minos.xml">
+            <a class="work-card" href="tlg0059.tlg033.perseus-grc2%20Minos.html">
+              <span class="work-num">08</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Minos</span>
+                  <span class="work-tlg">tlg033</span>
+                </div>
+                <div class="work-grc" lang="grc">Μίνως</div>
+              </div>
+            </a>
+          </li>
+          <li class="work-item" data-search="theages θεάγης tlg017 tlg0059.tlg017.perseus-grc2 theages.xml">
+            <a class="work-card" href="tlg0059.tlg017.perseus-grc2%20Theages.html">
+              <span class="work-num">09</span>
+              <div class="work-body">
+                <div class="work-top">
+                  <span class="work-en">Theages</span>
+                  <span class="work-tlg">tlg017</span>
+                </div>
+                <div class="work-grc" lang="grc">Θεάγης</div>
+              </div>
+            </a>
+          </li>
+        </ol>
+      </section>
+      </div>
+      <p class="empty-msg" id="emptyMsg">No results found.</p>
+
+      <details class="source-list-details">
+        <summary>Perseus Source Files</summary>
+        <ul>
+          <li><strong>Apology</strong> (<span lang="grc">Ἀπολογία Σωκράτους</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg002.perseus-grc2.xml</a></li>
+          <li><strong>Crito</strong> (<span lang="grc">Κρίτων</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg003.perseus-grc2.xml</a></li>
+          <li><strong>Euthyphro</strong> (<span lang="grc">Εὐθύφρων</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg001.perseus-grc1.xml</a></li>
+          <li><strong>Ion</strong> (<span lang="grc">Ἴων</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg027/tlg0059.tlg027.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg027.perseus-grc2.xml</a></li>
+          <li><strong>Laches</strong> (<span lang="grc">Λάχης</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg019.perseus-grc2.xml</a></li>
+          <li><strong>Hippias Major (Greater Hippias)</strong> (<span lang="grc">Ἱππίας μείζων</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg025/tlg0059.tlg025.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg025.perseus-grc2.xml</a></li>
+          <li><strong>Hippias Minor (Lesser Hippias)</strong> (<span lang="grc">Ἱππίας ἐλάττων</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg026/tlg0059.tlg026.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg026.perseus-grc2.xml</a></li>
+          <li><strong>Euthydemus</strong> (<span lang="grc">Εὐθύδημος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg021/tlg0059.tlg021.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg021.perseus-grc2.xml</a></li>
+          <li><strong>Lysis</strong> (<span lang="grc">Λύσις</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg020/tlg0059.tlg020.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg020.perseus-grc2.xml</a></li>
+          <li><strong>Charmides</strong> (<span lang="grc">Χαρμίδης</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg018/tlg0059.tlg018.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg018.perseus-grc2.xml</a></li>
+          <li><strong>Meno</strong> (<span lang="grc">Μένων</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg024/tlg0059.tlg024.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg024.perseus-grc2.xml</a></li>
+          <li><strong>Gorgias</strong> (<span lang="grc">Γοργίας</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg023.perseus-grc2.xml</a></li>
+          <li><strong>Protagoras</strong> (<span lang="grc">Πρωταγόρας</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg022/tlg0059.tlg022.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg022.perseus-grc2.xml</a></li>
+          <li><strong>Menexenus</strong> (<span lang="grc">Μενέξενος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg028/tlg0059.tlg028.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg028.perseus-grc2.xml</a></li>
+          <li><strong>Cratylus</strong> (<span lang="grc">Κρατύλος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg005/tlg0059.tlg005.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg005.perseus-grc2.xml</a></li>
+          <li><strong>Republic</strong> (<span lang="grc">Πολιτεία</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg030/tlg0059.tlg030.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg030.perseus-grc2.xml</a></li>
+          <li><strong>Symposion (Symposium)</strong> (<span lang="grc">Συμπόσιον</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg011/tlg0059.tlg011.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg011.perseus-grc2.xml</a></li>
+          <li><strong>Phaedo</strong> (<span lang="grc">Φαίδων</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg004/tlg0059.tlg004.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg004.perseus-grc2.xml</a></li>
+          <li><strong>Phaedrus</strong> (<span lang="grc">Φαῖδρος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg012/tlg0059.tlg012.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg012.perseus-grc2.xml</a></li>
+          <li><strong>Theaetetus</strong> (<span lang="grc">Θεαίτητος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg006.perseus-grc2.xml</a></li>
+          <li><strong>Parmenides</strong> (<span lang="grc">Παρμενίδης</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg009.perseus-grc2.xml</a></li>
+          <li><strong>Politikos (Statesman)</strong> (<span lang="grc">Πολιτικός</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg008/tlg0059.tlg008.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg008.perseus-grc2.xml</a></li>
+          <li><strong>Nomoi (Laws)</strong> (<span lang="grc">Νόμοι</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg034/tlg0059.tlg034.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg034.perseus-grc2.xml</a></li>
+          <li><strong>Timaeus</strong> (<span lang="grc">Τίμαιος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg031/tlg0059.tlg031.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg031.perseus-grc2.xml</a></li>
+          <li><strong>Sophistes (Sophist)</strong> (<span lang="grc">Σοφιστής</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg007.perseus-grc2.xml</a></li>
+          <li><strong>Philebus</strong> (<span lang="grc">Φίληβος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg010/tlg0059.tlg010.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg010.perseus-grc2.xml</a></li>
+          <li><strong>Critias</strong> (<span lang="grc">Κριτίας</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg032/tlg0059.tlg032.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg032.perseus-grc2.xml</a></li>
+          <li><strong>Alcibiades 1</strong> (<span lang="grc">Ἀλκιβιάδης αʹ</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg013/tlg0059.tlg013.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg013.perseus-grc2.xml</a></li>
+          <li><strong>Alcibiades 2</strong> (<span lang="grc">Ἀλκιβιάδης βʹ</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg014/tlg0059.tlg014.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg014.perseus-grc2.xml</a></li>
+          <li><strong>Cleitophon</strong> (<span lang="grc">Κλειτοφῶν</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg029/tlg0059.tlg029.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg029.perseus-grc2.xml</a></li>
+          <li><strong>Epinomis</strong> (<span lang="grc">Ἐπινομίς</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg035/tlg0059.tlg035.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg035.perseus-grc2.xml</a></li>
+          <li><strong>Hipparchus</strong> (<span lang="grc">Ἵππαρχος</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg015/tlg0059.tlg015.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg015.perseus-grc2.xml</a></li>
+          <li><strong>Letters</strong> (<span lang="grc">Ἐπιστολαί</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg036/tlg0059.tlg036.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg036.perseus-grc2.xml</a></li>
+          <li><strong>Lovers</strong> (<span lang="grc">Ἐρασταί</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg016/tlg0059.tlg016.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg016.perseus-grc2.xml</a></li>
+          <li><strong>Minos</strong> (<span lang="grc">Μίνως</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg033/tlg0059.tlg033.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg033.perseus-grc2.xml</a></li>
+          <li><strong>Theages</strong> (<span lang="grc">Θεάγης</span>) — <a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg017/tlg0059.tlg017.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">tlg0059.tlg017.perseus-grc2.xml</a></li>
+        </ul>
+      </details>
+    </main>
+
+    <footer>
+      <div class="footer-left">
+        <span><b>Related Sites :</b></span>
+        <a href="https://classicaholic.synology.me/" target="_blank" rel="noopener noreferrer">ALEXANDREIA</a>
+        <span>·</span>
+        <a href="https://classicaholic.synology.me/Homer/" target="_blank" rel="noopener noreferrer">Homer’s Epics</a>
+        <span>·</span>
+        <a href="https://classicaholic.synology.me/Lexicon/" target="_blank" rel="noopener noreferrer">Ancient Greek Lexicon</a>
+      </div>
+      <div class="footer-links">
+        <span>ALEXANDREIA Press</span>
+        <span>·</span>
+        <span>Est. 2022</span>
+        <span>·</span>
+        <a href="mailto:alexandreia.press@gmail.com">alexandreia.press@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const API_LOOKUP_URL = "/morpheus/lookup";
+      const DIORISIS_JS_URL = "diorisis_lemmas.js";
+      let activeLemmaController = null;
+      let diorisisPromise = null;
+
+      const headerTop = document.getElementById("headerTop");
+      const brandHome = document.getElementById("brandHome");
+      const searchBox = document.getElementById("searchBox");
+      const searchForm = document.getElementById("searchForm");
+      const input = document.getElementById("filterInput");
+      const greekModeBtn = document.getElementById("greekModeBtn");
+      const searchModeSeg = document.getElementById("searchModeSeg");
+      const segButtons = searchModeSeg ? Array.from(searchModeSeg.querySelectorAll(".seg-btn")) : [];
+      const catalogue = document.getElementById("catalogue");
+      const columns = Array.from(document.querySelectorAll("section.column"));
+      const emptyMsg = document.getElementById("emptyMsg");
+      const searchPanel = document.getElementById("searchPanel");
+      const searchStatus = document.getElementById("searchStatus");
+      const searchDocFilter = document.getElementById("searchDocFilter");
+      const optExact = document.getElementById("optExact");
+      const optWord = document.getElementById("optWord");
+      let isExactOpt = false;
+      let isWordOpt = false;
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const lemmaMatchesStrip = document.getElementById("lemmaMatchesStrip");
+      const titleMatchesStrip = document.getElementById("titleMatchesStrip");
+      const searchResults = document.getElementById("searchResults");
+
+      const searchStickyBar = document.getElementById("searchStickyBar");
+
+      function syncHeaderMetrics() {
+        if (!headerTop) return;
+        const h = Math.floor(headerTop.getBoundingClientRect().height);
+        document.documentElement.style.setProperty("--header-h", h + "px");
+      }
+
+      function updateStickyHeaderState() {
+        if (!headerTop) return;
+        syncHeaderMetrics();
+        const scrolled = window.scrollY > 4;
+        headerTop.classList.toggle("is-scrolled", scrolled);
+        let subStuck = false;
+        if (searchStickyBar && searchPanel.classList.contains("active")) {
+          const hdrBottom = headerTop.getBoundingClientRect().bottom;
+          const barTop = searchStickyBar.getBoundingClientRect().top;
+          subStuck = barTop <= hdrBottom + 1;
+          searchStickyBar.classList.toggle("is-stuck", subStuck);
+        } else if (searchStickyBar) {
+          searchStickyBar.classList.remove("is-stuck");
+        }
+        headerTop.classList.toggle("has-stuck-subbar", subStuck);
+      }
+      window.addEventListener("scroll", updateStickyHeaderState, { passive: true });
+      window.addEventListener("resize", updateStickyHeaderState);
+      if (typeof ResizeObserver !== "undefined" && headerTop) {
+        new ResizeObserver(updateStickyHeaderState).observe(headerTop);
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateStickyHeaderState);
+      }
+      updateStickyHeaderState();
+
+      const WORD_CHAR_RE = /[A-Za-z0-9\u0370-\u03FF\u1F00-\u1FFF]/;
+      const GREEK_LETTER_RE = /[\u0370-\u03FF\u1F00-\u1FFF]/;
+      const APOSTROPHE_RE = /[\u02BC'\u2019\u1FBD\u1FBF]/;
+      const PAGE_SIZE = 120;
+
+      const BETA_LETTER_MAP = {
+        a: "α", b: "β", c: "ξ", d: "δ", e: "ε", f: "φ", g: "γ", h: "η",
+        i: "ι", j: "ς", k: "κ", l: "λ", m: "μ", n: "ν", o: "ο", p: "π",
+        q: "θ", r: "ρ", s: "σ", t: "τ", u: "υ", v: "ϝ", w: "ω", x: "χ",
+        y: "ψ", z: "ζ",
+        A: "Α", B: "Β", C: "Ξ", D: "Δ", E: "Ε", F: "Φ", G: "Γ", H: "Η",
+        I: "Ι", J: "Σ", K: "Κ", L: "Λ", M: "Μ", N: "Ν", O: "Ο", P: "Π",
+        Q: "Θ", R: "Ρ", S: "Σ", T: "Τ", U: "Υ", V: "Ϝ", W: "Ω", X: "Χ",
+        Y: "Ψ", Z: "Ζ"
+      };
+      const BETA_DIACRITIC_MAP = {
+        ")": "\u0313",
+        "(": "\u0314",
+        "/": "\u0301",
+        "\\": "\u0300",
+        "=": "\u0342",
+        "+": "\u0308",
+        "|": "\u0345"
+      };
+      const GREEK_VOWEL_BASES = new Set(["α", "ε", "η", "ι", "ο", "υ", "ω", "Α", "Ε", "Η", "Ι", "Ο", "Υ", "Ω"]);
+      const IOTA_SUB_BASES = new Set(["α", "η", "ω", "Α", "Η", "Ω"]);
+      const COMBINING_ORDER = {
+        "\u0313": 1, "\u0314": 1, "\u0308": 1,
+        "\u0301": 2, "\u0300": 2, "\u0342": 2,
+        "\u0345": 3
+      };
+
+      const PLACEHOLDER_GREEK_EXACT = "Search Greek text...";
+      const PLACEHOLDER_GREEK_LEMMA = "Search by lemma...";
+      const PLACEHOLDER_LATIN = "Search titles, citations, Stephanus...";
+
+      let greekInputEnabled = true;
+      let searchMode = "lemma"; // "lemma" | "exact"
+      let isComposing = false;
+
+      function updatePlaceholder() {
+        if (!greekInputEnabled) {
+          input.placeholder = PLACEHOLDER_LATIN;
+        } else if (searchMode === "lemma") {
+          input.placeholder = PLACEHOLDER_GREEK_LEMMA;
+        } else {
+          input.placeholder = PLACEHOLDER_GREEK_EXACT;
+        }
+      }
+
+      function syncFilterControlsVisibility() {
+        const isLemma = searchMode === "lemma";
+        if (optExact) optExact.classList.toggle("is-hidden", isLemma);
+        if (optWord) optWord.classList.toggle("is-hidden", isLemma);
+      }
+
+      function setSearchMode(mode, triggerSearch = true) {
+        if (mode === "lemma" && !greekInputEnabled) {
+          mode = "exact";
+        }
+        searchMode = mode === "lemma" ? "lemma" : "exact";
+        segButtons.forEach((btn) => {
+          const isAct = btn.getAttribute("data-mode") === searchMode;
+          btn.classList.toggle("active", isAct);
+          btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        syncFilterControlsVisibility();
+        updatePlaceholder();
+        if (triggerSearch && input.value.trim()) {
+          clearTimeout(debounceTimer);
+          runSearch();
+        }
+      }
+
+      function tryCombineGreekDiacritic(prevChar, mark) {
+        if (!prevChar) return null;
+        const nfd = prevChar.normalize("NFD");
+        const base = nfd[0];
+        if (mark === "\u0345" && !IOTA_SUB_BASES.has(base)) return null;
+        if ((mark === "\u0313" || mark === "\u0314") && !(GREEK_VOWEL_BASES.has(base) || base === "ρ" || base === "Ρ")) {
+          return null;
+        }
+        if ((mark === "\u0301" || mark === "\u0300" || mark === "\u0342" || mark === "\u0308") && !GREEK_VOWEL_BASES.has(base)) {
+          return null;
+        }
+        const marks = Array.from(nfd.slice(1));
+        const rank = COMBINING_ORDER[mark] || 2;
+        const filtered = marks.filter((m) => (COMBINING_ORDER[m] || 2) !== rank);
+        filtered.push(mark);
+        filtered.sort((a, b) => (COMBINING_ORDER[a] || 2) - (COMBINING_ORDER[b] || 2));
+        return (base + filtered.join("")).normalize("NFC");
+      }
+
+      function convertBetaInputWithSelection(str, selStart, selEnd) {
+        const outChars = [];
+        let newStart = selStart;
+        let newEnd = selEnd;
+
+        function recordPos(origIdx) {
+          if (origIdx === selStart) newStart = outChars.length;
+          if (origIdx === selEnd) newEnd = outChars.length;
+        }
+
+        for (let i = 0; i < str.length; i++) {
+          recordPos(i);
+          const ch = str[i];
+          const prevOut = outChars.length ? outChars[outChars.length - 1] : "";
+          if (/[a-eA-E]/.test(ch) && /[0-9]/.test(prevOut)) {
+            outChars.push(ch);
+            continue;
+          }
+          if (Object.prototype.hasOwnProperty.call(BETA_LETTER_MAP, ch)) {
+            outChars.push(BETA_LETTER_MAP[ch]);
+            continue;
+          }
+          if (Object.prototype.hasOwnProperty.call(BETA_DIACRITIC_MAP, ch) && outChars.length > 0) {
+            const combined = tryCombineGreekDiacritic(prevOut, BETA_DIACRITIC_MAP[ch]);
+            if (combined !== null) {
+              outChars[outChars.length - 1] = combined;
+              continue;
+            }
+          }
+          outChars.push(ch);
+        }
+        recordPos(str.length);
+
+        for (let j = 0; j < outChars.length; j++) {
+          const cur = outChars[j];
+          if (cur !== "σ" && cur !== "ς") continue;
+          const prevIsGrk = j > 0 && GREEK_LETTER_RE.test(outChars[j - 1]);
+          const nextIsGrk = j + 1 < outChars.length && GREEK_LETTER_RE.test(outChars[j + 1]);
+          if (cur === "σ" && prevIsGrk && !nextIsGrk) {
+            outChars[j] = "ς";
+          } else if (cur === "ς" && nextIsGrk) {
+            outChars[j] = "σ";
+          }
+        }
+
+        return { text: outChars.join(""), start: newStart, end: newEnd };
+      }
+
+      function setGreekMode(on) {
+        greekInputEnabled = on;
+        greekModeBtn.classList.toggle("active", on);
+        greekModeBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        greekModeBtn.textContent = on ? "αβγ" : "abc";
+        greekModeBtn.setAttribute("aria-label", "Toggle Greek / English");
+        searchBox.classList.toggle("greek-on", on);
+        searchBox.classList.toggle("latin-on", !on);
+
+        if (searchModeSeg) {
+          searchModeSeg.classList.toggle("is-disabled", !on);
+          segButtons.forEach((btn) => {
+            btn.disabled = !on;
+          });
+        }
+        if (!on && searchMode === "lemma") {
+          setSearchMode("exact", false);
+        } else {
+          updatePlaceholder();
+        }
+      }
+
+      let indexState = "idle";
+      let indexPromise = null;
+      let normCacheFold = null;
+      let normCacheExact = null;
+      let lastMatches = [];
+      let lastQueryRaw = "";
+      let shownLimit = PAGE_SIZE;
+      let debounceTimer = null;
+
+      // Lemma API cache & state
+      const lemmaApiCache = new Map();
+      let activeLemmaGroups = []; // [{ headword, pos, forms: [...] }]
+      let selectedLemmaIdx = -1;  // -1 = all candidate lemmas
+      let activeLemmaFormSet = null;
+      let lemmaFallbackNotice = "";
+
+      const DOC_PERIOD_GROUPS = [
+        { key: "period:early", label: "Early Dialogues", ids: new Set(["tlg002","tlg003","tlg001","tlg027","tlg019","tlg025","tlg026","tlg021","tlg020","tlg018","tlg024","tlg023","tlg022","tlg028","tlg005"]) },
+        { key: "period:middle", label: "Middle Dialogues", ids: new Set(["tlg030","tlg011","tlg004","tlg012","tlg006","tlg009"]) },
+        { key: "period:late", label: "Late Dialogues", ids: new Set(["tlg008","tlg034","tlg031","tlg007","tlg010","tlg032"]) },
+        { key: "period:spurious", label: "Spurious Works", ids: new Set(["tlg013","tlg014","tlg029","tlg035","tlg015","tlg036","tlg016","tlg033","tlg017"]) }
+      ];
+
+      function escHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function cleanGreekWord(str) {
+        return String(str || "")
+          .trim()
+          .normalize("NFD")
+          .replace(/[\u0304\u0306]/g, "")
+          .normalize("NFC");
+      }
+
+      function normalizeFold(str) {
+        return String(str || "")
+          .replace(/[\u02BC'\u2019\u1FBD\u1FBF]/g, "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036F]/g, "")
+          .toLowerCase()
+          .replace(/\u03C2/g, "\u03C3")
+          .replace(/\s+/g, " ");
+      }
+
+      function normalizeExact(str) {
+        return String(str || "")
+          .normalize("NFC")
+          .replace(/['\u2019\u1FBD\u1FBF]/g, "\u02BC")
+          .toLowerCase()
+          .replace(/\s+/g, " ");
+      }
+
+      function buildNormWithMap(str, isExact) {
+        const src = isExact ? String(str || "").normalize("NFC") : String(str || "");
+        let norm = "";
+        const map = [];
+        let lastSpace = false;
+        for (let i = 0; i < src.length; i++) {
+          const ch = src[i];
+          if (/\s/.test(ch)) {
+            if (!lastSpace) {
+              norm += " ";
+              map.push(i);
+              lastSpace = true;
+            }
+            continue;
+          }
+          if (isExact) {
+            lastSpace = false;
+            const mapped = APOSTROPHE_RE.test(ch) ? "\u02BC" : ch.toLowerCase();
+            norm += mapped;
+            map.push(i);
+          } else {
+            if (APOSTROPHE_RE.test(ch)) continue;
+            const decomp = ch.normalize("NFD");
+            for (let k = 0; k < decomp.length; k++) {
+              const code = decomp.charCodeAt(k);
+              if (code >= 0x0300 && code <= 0x036F) continue;
+              let c = decomp[k].toLowerCase();
+              if (c === "\u03C2") c = "\u03C3";
+              norm += c;
+              map.push(i);
+              lastSpace = false;
+            }
+          }
+        }
+        return { src, norm, map };
+      }
+
+      let diorisisReverseMap = null;
+
+      function getDiorisisReverseMap(diorisisObj) {
+        if (diorisisReverseMap) return diorisisReverseMap;
+        if (!diorisisObj || typeof diorisisObj !== "object") return null;
+        const rev = new Map();
+        for (const [lemKey, forms] of Object.entries(diorisisObj)) {
+          if (!Array.isArray(forms)) continue;
+          for (const f of forms) {
+            if (!f) continue;
+            let arr = rev.get(f);
+            if (!arr) {
+              arr = [];
+              rev.set(f, arr);
+            }
+            arr.push(lemKey);
+          }
+        }
+        diorisisReverseMap = rev;
+        return rev;
+      }
+
+      function ensureDiorisisLemmas() {
+        if (window.DIORISIS_LEMMA_FORMS && typeof window.DIORISIS_LEMMA_FORMS === "object") {
+          getDiorisisReverseMap(window.DIORISIS_LEMMA_FORMS);
+          return Promise.resolve(window.DIORISIS_LEMMA_FORMS);
+        }
+        if (diorisisPromise) return diorisisPromise;
+        diorisisPromise = new Promise((resolve) => {
+          const sc = document.createElement("script");
+          sc.src = DIORISIS_JS_URL;
+          sc.async = true;
+          sc.onload = () => {
+            const obj = window.DIORISIS_LEMMA_FORMS || null;
+            if (obj) getDiorisisReverseMap(obj);
+            resolve(obj);
+          };
+          sc.onerror = () => resolve(null);
+          document.head.appendChild(sc);
+        });
+        return diorisisPromise;
+      }
+
+      function getDiorisisFormsForHeadword(diorisisObj, hw) {
+        if (!diorisisObj || typeof diorisisObj !== "object") return [];
+        const k1 = normalizeFold(cleanGreekWord(hw)).trim();
+        const k2 = normalizeFold(hw).trim();
+        const out = new Set();
+        const direct1 = k1 && diorisisObj[k1];
+        const direct2 = k2 && diorisisObj[k2];
+        if (Array.isArray(direct1)) direct1.forEach((f) => out.add(f));
+        if (Array.isArray(direct2)) direct2.forEach((f) => out.add(f));
+
+        if (out.size === 0 && k1) {
+          const rev = getDiorisisReverseMap(diorisisObj);
+          const parentLemmas = rev ? (rev.get(k1) || []) : [];
+          for (const pLem of parentLemmas) {
+            const pForms = diorisisObj[pLem];
+            if (Array.isArray(pForms)) pForms.forEach((f) => out.add(f));
+          }
+        }
+        return Array.from(out);
+      }
+
+      async function fetchParserMatches(word, signal) {
+        if (window.location.protocol === "file:") {
+          throw new Error("file:// protocol");
+        }
+        const key = cleanGreekWord(word);
+        if (!key) return [];
+        if (lemmaApiCache.has(key)) return lemmaApiCache.get(key);
+        const res = await fetch(
+          `${API_LOOKUP_URL}?word=${encodeURIComponent(key)}&mode=greek`,
+          signal ? { signal } : undefined
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const matches = Array.isArray(data.matches) ? data.matches : [];
+        lemmaApiCache.set(key, matches);
+        return matches;
+      }
+
+      async function resolveLemmaGroups(rawGreekWord) {
+        const cleanQ = cleanGreekWord(rawGreekWord);
+        if (!cleanQ) return [];
+        if (activeLemmaController) {
+          activeLemmaController.abort();
+        }
+        activeLemmaController = new AbortController();
+        const signal = activeLemmaController.signal;
+
+        const [initialMatches, diorisisObj] = await Promise.all([
+          fetchParserMatches(cleanQ, signal).catch(() => []),
+          ensureDiorisisLemmas(),
+        ]);
+
+        // 정규화 키 + 품사 기준으로 병합하여 악센트만 다른 중복 표제어(예: εἶπον / εἰπόν) 통합
+        const groupMap = new Map();
+        const qFold = normalizeFold(cleanQ).trim();
+
+        function scoreHeadwordDisplay(hw) {
+          // 본문 매칭이 잘 되는 정본 악센트 표기(circumflex/acute 정상)를 우선 선택
+          let score = 0;
+          if (/\u0342/.test(hw)) score += 3; // circumflex (εἶπον)
+          if (cleanGreekWord(hw) === cleanQ) score += 1;
+          return score;
+        }
+
+        function upsertGroup(hwRaw, posRaw, seedForms = []) {
+          const hw = cleanGreekWord(hwRaw);
+          if (!hw) return;
+          const hwFold = normalizeFold(hw).trim();
+          if (!hwFold) return;
+          const pos = (posRaw || "").trim();
+          const gKey = `${hwFold}|||${pos}`;
+
+          const dForms = getDiorisisFormsForHeadword(diorisisObj, hw);
+          if (!groupMap.has(gKey)) {
+            const fSet = new Set([hw, cleanQ, ...seedForms.filter(Boolean), ...dForms.filter(Boolean)]);
+            groupMap.set(gKey, { headword: hw, pos, formsSet: fSet });
+          } else {
+            const grp = groupMap.get(gKey);
+            if (scoreHeadwordDisplay(hw) > scoreHeadwordDisplay(grp.headword)) {
+              grp.headword = hw;
+            }
+            for (const sf of seedForms) {
+              if (sf) grp.formsSet.add(sf);
+            }
+            for (const df of dForms) {
+              if (df) grp.formsSet.add(df);
+            }
+          }
+        }
+
+        for (const m of initialMatches) {
+          const hw = cleanGreekWord(m.headword || cleanQ);
+          if (!hw) continue;
+          const parserForms = (Array.isArray(m.forms) ? m.forms : [])
+            .map((fObj) => cleanGreekWord(typeof fObj === "string" ? fObj : (fObj.form || "")))
+            .filter(Boolean);
+          upsertGroup(hw, m.pos || "", parserForms);
+        }
+
+        // 입력어가 Diorisis 표제어 키이거나, Diorisis 굴절형 역색인에 매칭되는 경우(예: ειπειν -> λεγω) 직접 확장
+        if (diorisisObj && qFold) {
+          if (Array.isArray(diorisisObj[qFold]) && diorisisObj[qFold].length > 0) {
+            upsertGroup(cleanQ, "", diorisisObj[qFold]);
+          }
+          const rev = getDiorisisReverseMap(diorisisObj);
+          const matchedLemmas = rev ? (rev.get(qFold) || []) : [];
+          for (const lemKey of matchedLemmas) {
+            const lForms = diorisisObj[lemKey];
+            if (Array.isArray(lForms) && lForms.length > 0) {
+              upsertGroup(lemKey, "", lForms);
+            }
+          }
+        }
+
+        // pos가 비어 있는 그룹이 있고 동일 hwFold에 pos가 지정된 그룹이 이미 있으면 병합
+        const merged = [];
+        const byFold = new Map();
+        for (const g of groupMap.values()) {
+          const fKey = normalizeFold(g.headword).trim();
+          if (!byFold.has(fKey)) byFold.set(fKey, []);
+          byFold.get(fKey).push(g);
+        }
+        for (const list of byFold.values()) {
+          const withPos = list.filter((x) => x.pos);
+          const noPos = list.filter((x) => !x.pos);
+          if (withPos.length > 0 && noPos.length > 0) {
+            for (const np of noPos) {
+              for (const f of np.formsSet) withPos[0].formsSet.add(f);
+            }
+            merged.push(...withPos);
+          } else {
+            merged.push(...list);
+          }
+        }
+
+        return merged.map((g) => ({
+          headword: g.headword,
+          pos: g.pos,
+          forms: Array.from(g.formsSet),
+        }));
+      }
+
+      function buildActiveLemmaFormSet(groups, lemmaIdx, isExact) {
+        const chosen = lemmaIdx >= 0 && lemmaIdx < groups.length ? [groups[lemmaIdx]] : groups;
+        const set = new Set();
+        for (const g of chosen) {
+          for (const f of g.forms) {
+            const norm = (isExact ? normalizeExact(f) : normalizeFold(f)).trim();
+            if (norm) set.add(norm);
+          }
+        }
+        return set;
+      }
+
+      function ensureIndex() {
+        if (window.PLATO_SEARCH_INDEX && window.PLATO_SEARCH_INDEX.docs) {
+          indexState = "ready";
+          return Promise.resolve(window.PLATO_SEARCH_INDEX);
+        }
+        if (indexPromise) return indexPromise;
+        indexState = "loading";
+        indexPromise = new Promise((resolve, reject) => {
+          const sc = document.createElement("script");
+          sc.src = "search_index.js";
+          sc.async = true;
+          sc.onload = () => {
+            if (window.PLATO_SEARCH_INDEX && window.PLATO_SEARCH_INDEX.docs) {
+              indexState = "ready";
+              resolve(window.PLATO_SEARCH_INDEX);
+            } else {
+              indexState = "error";
+              reject(new Error("Invalid search_index.js"));
+            }
+          };
+          sc.onerror = () => {
+            indexState = "error";
+            reject(new Error("Failed to load search_index.js"));
+          };
+          document.head.appendChild(sc);
+        });
+        return indexPromise;
+      }
+
+      function getNormSections(data, isExact) {
+        if (!isExact) {
+          if (!normCacheFold) {
+            normCacheFold = data.sections.map((secs) => secs.map((s) => normalizeFold(s[1])));
+          }
+          return normCacheFold;
+        }
+        if (!normCacheExact) {
+          normCacheExact = data.sections.map((secs) => secs.map((s) => normalizeExact(s[1])));
+        }
+        return normCacheExact;
+      }
+
+      function findMatchesInNorm(normStr, normQ, wholeWord) {
+        const hits = [];
+        let pos = 0;
+        while ((pos = normStr.indexOf(normQ, pos)) !== -1) {
+          const end = pos + normQ.length;
+          if (wholeWord) {
+            const leftOk = pos === 0 || !WORD_CHAR_RE.test(normStr[pos - 1]);
+            const rightOk = end === normStr.length || !WORD_CHAR_RE.test(normStr[end]);
+            if (!leftOk || !rightOk) {
+              pos += 1;
+              continue;
+            }
+          }
+          hits.push([pos, end]);
+          pos = end;
+        }
+        return hits;
+      }
+
+      function findLemmaMatchesInNorm(normStr, formSet) {
+        const hits = [];
+        const len = normStr.length;
+        let i = 0;
+        while (i < len) {
+          if (!WORD_CHAR_RE.test(normStr[i])) {
+            i++;
+            continue;
+          }
+          let j = i + 1;
+          while (j < len && WORD_CHAR_RE.test(normStr[j])) {
+            j++;
+          }
+          const tok = normStr.slice(i, j);
+          if (formSet.has(tok)) {
+            hits.push([i, j]);
+          }
+          i = j;
+        }
+        return hits;
+      }
+
+      function buildHighlightedSnippet(rawText, normQ, isExact, wholeWord, formSet = null) {
+        const { src, norm, map } = buildNormWithMap(rawText, isExact);
+        const normHits = formSet
+          ? findLemmaMatchesInNorm(norm, formSet)
+          : findMatchesInNorm(norm, normQ, wholeWord);
+        if (!normHits.length) {
+          return escHtml(src.length > 180 ? src.slice(0, 180) + "…" : src);
+        }
+
+        const origRanges = normHits.map(([ns, ne]) => {
+          const s = map[ns];
+          let e = map[ne - 1] + 1;
+          while (e < src.length) {
+            const cc = src.charCodeAt(e);
+            if (cc >= 0x0300 && cc <= 0x036F) e++;
+            else break;
+          }
+          return [s, e];
+        });
+
+        const firstStart = origRanges[0][0];
+        const firstEnd = origRanges[0][1];
+        let winStart = Math.max(0, firstStart - 62);
+        let winEnd = Math.min(src.length, firstEnd + 108);
+
+        if (winStart > 0) {
+          const sp = src.indexOf(" ", winStart);
+          if (sp !== -1 && sp < firstStart - 8) winStart = sp + 1;
+        }
+        if (winEnd < src.length) {
+          const sp = src.lastIndexOf(" ", winEnd);
+          if (sp > firstEnd + 10) winEnd = sp;
+        }
+
+        let htmlOut = winStart > 0 ? "…" : "";
+        let cursor = winStart;
+        for (const [s, e] of origRanges) {
+          if (e <= winStart) continue;
+          if (s >= winEnd) break;
+          const hs = Math.max(s, winStart);
+          const he = Math.min(e, winEnd);
+          if (hs > cursor) htmlOut += escHtml(src.slice(cursor, hs));
+          htmlOut += "<mark>" + escHtml(src.slice(hs, he)) + "</mark>";
+          cursor = he;
+        }
+        if (cursor < winEnd) htmlOut += escHtml(src.slice(cursor, winEnd));
+        if (winEnd < src.length) htmlOut += "…";
+        return htmlOut;
+      }
+
+      function makeSecAnchor(secLabel, customAnchor) {
+        if (customAnchor) return customAnchor;
+        if (!secLabel) return "";
+        const slug = ("sec-" + secLabel).toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
+        return slug || "sec";
+      }
+
+      function syncUrlQuery(q) {
+        try {
+          const url = new URL(window.location.href);
+          if (q) {
+            url.searchParams.set("q", q);
+            url.searchParams.set("mode", searchMode);
+          } else {
+            url.searchParams.delete("q");
+            url.searchParams.delete("mode");
+          }
+          window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        } catch (_) {}
+      }
+
+      function renderLemmaChips() {
+        if (!lemmaMatchesStrip) return;
+        if (searchMode !== "lemma" || !activeLemmaGroups.length) {
+          lemmaMatchesStrip.classList.remove("visible");
+          lemmaMatchesStrip.innerHTML = "";
+          return;
+        }
+
+        const chips = [];
+        if (activeLemmaGroups.length > 1) {
+          const allAct = selectedLemmaIdx === -1 ? " active" : "";
+          chips.push(
+            `<button type="button" class="lemma-chip-btn${allAct}" data-lemma-idx="-1">All lemmas (${activeLemmaGroups.length})</button>`
+          );
+        }
+
+        activeLemmaGroups.forEach((g, idx) => {
+          const isAct = (activeLemmaGroups.length === 1 || selectedLemmaIdx === idx) ? " active" : "";
+          const posTxt = g.pos ? ` (${escHtml(g.pos)})` : "";
+          chips.push(
+            `<button type="button" class="lemma-chip-btn${isAct}" data-lemma-idx="${idx}">` +
+              `<span class="chip-grc" lang="grc">${escHtml(g.headword)}</span>` +
+              `<span class="chip-meta">${posTxt} · ${g.forms.length} forms</span>` +
+            `</button>`
+          );
+        });
+
+        lemmaMatchesStrip.innerHTML =
+          '<span class="lemma-matches-label">Lemma:</span>' + chips.join("");
+        lemmaMatchesStrip.classList.add("visible");
+      }
+
+      function renderTitleMatches(docs, rawQ) {
+        const foldQ = normalizeFold(rawQ).trim();
+        if (!foldQ) {
+          titleMatchesStrip.classList.remove("visible");
+          titleMatchesStrip.innerHTML = "";
+          return;
+        }
+        const hits = docs.filter((d) => {
+          const hay = normalizeFold(d.en + " " + d.grc + " " + d.id);
+          return hay.includes(foldQ);
+        });
+        if (!hits.length) {
+          titleMatchesStrip.classList.remove("visible");
+          titleMatchesStrip.innerHTML = "";
+          return;
+        }
+        titleMatchesStrip.innerHTML =
+          '<span class="title-matches-label">Title matches:</span>' +
+          hits
+            .map(
+              (d) =>
+                '<a class="title-match-chip" href="' +
+                escHtml(d.href) +
+                '"><span>' +
+                escHtml(d.en) +
+                '</span><span class="chip-grc" lang="grc">' +
+                escHtml(d.grc) +
+                "</span></a>"
+            )
+            .join("");
+        titleMatchesStrip.classList.add("visible");
+      }
+
+      function renderFallbackTitleFilter(rawQ) {
+        const foldQ = normalizeFold(rawQ).trim();
+        searchPanel.classList.add("active");
+        catalogue.classList.remove("hidden");
+        searchStatus.textContent = "search_index.js not found — falling back to title filter.";
+        searchResults.innerHTML = "";
+        lemmaMatchesStrip.classList.remove("visible");
+        titleMatchesStrip.classList.remove("visible");
+
+        let totalVisible = 0;
+        columns.forEach((col) => {
+          const items = Array.from(col.querySelectorAll(".work-item"));
+          let visibleInCol = 0;
+          items.forEach((li) => {
+            const text = normalizeFold(li.getAttribute("data-search") || "");
+            const match = !foldQ || text.includes(foldQ);
+            li.classList.toggle("hidden", !match);
+            if (match) visibleInCol++;
+          });
+          col.classList.toggle("hidden", visibleInCol === 0);
+          totalVisible += visibleInCol;
+        });
+        emptyMsg.style.display = totalVisible === 0 ? "block" : "none";
+      }
+
+      function showCatalogueView() {
+        searchPanel.classList.remove("active");
+        catalogue.classList.remove("hidden");
+        emptyMsg.style.display = "none";
+        lemmaMatchesStrip.classList.remove("visible");
+        columns.forEach((col) => {
+          col.classList.remove("hidden");
+          col.querySelectorAll(".work-item").forEach((li) => li.classList.remove("hidden"));
+        });
+        syncUrlQuery("");
+      }
+
+      function getFilteredGroups(data) {
+        const selectedVal = searchDocFilter ? searchDocFilter.value : "all";
+        if (selectedVal === "all") return lastMatches;
+        if (selectedVal.startsWith("period:")) {
+          const pObj = DOC_PERIOD_GROUPS.find((p) => p.key === selectedVal);
+          if (!pObj) return lastMatches;
+          return lastMatches.filter((g) => {
+            const doc = data.docs[g.docIdx];
+            return doc && pObj.ids.has(doc.id);
+          });
+        }
+        return lastMatches.filter((g) => String(g.docIdx) === selectedVal);
+      }
+
+      function renderSearchResults(data) {
+        const useLemmaSet = searchMode === "lemma" && activeLemmaFormSet && activeLemmaFormSet.size > 0;
+        const isExact = useLemmaSet ? false : isExactOpt;
+        const wholeWord = useLemmaSet ? false : isWordOpt;
+        const normQ = (isExact ? normalizeExact(lastQueryRaw) : normalizeFold(lastQueryRaw)).trim();
+
+        const filteredGroups = getFilteredGroups(data);
+
+        let totalDocs = filteredGroups.length;
+        let totalSecs = 0;
+        let totalOccs = 0;
+        for (const g of filteredGroups) {
+          totalSecs += g.hits.length;
+          totalOccs += g.occCount;
+        }
+
+        const lemmaNoteHtml = useLemmaSet
+          ? (() => {
+              if (activeLemmaGroups.length === 1) {
+                return `<span class="status-lemma-note">(<span class="status-lemma-grc" lang="grc">${escHtml(activeLemmaGroups[0].headword)}</span>)</span>`;
+              }
+              if (selectedLemmaIdx >= 0 && activeLemmaGroups[selectedLemmaIdx]) {
+                return `<span class="status-lemma-note">(<span class="status-lemma-grc" lang="grc">${escHtml(activeLemmaGroups[selectedLemmaIdx].headword)}</span>)</span>`;
+              }
+              return `<span class="status-lemma-note">(${activeLemmaGroups.length} lemmas)</span>`;
+            })()
+          : (lemmaFallbackNotice ? `<span class="status-lemma-note">(${escHtml(lemmaFallbackNotice)})</span>` : "");
+
+        const statusHeadHtml =
+          `<span class="status-prefix">Results for</span>` +
+          `<span class="status-query" lang="grc">${escHtml(lastQueryRaw)}</span>` +
+          lemmaNoteHtml +
+          `<span class="status-sep">—</span>`;
+
+        if (!filteredGroups.length) {
+          searchStatus.innerHTML = statusHeadHtml + `<span class="status-empty">No matching passages</span>`;
+          searchResults.innerHTML = '<div class="search-notice">No matching passages found.</div>';
+          return;
+        }
+
+        searchStatus.innerHTML =
+          statusHeadHtml +
+          `<span class="status-stats">` +
+            totalDocs + (totalDocs === 1 ? " work" : " works") +
+            `<span class="status-sep">·</span>` +
+            totalSecs + (totalSecs === 1 ? " section" : " sections") +
+            `<span class="status-sep">·</span>` +
+            totalOccs + (totalOccs === 1 ? " hit" : " hits") +
+          `</span>`;
+
+        const qParams = new URLSearchParams();
+        qParams.set("q", lastQueryRaw);
+        if (useLemmaSet) {
+          qParams.set("mode", "lemma");
+          if (activeLemmaGroups.length === 1) {
+            qParams.set("lemma", activeLemmaGroups[0].headword);
+          } else if (selectedLemmaIdx >= 0 && activeLemmaGroups[selectedLemmaIdx]) {
+            qParams.set("lemma", activeLemmaGroups[selectedLemmaIdx].headword);
+          }
+        } else {
+          qParams.set("mode", "exact");
+        }
+        if (isExact) qParams.set("exact", "1");
+        if (wholeWord && !useLemmaSet) qParams.set("word", "1");
+        const querySuffix = "?" + qParams.toString();
+
+        let renderedCount = 0;
+        const groupHtmlParts = [];
+
+        for (const g of filteredGroups) {
+          if (renderedCount >= shownLimit) break;
+          const doc = data.docs[g.docIdx];
+          const remaining = shownLimit - renderedCount;
+          const slice = g.hits.slice(0, remaining);
+          renderedCount += slice.length;
+
+          const itemsHtml = slice
+            .map((hit) => {
+              const secArr = data.sections[g.docIdx][hit.secIdx];
+              const secLabel = secArr[0];
+              const rawText = secArr[1];
+              const anchor = makeSecAnchor(secLabel, secArr[2]);
+              const href = doc.href + querySuffix + (anchor ? "#" + encodeURIComponent(anchor) : "");
+              const snippetHtml = hit.secOnly
+                ? escHtml(rawText.length > 175 ? rawText.slice(0, 175) + "…" : rawText)
+                : buildHighlightedSnippet(rawText, normQ, isExact, wholeWord, useLemmaSet ? activeLemmaFormSet : null);
+              const badgeHtml = secLabel ? '<span class="hit-sec">{' + escHtml(secLabel) + "}</span>" : "";
+              return (
+                '<li><a class="hit-link" href="' +
+                escHtml(href) +
+                '">' +
+                badgeHtml +
+                '<span class="hit-snippet" lang="grc">' +
+                snippetHtml +
+                "</span></a></li>"
+              );
+            })
+            .join("");
+
+          groupHtmlParts.push(
+            '<div class="search-doc-group">' +
+              '<div class="search-doc-head">' +
+                '<a class="search-doc-title" href="' + escHtml(doc.href + querySuffix) + '">' +
+                  '<span class="doc-en">' + escHtml(doc.en) + "</span>" +
+                  '<span class="doc-grc" lang="grc">' + escHtml(doc.grc) + "</span>" +
+                  (doc.id ? '<span class="doc-id">' + escHtml(doc.id) + "</span>" : "") +
+                "</a>" +
+                '<span class="search-doc-count">' + g.hits.length + (g.hits.length === 1 ? " sec · " : " secs · ") + g.occCount + (g.occCount === 1 ? " hit</span>" : " hits</span>") +
+              "</div>" +
+              '<ul class="hit-list">' + itemsHtml + "</ul>" +
+            "</div>"
+          );
+        }
+
+        if (renderedCount < totalSecs) {
+          const nextStep = Math.min(PAGE_SIZE, totalSecs - renderedCount);
+          groupHtmlParts.push(
+            '<div class="load-more-wrap">' +
+              '<button type="button" class="load-more-btn" id="loadMoreBtn">Load more (+' + nextStep + " / " + (totalSecs - renderedCount) + " remaining)</button>" +
+            "</div>"
+          );
+        }
+
+        searchResults.innerHTML = groupHtmlParts.join("");
+        const moreBtn = document.getElementById("loadMoreBtn");
+        if (moreBtn) {
+          moreBtn.addEventListener("click", () => {
+            shownLimit += PAGE_SIZE;
+            renderSearchResults(data);
+          });
+        }
+      }
+
+      function populateDocFilter(data) {
+        if (!searchDocFilter) return;
+        const prevVal = searchDocFilter.value;
+        let totalHitsAll = 0;
+        for (const g of lastMatches) totalHitsAll += g.occCount;
+
+        const opts = [
+          `<option value="all">All dialogues (${lastMatches.length} works · ${totalHitsAll} hits)</option>`
+        ];
+
+        const periodOpts = [];
+        for (const p of DOC_PERIOD_GROUPS) {
+          let pHits = 0;
+          let pWorks = 0;
+          for (const g of lastMatches) {
+            const doc = data.docs[g.docIdx];
+            if (doc && p.ids.has(doc.id)) {
+              pWorks++;
+              pHits += g.occCount;
+            }
+          }
+          if (pWorks > 0) {
+            periodOpts.push(`<option value="${p.key}">${escHtml(p.label)} (${pHits} hits)</option>`);
+          }
+        }
+        if (periodOpts.length > 0) {
+          opts.push(`<optgroup label="By Period">${periodOpts.join("")}</optgroup>`);
+        }
+
+        const workOpts = lastMatches.map((g) => {
+          const doc = data.docs[g.docIdx];
+          return `<option value="${g.docIdx}">${escHtml(doc.en)} (${g.occCount})</option>`;
+        });
+        if (workOpts.length > 0) {
+          opts.push(`<optgroup label="By Dialogue">${workOpts.join("")}</optgroup>`);
+        }
+
+        searchDocFilter.innerHTML = opts.join("");
+        const validValues = new Set(["all", ...DOC_PERIOD_GROUPS.map((p) => p.key), ...lastMatches.map((g) => String(g.docIdx))]);
+        searchDocFilter.value = validValues.has(prevVal) ? prevVal : "all";
+      }
+
+      function computeMatchesAndRender(data) {
+        const useLemmaSet = searchMode === "lemma" && activeLemmaGroups.length > 0;
+        const isExact = useLemmaSet ? false : isExactOpt;
+        const wholeWord = useLemmaSet ? false : isWordOpt;
+        const normQ = (isExact ? normalizeExact(lastQueryRaw) : normalizeFold(lastQueryRaw)).trim();
+        const isStephanusQuery = /^\d{1,3}[a-e]?$/i.test(normQ);
+
+        activeLemmaFormSet = useLemmaSet
+          ? buildActiveLemmaFormSet(activeLemmaGroups, selectedLemmaIdx, false)
+          : null;
+
+        const normSecsByDoc = getNormSections(data, isExact);
+        const groups = [];
+
+        for (let d = 0; d < data.docs.length; d++) {
+          const secs = data.sections[d];
+          const normSecs = normSecsByDoc[d];
+          const docHits = [];
+          let docOccs = 0;
+
+          for (let s = 0; s < secs.length; s++) {
+            const secLabel = (secs[s][0] || "").toLowerCase();
+            const occs = activeLemmaFormSet
+              ? findLemmaMatchesInNorm(normSecs[s], activeLemmaFormSet)
+              : findMatchesInNorm(normSecs[s], normQ, wholeWord);
+            if (occs.length > 0) {
+              docHits.push({ secIdx: s, count: occs.length, secOnly: false });
+              docOccs += occs.length;
+            } else if (isStephanusQuery && secLabel && (secLabel === normQ || (normQ.length >= 2 && secLabel.startsWith(normQ)))) {
+              docHits.push({ secIdx: s, count: 1, secOnly: true });
+              docOccs += 1;
+            }
+          }
+
+          if (docHits.length > 0) {
+            groups.push({ docIdx: d, hits: docHits, occCount: docOccs });
+          }
+        }
+
+        lastMatches = groups;
+        shownLimit = PAGE_SIZE;
+        populateDocFilter(data);
+        renderSearchResults(data);
+      }
+
+      async function runSearch() {
+        const rawQ = input.value.trim();
+        lastQueryRaw = rawQ;
+        activeLemmaGroups = [];
+        selectedLemmaIdx = -1;
+        activeLemmaFormSet = null;
+        lemmaFallbackNotice = "";
+
+        if (!rawQ) {
+          showCatalogueView();
+          return;
+        }
+
+        syncUrlQuery(rawQ);
+        catalogue.classList.add("hidden");
+        emptyMsg.style.display = "none";
+        searchPanel.classList.add("active");
+        lemmaMatchesStrip.classList.remove("visible");
+
+        const isExact = searchMode === "lemma" ? false : isExactOpt;
+        const normQ = (isExact ? normalizeExact(rawQ) : normalizeFold(rawQ)).trim();
+
+        if (!normQ) {
+          searchStatus.textContent = "Enter a search query.";
+          searchResults.innerHTML = "";
+          return;
+        }
+
+        const isStephanusQuery = /^\d{1,3}[a-e]?$/i.test(normQ);
+        if (normQ.length < 2 && !isStephanusQuery) {
+          searchStatus.textContent = "Enter at least 2 characters to search all 36 works.";
+          titleMatchesStrip.classList.remove("visible");
+          searchResults.innerHTML = "";
+          return;
+        }
+
+        if (indexState !== "ready") {
+          searchStatus.textContent = "Loading corpus search index...";
+          searchResults.innerHTML = "";
+        }
+
+        let data;
+        try {
+          data = await ensureIndex();
+        } catch (_) {
+          renderFallbackTitleFilter(rawQ);
+          return;
+        }
+
+        if (input.value.trim() !== rawQ) return;
+
+        renderTitleMatches(data.docs, rawQ);
+
+        if (searchMode === "lemma" && GREEK_LETTER_RE.test(rawQ) && !isStephanusQuery) {
+          searchStatus.innerHTML =
+            `<span class="status-prefix">Results for</span>` +
+            `<span class="status-query" lang="grc">${escHtml(rawQ)}</span>` +
+            `<span class="status-sep">—</span>` +
+            `<span class="status-empty">Resolving lemma &amp; forms...</span>`;
+          searchResults.innerHTML = "";
+          try {
+            const groups = await resolveLemmaGroups(rawQ);
+            if (input.value.trim() !== rawQ) return;
+            if (groups.length > 0) {
+              activeLemmaGroups = groups;
+              selectedLemmaIdx = -1;
+              renderLemmaChips();
+            } else {
+              lemmaFallbackNotice = "exact match";
+            }
+          } catch (err) {
+            if ((err && err.name === "AbortError") || input.value.trim() !== rawQ) return;
+            lemmaFallbackNotice = "exact match";
+          }
+        }
+
+        computeMatchesAndRender(data);
+      }
+
+      if (lemmaMatchesStrip) {
+        lemmaMatchesStrip.addEventListener("click", (e) => {
+          const btn = e.target.closest(".lemma-chip-btn");
+          if (!btn || !window.PLATO_SEARCH_INDEX) return;
+          const idx = parseInt(btn.getAttribute("data-lemma-idx"), 10);
+          if (Number.isNaN(idx)) return;
+          selectedLemmaIdx = idx;
+          renderLemmaChips();
+          computeMatchesAndRender(window.PLATO_SEARCH_INDEX);
+        });
+      }
+
+      if (searchModeSeg) {
+        searchModeSeg.addEventListener("click", (e) => {
+          const btn = e.target.closest(".seg-btn");
+          if (!btn || btn.disabled) return;
+          const nextMode = btn.getAttribute("data-mode");
+          if (nextMode && nextMode !== searchMode) {
+            setSearchMode(nextMode, true);
+          }
+          input.focus();
+        });
+      }
+
+      input.addEventListener("focus", () => {
+        if (indexState === "idle") ensureIndex().catch(() => {});
+      });
+
+      function applyGreekTransformIfNeeded() {
+        if (!greekInputEnabled || isComposing) return;
+        const val = input.value;
+        if (!val) return;
+        const s0 = typeof input.selectionStart === "number" ? input.selectionStart : val.length;
+        const e0 = typeof input.selectionEnd === "number" ? input.selectionEnd : val.length;
+        const conv = convertBetaInputWithSelection(val, s0, e0);
+        if (conv.text !== val) {
+          input.value = conv.text;
+          try {
+            input.setSelectionRange(conv.start, conv.end);
+          } catch (_) {}
+        }
+      }
+
+      input.addEventListener("compositionstart", () => {
+        isComposing = true;
+      });
+
+      input.addEventListener("compositionend", () => {
+        isComposing = false;
+        applyGreekTransformIfNeeded();
+        clearTimeout(debounceTimer);
+        if (!input.value.trim()) {
+          showCatalogueView();
+          return;
+        }
+        debounceTimer = setTimeout(runSearch, 180);
+      });
+
+      input.addEventListener("input", () => {
+        applyGreekTransformIfNeeded();
+        clearTimeout(debounceTimer);
+        if (!input.value.trim()) {
+          showCatalogueView();
+          return;
+        }
+        debounceTimer = setTimeout(runSearch, 180);
+      });
+
+      greekModeBtn.addEventListener("click", () => {
+        setGreekMode(!greekInputEnabled);
+        input.focus();
+      });
+
+      const latinCitWrap = document.getElementById("latinCitationsHint");
+      if (latinCitWrap) {
+        latinCitWrap.addEventListener("click", (e) => {
+          const btn = e.target.closest(".cit-inline-link");
+          if (!btn) return;
+          const q = btn.getAttribute("data-query") || "";
+          setGreekMode(false);
+          input.value = q;
+          clearTimeout(debounceTimer);
+          runSearch();
+          btn.blur();
+          input.blur();
+        });
+      }
+
+      if (searchForm) {
+        searchForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          clearTimeout(debounceTimer);
+          runSearch();
+        });
+      }
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          input.value = "";
+          showCatalogueView();
+        }
+      });
+
+      optExact.addEventListener("click", () => {
+        isExactOpt = !isExactOpt;
+        optExact.classList.toggle("active", isExactOpt);
+        optExact.setAttribute("aria-pressed", isExactOpt ? "true" : "false");
+        if (searchMode !== "lemma") runSearch();
+      });
+      optWord.addEventListener("click", () => {
+        isWordOpt = !isWordOpt;
+        optWord.classList.toggle("active", isWordOpt);
+        optWord.setAttribute("aria-pressed", isWordOpt ? "true" : "false");
+        if (searchMode !== "lemma") runSearch();
+      });
+      if (searchDocFilter) searchDocFilter.addEventListener("change", () => {
+        shownLimit = PAGE_SIZE;
+        if (window.PLATO_SEARCH_INDEX) renderSearchResults(window.PLATO_SEARCH_INDEX);
+      });
+
+      function goHome() {
+        clearTimeout(debounceTimer);
+        input.value = "";
+        showCatalogueView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      if (brandHome) {
+        brandHome.addEventListener("click", goHome);
+        brandHome.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            goHome();
+          }
+        });
+      }
+
+      clearSearchBtn.addEventListener("click", () => {
+        input.value = "";
+        showCatalogueView();
+        input.focus();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== input && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          input.focus();
+        }
+      });
+
+      syncFilterControlsVisibility();
+      const initParams = new URLSearchParams(window.location.search);
+      const initQ = initParams.get("q");
+      const initMode = initParams.get("mode");
+      if (initQ && initQ.trim()) {
+        const trimmedInit = initQ.trim();
+        if (/[A-Za-z]/.test(trimmedInit) && !GREEK_LETTER_RE.test(trimmedInit) && !/^\d{1,3}[a-e]?$/i.test(trimmedInit)) {
+          setGreekMode(false);
+        } else if (initMode === "exact") {
+          setSearchMode("exact", false);
+        } else {
+          setSearchMode("lemma", false);
+        }
+        input.value = trimmedInit;
+        runSearch();
+      }
+    })();
+  </script>
+  <!-- GoatCounter 트래킹 스크립트 -->
+  <script data-goatcounter="https://classicaholic.synology.me/count"
+          async src="//classicaholic.synology.me/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Κλειτοφῶν — Plato’s Dialogues - Complete Works</title>
+<meta name="generator" content="ALEXANDREIA Press TEI-to-HTML Converter (Since 2026)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3ede0;
+    --surface: #faf6ec;
+    --paper: #faf6ec;
+    --ink: #252019;
+    --text: #252019;
+    --muted: #625849;
+    --border: #d5cab4;
+    --accent: #204468;
+    --accent-soft: #e6ecf0;
+    --nested-speaker: #736858;
+    --nested-text: #827664;
+    --reader-max: 1320px;
+    --greek-font: "Gentium Plus", "New Athena Unicode", "Noto Serif", "Palatino Linotype", Georgia, serif;
+    --ui-font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  body.narrow-mode {
+    --reader-max: 1060px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Gentium Plus", "New Athena Unicode", "Palatino Linotype", "Noto Serif", "Times New Roman", serif;
+    line-height: 1.9;
+    font-size: 18px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* index.html과 100% 통일된 상단 사이트 헤더 (1360px -> 내부 유효폭 1320px) */
+  .site-header-wrap {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 0;
+    font-family: var(--ui-font);
+    line-height: 1.5;
+  }
+  .site-header {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 1.15rem;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+  .site-header h1 {
+    margin: 0;
+    font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .site-header h1 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .site-header h1 a:hover {
+    color: var(--accent);
+  }
+  .site-header .subtitle {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+    font-family: "Noto Serif", "Noto Sans KR", Georgia, serif;
+  }
+  .site-header .subtitle a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .site-header .subtitle a:hover {
+    text-decoration: underline;
+  }
+  .site-header .subtitle .crumb-sep {
+    margin: 0 0.35rem;
+    color: #968a77;
+  }
+  .site-header .subtitle .crumb-current {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .sources {
+    margin-top: 0.9rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .source-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+  .source-label {
+    font-weight: 600;
+    color: var(--text);
+    min-width: 128px;
+  }
+  .source-val {
+    flex: 1;
+    min-width: 200px;
+  }
+  .sources a {
+    color: var(--accent);
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .sources a:hover {
+    text-decoration: underline;
+  }
+
+  /* 스크롤 시 상단 고정 툴바 + 검색창 (기본 Wide 1320px / Narrow 1060px 가변) */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 150;
+    margin-top: 1rem;
+    background: var(--bg);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0.48rem 0;
+    font-family: var(--ui-font);
+    font-size: 13px;
+    transition: box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .toolbar.is-scrolled {
+    border-bottom-color: #c5b89e;
+    box-shadow: 0 4px 14px rgba(37, 32, 25, 0.10);
+  }
+  .toolbar.has-stuck-subbar {
+    border-bottom-color: var(--border);
+    box-shadow: none;
+  }
+  .toolbar-inner {
+    width: calc(100% - 2.5rem);
+    max-width: var(--reader-max);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem 0.65rem;
+    align-items: center;
+    transition: max-width 0.2s ease;
+  }
+  .toolbar-title-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: auto;
+    min-width: 0;
+  }
+  .toolbar-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 4px;
+    border-radius: 6px;
+    transition: background-color 0.14s ease, color 0.14s ease;
+    flex-shrink: 0;
+  }
+  .toolbar-home:hover {
+    background: var(--accent-soft);
+    color: #173350;
+  }
+  .toolbar-crumb-sep {
+    color: #968a77;
+    font-size: 0.95rem;
+    font-weight: 500;
+    user-select: none;
+    flex-shrink: 0;
+  }
+  .toolbar .title-mini {
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toolbar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .toolbar-actions button {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 500;
+    font-family: inherit;
+    line-height: 1.35;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .toolbar-actions button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .toolbar-actions button.active {
+    background: var(--accent);
+    color: #faf6ec;
+    border-color: var(--accent);
+  }
+  .marker-mode-seg {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .marker-mode-seg button {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .marker-mode-seg button + button {
+    border-left: 1px solid var(--border);
+  }
+  .marker-mode-seg button:hover:not(.active) {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .marker-mode-seg button.active {
+    background: var(--accent);
+    color: #faf6ec;
+    font-weight: 600;
+  }
+
+  /* 검색창 + [Exact Match | Lemma Search] + [αβγ] + [Search] */
+  .search-box {
+    width: 590px;
+    max-width: 100%;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .search-input-wrap {
+    display: flex;
+    align-items: stretch;
+    gap: 0.32rem;
+  }
+  .search-field {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+  }
+  .search-icon {
+    position: absolute;
+    left: 0.65rem;
+    width: 14px;
+    height: 14px;
+    color: var(--muted);
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+  .search-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.42rem 0.65rem 0.42rem 1.95rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: var(--greek-font);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search-box input::placeholder {
+    font-family: var(--ui-font);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .search-box input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(32, 68, 104, 0.14);
+  }
+  .greek-mode-btn {
+    flex-shrink: 0;
+    padding: 0 0.56rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--muted);
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    user-select: none;
+  }
+  .greek-mode-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .greek-mode-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #faf6ec;
+  }
+  .search-mode-seg {
+    flex-shrink: 0;
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+    transition: opacity 0.14s ease;
+  }
+  .search-mode-seg.is-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .search-mode-seg .seg-btn {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 0 0.52rem;
+    font-family: var(--ui-font);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+    user-select: none;
+  }
+  .search-mode-seg .seg-btn + .seg-btn {
+    border-left: 1px solid var(--border);
+  }
+  .search-mode-seg .seg-btn:hover:not(.active) {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .search-mode-seg .seg-btn.active {
+    background: var(--accent);
+    color: #faf6ec;
+    font-weight: 600;
+  }
+  .search-submit-btn {
+    flex-shrink: 0;
+    padding: 0 0.74rem;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent);
+    color: #faf6ec;
+    font-family: var(--ui-font);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+    user-select: none;
+  }
+  .search-submit-btn:hover {
+    background: #173350;
+    border-color: #173350;
+  }
+  .greek-keymap-hint {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    right: 0;
+    z-index: 95;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.55rem;
+    padding: 0.4rem 0.65rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(37, 32, 25, 0.10);
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .greek-keymap-hint::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -0.45rem;
+    height: 0.45rem;
+  }
+  .search-box.greek-on.hint-open .greek-keymap-hint,
+  .search-box.greek-on:has(.greek-mode-btn:hover) .greek-keymap-hint,
+  .search-box.greek-on .greek-keymap-hint:hover {
+    display: flex;
+  }
+  .greek-keymap-hint b {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .greek-keymap-hint .hint-sep { color: #b9ac95; }
+
+  /* 본문 독서 카드: 기본 Wide(1320px)로 상단 헤더와 일치, Narrow 토글 시 1060px로 축소 */
+  .container {
+    width: calc(100% - 2.5rem);
+    max-width: var(--reader-max);
+    margin: 22px auto 64px;
+    padding: 34px 44px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(37, 32, 25, 0.06);
+    transition: max-width 0.2s ease;
+  }
+  .header-card, .legend-card {
+    font-family: var(--ui-font);
+    font-size: 13.5px;
+    line-height: 1.6;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    background: #f5efe2;
+  }
+  .header-card summary, .legend-card summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  .meta-table th, .meta-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 6px 8px;
+    border-top: 1px solid #e0d7c5;
+  }
+  .meta-table th { width: 150px; color: #594f41; font-weight: 600; }
+  .meta-table a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  .meta-table a:hover { text-decoration: underline; }
+  .meta-line { margin-bottom: 3px; }
+  .meta-line:last-child { margin-bottom: 0; }
+  .meta-tag { color: #6e6352; font-size: 0.88em; }
+  .rev-details { margin-top: 10px; }
+  .rev-details ul { margin: 6px 0 0 18px; padding: 0; }
+
+  /* 이중 언어 범례 */
+  .legend-lang-block {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e0d7c5;
+  }
+  .legend-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 14px;
+  }
+  .legend-cit {
+    border-left: 3px solid #a89c87;
+    padding-left: 6px;
+  }
+
+  /* 범례 아래 통합 Sticky 바 (검색 결과·Lemma 어형 선택 + Book/Speech/Letter 이동 바) */
+  .doc-sticky-subbar {
+    position: sticky;
+    top: calc(var(--toolbar-h, 54px) - 1px);
+    z-index: 60;
+    margin: 0 -44px 20px;
+    background: rgba(250, 246, 236, 0.98);
+    backdrop-filter: blur(6px);
+    transition: box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .doc-sticky-subbar.is-empty {
+    display: none;
+    margin: 0;
+  }
+  .doc-sticky-subbar.is-stuck {
+    box-shadow: 0 5px 14px rgba(37, 32, 25, 0.11);
+  }
+
+  .doc-search-panel {
+    display: none;
+    padding: 10px 44px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--ui-font);
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+  .doc-search-panel.active {
+    display: block;
+  }
+  .doc-search-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem 0.9rem;
+  }
+  .doc-search-status {
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    line-height: 1.5;
+  }
+  .status-prefix {
+    color: var(--muted);
+    font-weight: 500;
+    margin-right: 0.32em;
+  }
+  .status-query {
+    font-family: var(--greek-font);
+    font-weight: 700;
+    color: var(--text);
+    font-size: 1.04em;
+  }
+  .status-lemma-note {
+    color: var(--muted);
+    font-weight: 500;
+    margin-left: 0.28em;
+  }
+  .status-lemma-grc {
+    font-family: var(--greek-font);
+    font-weight: 600;
+    color: var(--text);
+  }
+  .status-sep {
+    color: #a89c87;
+    font-weight: 400;
+    margin: 0 0.34em;
+  }
+  .status-stats {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .status-empty {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .doc-search-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .doc-hit-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 2px;
+  }
+  .doc-hit-nav.is-hidden {
+    display: none;
+  }
+  .doc-hit-counter {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    min-width: 54px;
+    text-align: center;
+  }
+  .doc-search-controls button {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 0.24rem 0.62rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: inherit;
+    user-select: none;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .doc-search-controls button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .doc-search-controls .filter-toggle-btn {
+    color: var(--muted);
+  }
+  .doc-search-controls .filter-toggle-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #faf6ec;
+    font-weight: 500;
+  }
+  .doc-search-controls .filter-toggle-btn.is-hidden {
+    display: none;
+  }
+
+  .lemma-matches-strip {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.55rem 0.85rem;
+    background: #f5ebd2;
+    border: 1px solid #d9c8a0;
+    border-left: 3px solid #b8924a;
+    border-radius: 8px;
+    margin-top: 0;
+    margin-bottom: 0.58rem;
+    font-size: 0.82rem;
+  }
+  .lemma-matches-strip.visible {
+    display: flex;
+  }
+  .lemma-matches-label {
+    font-weight: 600;
+    color: #593e10;
+    margin-right: 0.2rem;
+  }
+  .lemma-chip-btn {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.32rem;
+    padding: 0.18rem 0.6rem;
+    background: var(--surface);
+    border: 1px solid #d2c198;
+    border-radius: 999px;
+    color: var(--text);
+    font-family: var(--ui-font);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .lemma-chip-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .lemma-chip-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #faf6ec;
+  }
+  .lemma-chip-btn .chip-grc {
+    font-family: var(--greek-font);
+    font-weight: 600;
+    font-size: 0.94rem;
+  }
+  .lemma-chip-btn .chip-meta {
+    font-size: 0.74rem;
+    opacity: 0.82;
+  }
+
+  /* 범례와 본문 사이의 섹션(Book / Speech / Letter) 빠른 이동 바 */
+  .section-nav-bar {
+    padding: 9px 44px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    font-family: var(--ui-font);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .doc-search-panel.active + .section-nav-bar {
+    border-top: none;
+  }
+  .sec-nav-btn {
+    display: inline-block;
+    padding: 3px 8.5px;
+    border: 1px solid #cec2ab;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .sec-nav-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .sec-nav-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #faf6ec;
+  }
+
+  /* 본문 내 Book / Letter / Speech 구분 제목 */
+  .tei-book-div {
+    scroll-margin-top: calc(var(--sticky-offset, 96px) + 14px);
+  }
+  .section-anchor-head,
+  .speech-anchor-head {
+    display: block;
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: 1.28em;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--accent);
+    margin: 1.8em 0 0.75em;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid var(--border);
+    scroll-margin-top: calc(var(--sticky-offset, 96px) + 14px);
+  }
+  .tei-book-div:first-of-type > .section-anchor-head,
+  .speech-anchor-head.is-first {
+    margin-top: 0.35em;
+  }
+  .speech-range {
+    font-family: var(--ui-font);
+    font-size: 0.72em;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 0.45em;
+  }
+
+  /* 본문 기본 요소 */
+  .tei-head {
+    font-size: 1.35em;
+    margin: 1.4em 0 0.6em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+  }
+  .tei-p { margin: 0 0 1.15em; text-align: left; }
+
+  .turn-break {
+    display: block;
+    height: 0.35em;
+  }
+  .para-break {
+    display: block;
+    height: 0.9em;
+  }
+  .tei-p > .turn-break:first-child,
+  .tei-div > .turn-break:first-child,
+  .tei-p > .para-break:first-child {
+    display: none;
+  }
+
+  /* 스테파누스 절 번호: 연한 파랑 */
+  .milestone {
+    font-family: ui-monospace, "Consolas", monospace;
+    font-size: 0.78em;
+    font-weight: 700;
+    color: #366590;
+    background: #e6ecf0;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-right: 3px;
+    vertical-align: 1px;
+    scroll-margin-top: calc(var(--sticky-offset, 96px) + 18px);
+  }
+  .milestone.milestone-target {
+    background: #d5e2ee;
+    color: #1c3f63;
+    box-shadow: 0 0 0 2px #8da8c2;
+  }
+
+  /* 본문 검색 하이라이트 & 미니 탐색 바 */
+  mark.search-hit {
+    background: #f3de8a;
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 3px;
+    scroll-margin-top: calc(var(--sticky-offset, 96px) + 28px);
+  }
+  mark.search-hit.current-hit {
+    background: #e8c448;
+    box-shadow: 0 0 0 2px rgba(184, 146, 74, 0.50);
+  }
+  .search-jump-bar {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    background: rgba(37, 32, 25, 0.94);
+    color: #faf6ec;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    font-family: var(--ui-font);
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+  .search-jump-bar select {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #faf6ec;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 12px;
+    font-family: var(--greek-font);
+  }
+  .search-jump-bar select option {
+    color: #252019;
+    background: #faf6ec;
+  }
+  .search-jump-bar button {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    color: #faf6ec;
+    border-radius: 5px;
+    padding: 2px 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: inherit;
+  }
+  .search-jump-bar button:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+  .search-jump-bar button.active {
+    background: #f3de8a;
+    color: #252019;
+    border-color: #f3de8a;
+    font-weight: 600;
+  }
+
+  /* 1차 발화·서술: 검정 / 중첩 화자 (): #767676 / 중첩 발화 본문: 밝은 회색(#858585) */
+  .said-l1 {
+    color: var(--ink);
+  }
+  .said-l2, .said-l2-inferred, .said-deep {
+    color: var(--nested-text);
+  }
+  /* 중첩 발화 내부의 서술자 삽입구 (ἦν δʼ ἐγώ, ἦ δʼ ὅς, ὁ Χαρμίδης, ἔφη ὁ Χαρμίδης 등) */
+  .inquit-l1 {
+    color: var(--ink);
+  }
+  .speaker-top {
+    font-weight: 700;
+    color: #1c1813;
+  }
+  .speaker-nested, .speaker-deep {
+    font-weight: 700;
+    color: var(--nested-speaker);
+  }
+  .speaker-self-inferred {
+    font-weight: 700;
+    color: var(--nested-speaker);
+    border-bottom: 1.5px dotted #9c907b;
+  }
+
+  /* 인용(1차·중첩 발화 공통): 배경 없이 들여쓰기 + 왼쪽 세로선, 출처(bibl)는 끝 같은 줄 */
+  .tei-cit,
+  .tei-quote.standalone {
+    display: block;
+    margin: 0.65em 0 0.65em 1.4em;
+    padding: 0.15em 0 0.15em 0.9em;
+    background: transparent;
+    border-left: 3px solid #a89c87;
+    text-align: left;
+  }
+  .tei-bibl {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.82em;
+    color: #6e6352;
+    white-space: nowrap;
+  }
+  .verse-line {
+    display: inline;
+  }
+  .line-num {
+    font-size: 0.75em;
+    color: #857966;
+    margin-right: 4px;
+  }
+
+  /* 비평·편집 태그 시각화 */
+  .tei-subst {
+    border: 1px dashed #94a3b8;
+    border-radius: 4px;
+    padding: 0 3px;
+    background: #f3ede0;
+  }
+  .tei-del {
+    color: #991b1b;
+    background: #f9eae7;
+    text-decoration: line-through;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-surplus {
+    color: #9a3412;
+    background: #f8eee1;
+    text-decoration: line-through wavy #ea580c;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-add {
+    color: #166534;
+    background: #ebf3e8;
+    border-bottom: 1.5px solid #22c55e;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-supplied {
+    color: #1d4ed8;
+    background: #e8eff5;
+    border-bottom: 1.5px dotted #3b82f6;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-restore {
+    background: #e6f2f2;
+    border-bottom: 3px double #0891b2;
+    padding: 0 2px;
+  }
+  .tei-retrace {
+    background: #f6efd6;
+    border-bottom: 1.5px solid #ca8a04;
+  }
+  .tei-choice {
+    border-bottom: 2px dotted #0d9488;
+    background: #e8f2ee;
+    cursor: pointer;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-choice .choice-orig { display: none; color: #b45309; background: #f6edd6; }
+  .tei-choice.flipped .choice-corr { display: none; }
+  .tei-choice.flipped .choice-orig { display: inline; }
+
+  .tei-gap, .tei-space, .tei-span-mark, .tei-metamark {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    font-size: 0.78em;
+    color: #554c3f;
+    background: #efe8d8;
+    border: 1px solid #cec2ab;
+    border-radius: 4px;
+    padding: 0 4px;
+    margin: 0 2px;
+  }
+  .tei-damage {
+    background: #f4e8bf;
+    text-decoration: underline wavy #d97706;
+  }
+  .tei-unclear {
+    color: #594f41;
+    border-bottom: 2px dotted #9c907b;
+  }
+  .tei-app {
+    border-bottom: 2px dotted #9333ea;
+    background: #f3ebf5;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-note-ref {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    font-size: 0.72em;
+    vertical-align: super;
+    color: #b91c1c;
+    text-decoration: none;
+    margin-left: 1px;
+  }
+  .tei-pb, .tei-lb {
+    display: none;
+    font-size: 0.75em;
+    color: #968a77;
+    margin: 0 3px;
+  }
+
+  /* 순수 읽기 모드 (툴바 버튼 내 [del] 표시는 유지) */
+  body.clean-mode .document-body .tei-del,
+  body.clean-mode .document-body .tei-surplus,
+  body.clean-mode .document-body .tei-note-ref,
+  body.clean-mode .document-body .tei-span-mark,
+  body.clean-mode .document-body .crit-br { display: none; }
+
+  body.clean-mode .document-body .tei-add,
+  body.clean-mode .document-body .tei-supplied,
+  body.clean-mode .document-body .tei-subst,
+  body.clean-mode .document-body .tei-choice,
+  body.clean-mode .document-body .tei-app,
+  body.clean-mode .document-body .tei-damage,
+  body.clean-mode .document-body .tei-unclear,
+  body.clean-mode .document-body .tei-restore,
+  body.clean-mode .document-body .tei-retrace {
+    background: transparent;
+    border: none;
+    text-decoration: none;
+    color: inherit;
+    padding: 0;
+  }
+
+  body.hide-del .document-body .tei-del,
+  body.hide-del .document-body .tei-surplus { display: none; }
+  body:not(.marker-burnet) .document-body .burnet-line-ms,
+  body:not(.marker-burnet) .document-body .milestone[data-tip*='ed=Burnet'] { display: none; }
+  body.marker-burnet .document-body .burnet-line-ms,
+  body.marker-burnet .document-body .milestone[data-tip*='ed=Burnet'] {
+    display: inline;
+    font-family: ui-monospace, "Consolas", monospace;
+    font-size: 0.66em;
+    font-weight: 600;
+    color: #857966;
+    background: transparent;
+    padding: 0 2px 0 1px;
+    border-radius: 0;
+    margin-right: 2px;
+    vertical-align: 1px;
+    letter-spacing: -0.02em;
+  }
+  body.marker-burnet .document-body .burnet-line-ms.milestone-target {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 3px;
+    box-shadow: none;
+  }
+
+  #floating-tip {
+    position: fixed;
+    z-index: 9999;
+    max-width: 360px;
+    background: #252019;
+    color: #faf6ec;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-family: var(--ui-font);
+    font-size: 12.5px;
+    line-height: 1.45;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+    box-shadow: 0 4px 14px rgba(37, 32, 25, 0.24);
+  }
+  #floating-tip.visible { opacity: 1; }
+
+  .footnotes {
+    margin-top: 42px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.86em;
+    color: #463d31;
+  }
+  .fn-meta { color: #6e6352; font-size: 0.9em; }
+  .fn-back { text-decoration: none; color: var(--accent); margin-left: 4px; }
+
+  .doc-footer {
+    width: calc(100% - 2.5rem);
+    max-width: var(--reader-max);
+    margin: 0 auto 3.5rem;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--border);
+    font-family: var(--ui-font);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+    transition: max-width 0.2s ease;
+  }
+  .doc-footer .footer-left,
+  .doc-footer .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+  .doc-footer .footer-left {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .doc-footer .footer-links {
+    margin-left: auto;
+    justify-content: flex-end;
+    text-align: right;
+  }
+  .doc-footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .doc-footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 960px) {
+    .search-box {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .site-header-wrap { padding: 1.05rem 0.95rem 0; }
+    .site-header h1 { font-size: 1.45rem; }
+    .toolbar {
+      padding: 0.44rem 0;
+    }
+    .toolbar-inner {
+      width: calc(100% - 1.9rem);
+    }
+    .toolbar .title-mini { font-size: 1.04rem; }
+    .toolbar-actions button {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+    #widthToggleBtn { display: none; }
+    .search-input-wrap { flex-wrap: wrap; gap: 0.28rem; }
+    .search-field { flex: 1 1 150px; }
+    .search-icon {
+      left: 0.55rem;
+      width: 13px;
+      height: 13px;
+    }
+    .search-box input {
+      padding: 0.36rem 0.55rem 0.36rem 1.75rem;
+      font-size: 0.86rem;
+      border-radius: 7px;
+    }
+    .search-box input::placeholder { font-size: 0.76rem; }
+    .greek-mode-btn {
+      padding: 0 0.48rem;
+      font-size: 0.78rem;
+      border-radius: 7px;
+    }
+    .search-mode-seg { border-radius: 7px; }
+    .search-mode-seg .seg-btn {
+      padding: 0 0.44rem;
+      font-size: 0.74rem;
+    }
+    .search-submit-btn {
+      padding: 0 0.62rem;
+      font-size: 0.75rem;
+      border-radius: 7px;
+    }
+    .container {
+      width: calc(100% - 1.9rem);
+      margin: 14px auto 44px;
+      padding: 20px 18px;
+    }
+    .doc-sticky-subbar { margin: 0 -18px 16px; }
+    .doc-search-panel { padding: 8px 18px; }
+    .section-nav-bar { padding: 8px 18px; }
+    .doc-footer {
+      width: calc(100% - 1.9rem);
+    }
+    .source-label { min-width: auto; }
+  }
+
+  @media print {
+    .toolbar, .doc-sticky-subbar, .section-nav-bar, .search-jump-bar, #floating-tip { display: none !important; }
+    .container { box-shadow: none; border: none; padding: 0; margin: 12px 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="header-top">
+        <div>
+          <h1><a href="index.html">Plato’s Dialogues - Complete Works</a></h1>
+          <p class="subtitle">
+            <a href="index.html">TLG 0059 · Πλάτωνος Ἅπαντα</a>
+            <span class="crumb-sep">&gt;</span>
+            <span class="crumb-current">Κλειτοφῶν</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="sources">
+        <div class="source-row">
+          <span class="source-label">Credit</span>
+          <span class="source-val">Plato, Platonis Opera, ed. John Burnet (Oxford: Clarendon Press, 1905). Perseus Digital Library (<a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener noreferrer">https://www.perseus.tufts.edu/</a>).</span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">Original Source</span>
+          <span class="source-val"><a href="https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg029/tlg0059.tlg029.perseus-grc2.xml" target="_blank" rel="noopener noreferrer">https://github.com/PerseusDL/canonical-greekLit/blob/cc8a039fd0cecbf2d03738b8bf013f0335595303/data/tlg0059/tlg029/tlg0059.tlg029.perseus-grc2.xml</a></span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">This Repository</span>
+          <span class="source-val"><a href="https://classicaholic.synology.me/Plato/" target="_blank" rel="noopener noreferrer">https://classicaholic.synology.me/Plato/</a> · <a href="https://github.com/classicaholic/Plato-Dialogues/" target="_blank" rel="noopener noreferrer">https://github.com/classicaholic/Plato-Dialogues/</a></span>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="toolbar" id="docToolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-title-group">
+        <a class="toolbar-home" href="index.html" title="Index (목록으로)" aria-label="목록으로 돌아가기">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+        </a>
+        <span class="toolbar-crumb-sep" aria-hidden="true">&gt;</span>
+        <span class="title-mini">Κλειτοφῶν</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" onclick="toggleMode('clean-mode', this)">Clean</button>
+        <button type="button" onclick="toggleMode('hide-del', this)">Hide [del]</button>
+        <div class="marker-mode-seg" id="markerModeSeg" role="group" aria-label="Reference marker mode"><button type="button" id="markerStephanusBtn" class="active" aria-pressed="true" onclick="setMarkerMode('stephanus')" title="Stephanus section markers (default)">Stephanus</button><button type="button" id="markerBurnetBtn" aria-pressed="false" onclick="setMarkerMode('burnet')" title="Add Burnet OCT line numbers alongside Stephanus sections">Burnet</button></div>
+        <button type="button" id="widthToggleBtn" onclick="toggleReaderWidth(this)" title="Toggle reading column width (Wide 1320px / Narrow 1060px)">Narrow</button>
+      </div>
+
+      <div class="search-box greek-on" id="searchBox">
+        <form class="search-input-wrap" id="searchForm">
+          <div class="search-mode-seg" id="searchModeSeg" role="group" aria-label="Search mode">
+            <button type="button" class="seg-btn" data-mode="exact" aria-pressed="false" title="Exact spelling match">Exact Match</button>
+            <button type="button" class="seg-btn active" data-mode="lemma" aria-pressed="true" title="Search all inflected forms of the same lemma via Parser API">Lemma Search</button>
+          </div>
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
+            </svg>
+            <input
+              type="search"
+              id="docSearchInput"
+              placeholder="Search by lemma..."
+              aria-label="Search in this dialogue"
+              autocomplete="off"
+              spellcheck="false"
+            >
+          </div>
+          <button
+            type="button"
+            id="greekModeBtn"
+            class="greek-mode-btn active"
+            aria-pressed="true"
+            title="Greek Beta Code ON (hover for keymap, click for Latin/Stephanus)"
+          >αβγ</button>
+          <button type="submit" id="docSearchSubmitBtn" class="search-submit-btn">Search</button>
+        </form>
+        <div class="greek-keymap-hint" id="greekKeymapHint" aria-hidden="true" onmousedown="event.preventDefault()">
+          <span><b>h</b>=η</span>
+          <span><b>q</b>=θ</span>
+          <span><b>c</b>=ξ</span>
+          <span><b>u</b>=υ</span>
+          <span><b>f</b>=φ</span>
+          <span><b>x</b>=χ</span>
+          <span><b>y</b>=ψ</span>
+          <span><b>w</b>=ω</span>
+          <span class="hint-sep">|</span>
+          <span><b>)</b> ʼ</span>
+          <span><b>(</b> ʻ</span>
+          <span><b>/</b> ´</span>
+          <span><b>\</b> `</span>
+          <span><b>=</b> ˜</span>
+          <span><b>|</b> ͺ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <details class='header-card' open><summary>Header Metadata (teiHeader)</summary><table class='meta-table'><tr><th>Title</th><td>Κλειτοφῶν</td></tr><tr><th>Author</th><td>Plato</td></tr><tr><th>Editor</th><td>John Burnet</td></tr><tr><th>Sponsor</th><td>Perseus Project, Tufts University</td></tr><tr><th>Principal</th><td>Gregory Crane</td></tr><tr><th>Funder</th><td>The Annenberg CPB/Project</td></tr><tr><th>Responsibility</th><td><div class='meta-line'><strong>Prepared under the supervision of:</strong> Lisa Cerrato, William Merrill, Elli Mylonas, David Smith</div></td></tr><tr><th>Publication</th><td><div class='meta-line'><strong>Publisher:</strong> Trustees of Tufts University</div><div class='meta-line'><strong>Authority:</strong> Perseus Project</div><div class='meta-line'><strong>Place:</strong> Medford, MA</div><div class='meta-line'><strong>Date:</strong> 1996</div><div class='meta-line'><strong>Availability:</strong> Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license. Reuse must credit the Perseus Digital Library in a standard bibliographic format, including a link to https://www.perseus.tufts.edu/. Each text reused should be individually identified and linked to its source GitHub repository whenever possible, either in its citation or in an accompanying source list. All corrections must be offered to the Perseus Digital Library.</div></td></tr><tr><th>Source</th><td><div class='meta-line'>Plato Platonis Opera, John Burnet, Oxford, Clarendon Press (1905) Volume 4</div></td></tr><tr><th>Language</th><td>Greek</td></tr><tr><th>Participants</th><td>Σωκράτης, Κλειτόφων</td></tr><tr><th>File</th><td><a class='meta-file-link' href='tlg0059.tlg029.perseus-grc2%20Cleitophon.xml' target='_blank' rel='noopener noreferrer'>tlg0059.tlg029.perseus-grc2 Cleitophon.xml</a></td></tr></table><details class='rev-details'><summary>Revision History (6)</summary><ul><li><strong>2026-12-17 (ALEXANDREIA Press)</strong> Edited and converted TEI XML to HTML.</li><li><strong>2026-12-17 (Byung-hwak Kim)</strong> Added Burnet OCT Stephanus line milestones (unit=&quot;line&quot; ed=&quot;Burnet&quot;).</li><li><strong>2026-08-26 (Charles Pletcher)</strong> Add citeStructure refsDecl</li><li><strong>2017-07-20 (Lisa Cerrato)</strong> EpiDoc and CTS conversion.</li><li><strong>2014-07-01 (Stella Dee)</strong> split composite text and converted to unicode</li><li><strong>1992-07-01 (WPM)</strong> Tagged in conformance with Prose.e dtd.</li></ul></details></details>
+
+    <details class="legend-card">
+      <summary>Legend / 범례 (Hover for TEI attributes / 마우스를 올리면 상세 속성이 표시됩니다)</summary>
+
+      <div class="legend-lang-block">
+        <div class="legend-grid">
+          <span><span class="milestone">{312a}</span> Stephanus section</span>
+          <span><span class="speaker-top">[Speaker]</span> Primary speech / narration</span>
+          <span><span class="said-l2"><span class="speaker-nested">(Speaker)</span> Nested speech</span></span>
+          <span><span class="said-l2-inferred"><span class="speaker-self-inferred">(Speaker)</span> Inferred nested speech (untagged)</span></span>
+          <span><span class="said-l2"><span class="inquit-l1">ἦν δʼ ἐγώ / ἔφη</span> Narrator interjection (inquit)</span></span>
+          <span><span class="said-l2-inferred">«...»</span> Inline quotation / term mention</span>
+          <span><span class="legend-cit">「Citation <span class="tei-bibl">(bibl)</span>」</span></span>
+          <span><span class="tei-del">[del]</span> Deletion</span>
+          <span><span class="tei-surplus">{surplus}</span> Surplus</span>
+          <span><span class="tei-add">⟨add⟩</span> Addition</span>
+          <span><span class="tei-supplied">⟨supplied⟩</span> Editorial supply</span>
+          <span><span class="tei-choice"><span class="choice-corr">choice</span></span> Original / correction (click)</span>
+          <span><span class="tei-app">app</span> Apparatus variants</span>
+          <span><span class="tei-gap">[…gap]</span> Lacuna</span>
+          <span><span class="tei-damage">damage</span> Physical damage</span>
+          <span><span class="tei-unclear">unclear</span> Unclear reading</span>
+        </div>
+      </div>
+
+      <div class="legend-lang-block">
+        <div class="legend-grid">
+          <span><span class="milestone">{312a}</span> 스테파누스 절</span>
+          <span><span class="speaker-top">[화자]</span> 1차 발화·서술</span>
+          <span><span class="said-l2"><span class="speaker-nested">(화자)</span> 중첩 발화</span></span>
+          <span><span class="said-l2-inferred"><span class="speaker-self-inferred">(화자)</span> 추정 중첩 발화 (태그 없음)</span></span>
+          <span><span class="said-l2"><span class="inquit-l1">ἦν δʼ ἐγώ / ἔφη</span> 서술자 삽입구 (inquit)</span></span>
+          <span><span class="said-l2-inferred">«...»</span> 문장 내 인용·용어 강조</span>
+          <span><span class="legend-cit">「인용문 <span class="tei-bibl">(출처)</span>」</span></span>
+          <span><span class="tei-del">[del]</span> 삭제</span>
+          <span><span class="tei-surplus">{surplus}</span> 잉여</span>
+          <span><span class="tei-add">⟨add⟩</span> 추가</span>
+          <span><span class="tei-supplied">⟨supplied⟩</span> 편집자 보충</span>
+          <span><span class="tei-choice"><span class="choice-corr">choice</span></span> 원문·교정 전환 (클릭)</span>
+          <span><span class="tei-app">app</span> 사본 이독</span>
+          <span><span class="tei-gap">[…gap]</span> 결손</span>
+          <span><span class="tei-damage">damage</span> 훼손</span>
+          <span><span class="tei-unclear">unclear</span> 판독 불확실</span>
+        </div>
+      </div>
+    </details>
+
+    <div class="doc-sticky-subbar" id="docStickySubbar">
+      <section class="doc-search-panel" id="docSearchPanel" aria-live="polite">
+        <div class="lemma-matches-strip" id="docLemmaStrip"></div>
+        <div class="doc-search-meta">
+          <div class="doc-search-status" id="docSearchStatus"></div>
+          <div class="doc-search-controls">
+            <span class="doc-hit-nav is-hidden" id="docHitNav">
+              <button type="button" id="docPrevHitBtn" title="Previous match">▲</button>
+              <span class="doc-hit-counter" id="docHitCounter">0 / 0</span>
+              <button type="button" id="docNextHitBtn" title="Next match">▼</button>
+            </span>
+            <button type="button" id="docOptExact" class="filter-toggle-btn" aria-pressed="false">Exact Diacritics</button>
+            <button type="button" id="docOptWord" class="filter-toggle-btn" aria-pressed="false">Whole Word</button>
+            <button type="button" id="docResetSearchBtn">Reset</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <article class="document-body">
+      
+      <section class='tei-div'>
+        <section class='tei-div'>
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone stephanus-sec-ms' id='sec-406a' data-tip='milestone (unit=section, resp=Stephanus, n=406a)'>{406a}</span> 
+          <span class='milestone burnet-line-ms' id='line-406a1' data-tip='milestone (unit=line, ed=Burnet, n=406a1)'>{1}</span> Κλειτοφῶντα τὸν Ἀριστωνύμου τις ἡμῖν διηγεῖτο
+          <span class='milestone burnet-line-ms' id='line-406a2' data-tip='milestone (unit=line, ed=Burnet, n=406a2)'>{2}</span> ἔναγχος, ὅτι Λυσίᾳ διαλεγόμενος τὰς μὲν μετὰ Σωκράτους
+          <span class='milestone burnet-line-ms' id='line-406a3' data-tip='milestone (unit=line, ed=Burnet, n=406a3)'>{3}</span> διατριβὰς ψέγοι, τὴν Θρασυμάχου δὲ συνουσίαν
+          <span class='milestone burnet-line-ms' id='line-406a4' data-tip='milestone (unit=line, ed=Burnet, n=406a4)'>{4}</span> ὑπερεπαινοῖ.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Κλειτόφων)'>[Κλειτόφων]</span> <span class='milestone burnet-line-ms' id='line-406a5' data-tip='milestone (unit=line, ed=Burnet, n=406a5)'>{5}</span> ὅστις, ὦ Σώκρατες, οὐκ ὀρθῶς ἀπεμνημόνευέ σοι
+          <span class='milestone burnet-line-ms' id='line-406a6' data-tip='milestone (unit=line, ed=Burnet, n=406a6)'>{6}</span> τοὺς ἐμοὶ περὶ σοῦ γενομένους λόγους πρὸς Λυσίαν· τὰ μὲν
+          <span class='milestone burnet-line-ms' id='line-406a7' data-tip='milestone (unit=line, ed=Burnet, n=406a7)'>{7}</span> γὰρ ἔγωγε οὐκ ἐπῄνουν σε, τὰ δὲ καὶ ἐπῄνουν. ἐπεὶ δὲ
+          <span class='milestone burnet-line-ms' id='line-406a8' data-tip='milestone (unit=line, ed=Burnet, n=406a8)'>{8}</span> δῆλος εἶ μεμφόμενος μέν μοι, προσποιούμενος δὲ μηδὲν
+          <span class='milestone burnet-line-ms' id='line-406a9' data-tip='milestone (unit=line, ed=Burnet, n=406a9)'>{9}</span> φροντίζειν, ἥδιστʼ ἄν σοι διεξέλθοιμι αὐτοὺς αὐτός, ἐπειδὴ
+          <span class='milestone burnet-line-ms' id='line-406a10' data-tip='milestone (unit=line, ed=Burnet, n=406a10)'>{10}</span> καὶ μόνω τυγχάνομεν ὄντε, ἵνα ἧττόν με ἡγῇ πρὸς σὲ φαύλως
+          <span class='milestone burnet-line-ms' id='line-406a11' data-tip='milestone (unit=line, ed=Burnet, n=406a11)'>{11}</span> ἔχειν. νῦν γὰρ ἴσως οὐκ ὀρθῶς ἀκήκοας, ὥστε φαίνῃ πρὸς
+          <span class='milestone burnet-line-ms' id='line-406a12' data-tip='milestone (unit=line, ed=Burnet, n=406a12)'>{12}</span> ἐμὲ ἔχειν τραχυτέρως τοῦ δέοντος· εἰ δέ μοι δίδως παρρησίαν,
+          <span class='milestone burnet-line-ms' id='line-406a13' data-tip='milestone (unit=line, ed=Burnet, n=406a13)'>{13}</span> ἥδιστα ἂν δεξαίμην καὶ ἐθέλω λέγειν.</span></p>
+
+        </section>
+
+
+        <section class='tei-div'>
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone stephanus-sec-ms' id='sec-407a' data-tip='milestone (unit=section, resp=Stephanus, n=407a)'>{407a}</span> 
+          <span class='milestone burnet-line-ms' id='line-407a1' data-tip='milestone (unit=line, ed=Burnet, n=407a1)'>{1}</span> ἀλλʼ αἰσχρὸν μὴν σοῦ γε ὠφελεῖν με προθυμουμένου
+          <span class='milestone burnet-line-ms' id='line-407a2' data-tip='milestone (unit=line, ed=Burnet, n=407a2)'>{2}</span> μὴ ὑπομένειν· δῆλον γὰρ ὡς γνοὺς ὅπῃ χείρων εἰμὶ
+          <span class='milestone burnet-line-ms' id='line-407a3' data-tip='milestone (unit=line, ed=Burnet, n=407a3)'>{3}</span> καὶ βελτίων, τὰ μὲν ἀσκήσω καὶ διώξομαι, τὰ δὲ φεύξομαι
+          <span class='milestone burnet-line-ms' id='line-407a4' data-tip='milestone (unit=line, ed=Burnet, n=407a4)'>{4}</span> κατὰ κράτος.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Κλειτόφων)'>[Κλειτόφων]</span> <span class='milestone burnet-line-ms' id='line-407a5' data-tip='milestone (unit=line, ed=Burnet, n=407a5)'>{5}</span> ἀκούοις ἄν. ἐγὼ γάρ, ὦ Σώκρατες, σοὶ συγγιγνόμενος
+          <span class='milestone burnet-line-ms' id='line-407a6' data-tip='milestone (unit=line, ed=Burnet, n=407a6)'>{6}</span> πολλάκις ἐξεπληττόμην ἀκούων, καί μοι ἐδόκεις παρὰ
+          <span class='milestone burnet-line-ms' id='line-407a7' data-tip='milestone (unit=line, ed=Burnet, n=407a7)'>{7}</span> τοὺς ἄλλους ἀνθρώπους κάλλιστα λέγειν, ὁπότε ἐπιτιμῶν
+          <span class='milestone burnet-line-ms' id='line-407a8' data-tip='milestone (unit=line, ed=Burnet, n=407a8)'>{8}</span> τοῖς ἀνθρώποις, ὥσπερ ἐπὶ μηχανῆς τραγικῆς θεός, ὕμνεις <span class='milestone stephanus-sec-ms' id='sec-407b' data-tip='milestone (unit=section, resp=Stephanus, n=407b)'>{407b}</span> 
+          <span class='milestone burnet-line-ms' id='line-407b1' data-tip='milestone (unit=line, ed=Burnet, n=407b1)'>{1}</span> λέγων· <span class='tei-q'>«ποῖ φέρεσθε, ὤνθρωποι; καὶ ἀγνοεῖτε οὐδὲν τῶν
+          <span class='milestone burnet-line-ms' id='line-407b2' data-tip='milestone (unit=line, ed=Burnet, n=407b2)'>{2}</span> δεόντων πράττοντες, οἵτινες χρημάτων μὲν πέρι τὴν πᾶσαν
+          <span class='milestone burnet-line-ms' id='line-407b3' data-tip='milestone (unit=line, ed=Burnet, n=407b3)'>{3}</span> σπουδὴν ἔχετε ὅπως ὑμῖν ἔσται, τῶν δʼ ὑέων οἷς ταῦτα
+          <span class='milestone burnet-line-ms' id='line-407b4' data-tip='milestone (unit=line, ed=Burnet, n=407b4)'>{4}</span> παραδώσετε ὅπως ἐπιστήσονται χρῆσθαι δικαίως τούτοις,
+          <span class='milestone burnet-line-ms' id='line-407b5' data-tip='milestone (unit=line, ed=Burnet, n=407b5)'>{5}</span> οὔτε διδασκάλους αὐτοῖς εὑρίσκετε τῆς δικαιοσύνης, εἴπερ
+          <span class='milestone burnet-line-ms' id='line-407b6' data-tip='milestone (unit=line, ed=Burnet, n=407b6)'>{6}</span> μαθητόν<span class='orig-dash'>—</span>εἰ δὲ μελετητόν τε καὶ ἀσκητόν, οἵτινες ἐξασκήσουσιν
+          <span class='milestone burnet-line-ms' id='line-407b7' data-tip='milestone (unit=line, ed=Burnet, n=407b7)'>{7}</span> καὶ ἐκμελετήσουσιν ἱκανῶς<span class='orig-dash'>—</span>οὐδέ γʼ ἔτι πρότερον
+          <span class='milestone burnet-line-ms' id='line-407b8' data-tip='milestone (unit=line, ed=Burnet, n=407b8)'>{8}</span> ὑμᾶς αὐτοὺς οὕτως ἐθεραπεύσατε. ἀλλʼ ὁρῶντες γράμματα <span class='milestone stephanus-sec-ms' id='sec-407c' data-tip='milestone (unit=section, resp=Stephanus, n=407c)'>{407c}</span> 
+          <span class='milestone burnet-line-ms' id='line-407c1' data-tip='milestone (unit=line, ed=Burnet, n=407c1)'>{1}</span> καὶ μουσικὴν καὶ γυμναστικὴν ὑμᾶς τε αὐτοὺς καὶ τοὺς
+          <span class='milestone burnet-line-ms' id='line-407c2' data-tip='milestone (unit=line, ed=Burnet, n=407c2)'>{2}</span> παῖδας ὑμῶν ἱκανῶς μεμαθηκότας<span class='orig-dash'>—</span>ἃ δὴ παιδείαν ἀρετῆς
+          <span class='milestone burnet-line-ms' id='line-407c3' data-tip='milestone (unit=line, ed=Burnet, n=407c3)'>{3}</span> εἶναι τελέαν ἡγεῖσθε<span class='orig-dash'>—</span>κἄπειτα οὐδὲν ἧττον κακοὺς γιγνομένους
+          <span class='milestone burnet-line-ms' id='line-407c4' data-tip='milestone (unit=line, ed=Burnet, n=407c4)'>{4}</span> περὶ τὰ χρήματα, πῶς οὐ καταφρονεῖτε τῆς νῦν
+          <span class='milestone burnet-line-ms' id='line-407c5' data-tip='milestone (unit=line, ed=Burnet, n=407c5)'>{5}</span> παιδεύσεως οὐδὲ ζητεῖτε οἵτινες ὑμᾶς παύσουσι ταύτης τῆς
+          <span class='milestone burnet-line-ms' id='line-407c6' data-tip='milestone (unit=line, ed=Burnet, n=407c6)'>{6}</span> ἀμουσίας; καίτοι διά γε ταύτην τὴν πλημμέλειαν καὶ ῥᾳθυμίαν,
+          <span class='milestone burnet-line-ms' id='line-407c7' data-tip='milestone (unit=line, ed=Burnet, n=407c7)'>{7}</span> ἀλλʼ οὐ διὰ τὴν ἐν τῷ ποδὶ πρὸς τὴν λύραν ἀμετρίαν,
+          <span class='milestone burnet-line-ms' id='line-407c8' data-tip='milestone (unit=line, ed=Burnet, n=407c8)'>{8}</span> καὶ ἀδελφὸς ἀδελφῷ καὶ πόλεις πόλεσιν ἀμέτρως καὶ <span class='milestone stephanus-sec-ms' id='sec-407d' data-tip='milestone (unit=section, resp=Stephanus, n=407d)'>{407d}</span> 
+          <span class='milestone burnet-line-ms' id='line-407d1' data-tip='milestone (unit=line, ed=Burnet, n=407d1)'>{1}</span> ἀναρμόστως προσφερόμεναι στασιάζουσι καὶ πολεμοῦντες τὰ
+          <span class='milestone burnet-line-ms' id='line-407d2' data-tip='milestone (unit=line, ed=Burnet, n=407d2)'>{2}</span> ἔσχατα δρῶσιν καὶ πάσχουσιν. ὑμεῖς δέ φατε οὐ διʼ ἀπαιδευσίαν
+          <span class='milestone burnet-line-ms' id='line-407d3' data-tip='milestone (unit=line, ed=Burnet, n=407d3)'>{3}</span> οὐδὲ διʼ ἄγνοιαν ἀλλʼ ἑκόντας τοὺς ἀδίκους ἀδίκους
+          <span class='milestone burnet-line-ms' id='line-407d4' data-tip='milestone (unit=line, ed=Burnet, n=407d4)'>{4}</span> εἶναι, πάλιν δʼ αὖ τολμᾶτε λέγειν ὡς αἰσχρὸν καὶ θεομισὲς
+          <span class='milestone burnet-line-ms' id='line-407d5' data-tip='milestone (unit=line, ed=Burnet, n=407d5)'>{5}</span> ἡ ἀδικία· πῶς οὖν δή τις τό γε τοιοῦτον κακὸν ἑκὼν αἱροῖτʼ
+          <span class='milestone burnet-line-ms' id='line-407d6' data-tip='milestone (unit=line, ed=Burnet, n=407d6)'>{6}</span> ἄν; Ἥττων ὃς ἂν ᾖ, φατέ, τῶν ἡδονῶν. οὐκοῦν καὶ τοῦτο
+          <span class='milestone burnet-line-ms' id='line-407d7' data-tip='milestone (unit=line, ed=Burnet, n=407d7)'>{7}</span> ἀκούσιον, εἴπερ τὸ νικᾶν ἑκούσιον; ὥστε ἐκ παντὸς τρόπου
+          <span class='milestone burnet-line-ms' id='line-407d8' data-tip='milestone (unit=line, ed=Burnet, n=407d8)'>{8}</span> τό γε ἀδικεῖν ἀκούσιον ὁ λόγος αἱρεῖ, καὶ δεῖν ἐπιμέλειαν τῆς <span class='milestone stephanus-sec-ms' id='sec-407e' data-tip='milestone (unit=section, resp=Stephanus, n=407e)'>{407e}</span> 
+          <span class='milestone burnet-line-ms' id='line-407e1' data-tip='milestone (unit=line, ed=Burnet, n=407e1)'>{1}</span> νῦν πλείω ποιεῖσθαι πάντʼ ἄνδρα ἰδίᾳ θʼ ἅμα καὶ δημοσίᾳ
+          <span class='milestone burnet-line-ms' id='line-407e2' data-tip='milestone (unit=line, ed=Burnet, n=407e2)'>{2}</span> συμπάσας τὰς πόλεις.»</span> <span class='para-break'></span>
+          <span class='milestone burnet-line-ms' id='line-407e3' data-tip='milestone (unit=line, ed=Burnet, n=407e3)'>{3}</span> ταῦτʼ οὖν, ὦ Σώκρατες, ἐγὼ ὅταν ἀκούω σοῦ θαμὰ
+          <span class='milestone burnet-line-ms' id='line-407e4' data-tip='milestone (unit=line, ed=Burnet, n=407e4)'>{4}</span> λέγοντος, καὶ μάλα ἄγαμαι καὶ θαυμαστῶς ὡς ἐπαινῶ.
+          <span class='milestone burnet-line-ms' id='line-407e5' data-tip='milestone (unit=line, ed=Burnet, n=407e5)'>{5}</span> καὶ ὁπόταν αὖ φῇς τὸ ἐφεξῆς τούτῳ, τοὺς ἀσκοῦντας μὲν
+          <span class='milestone burnet-line-ms' id='line-407e6' data-tip='milestone (unit=line, ed=Burnet, n=407e6)'>{6}</span> τὰ σώματα, τῆς δὲ ψυχῆς ἠμεληκότας ἕτερόν τι πράττειν
+          <span class='milestone burnet-line-ms' id='line-407e7' data-tip='milestone (unit=line, ed=Burnet, n=407e7)'>{7}</span> τοιοῦτον, τοῦ μὲν ἄρξοντος ἀμελεῖν, περὶ δὲ τὸ ἀρξόμενον
+          <span class='milestone burnet-line-ms' id='line-407e8' data-tip='milestone (unit=line, ed=Burnet, n=407e8)'>{8}</span> ἐσπουδακέναι. καὶ ὅταν λέγῃς ὡς ὅτῳ τις μὴ ἐπίσταται
+          <span class='milestone burnet-line-ms' id='line-407e9' data-tip='milestone (unit=line, ed=Burnet, n=407e9)'>{9}</span> χρῆσθαι, κρεῖττον ἐᾶν τὴν τούτου χρῆσιν· εἰ δή τις μὴ
+          <span class='milestone burnet-line-ms' id='line-407e10' data-tip='milestone (unit=line, ed=Burnet, n=407e10)'>{10}</span> ἐπίσταται ὀφθαλμοῖς χρῆσθαι μηδὲ ὠσὶν μηδὲ σύμπαντι τῷ
+          <span class='milestone burnet-line-ms' id='line-407e11' data-tip='milestone (unit=line, ed=Burnet, n=407e11)'>{11}</span> σώματι, τούτῳ μήτε ἀκούειν μήθʼ ὁρᾶν μήτʼ ἄλλην χρείαν
+          <span class='milestone burnet-line-ms' id='line-407e12' data-tip='milestone (unit=line, ed=Burnet, n=407e12)'>{12}</span> μηδεμίαν χρῆσθαι τῷ σώματι κρεῖττον ἢ ὁπῃοῦν χρῆσθαι.  <span class='milestone stephanus-sec-ms' id='sec-408a' data-tip='milestone (unit=section, resp=Stephanus, n=408a)'>{408a}</span>  
+          <span class='milestone burnet-line-ms' id='line-408a1' data-tip='milestone (unit=line, ed=Burnet, n=408a1)'>{1}</span> καὶ δὴ καὶ περὶ τέχνην ὡσαύτως· ὅστις γὰρ δὴ μὴ ἐπίσταται
+          <span class='milestone burnet-line-ms' id='line-408a2' data-tip='milestone (unit=line, ed=Burnet, n=408a2)'>{2}</span> τῇ ἑαυτοῦ λύρᾳ χρῆσθαι, δῆλον ὡς οὐδὲ τῇ τοῦ γείτονος, οὐδὲ
+          <span class='milestone burnet-line-ms' id='line-408a3' data-tip='milestone (unit=line, ed=Burnet, n=408a3)'>{3}</span> ὅστις μὴ τῇ τῶν ἄλλων, οὐδὲ τῇ ἑαυτοῦ, οὐδʼ ἄλλῳ τῶν
+          <span class='milestone burnet-line-ms' id='line-408a4' data-tip='milestone (unit=line, ed=Burnet, n=408a4)'>{4}</span> ὀργάνων οὐδὲ κτημάτων οὐδενί. καὶ τελευτᾷ δὴ καλῶς ὁ
+          <span class='milestone burnet-line-ms' id='line-408a5' data-tip='milestone (unit=line, ed=Burnet, n=408a5)'>{5}</span> λόγος οὗτός σοι, ὡς ὅστις ψυχῇ μὴ ἐπίσταται χρῆσθαι,
+          <span class='milestone burnet-line-ms' id='line-408a6' data-tip='milestone (unit=line, ed=Burnet, n=408a6)'>{6}</span> τούτῳ τὸ ἄγειν ἡσυχίαν τῇ ψυχῇ καὶ μὴ ζῆν κρεῖττον ἢ ζῆν
+          <span class='milestone burnet-line-ms' id='line-408a7' data-tip='milestone (unit=line, ed=Burnet, n=408a7)'>{7}</span> πράττοντι καθʼ αὑτόν· εἰ δέ τις ἀνάγκη ζῆν εἴη, δούλῳ ἄμεινον <span class='milestone stephanus-sec-ms' id='sec-408b' data-tip='milestone (unit=section, resp=Stephanus, n=408b)'>{408b}</span> 
+          <span class='milestone burnet-line-ms' id='line-408b1' data-tip='milestone (unit=line, ed=Burnet, n=408b1)'>{1}</span> ἢ ἐλευθέρῳ διάγειν τῷ τοιούτῳ τὸν βίον ἐστὶν ἄρα, καθάπερ
+          <span class='milestone burnet-line-ms' id='line-408b2' data-tip='milestone (unit=line, ed=Burnet, n=408b2)'>{2}</span> πλοίου παραδόντι τὰ πηδάλια τῆς διανοίας ἄλλῳ, τῷ μαθόντι
+          <span class='milestone burnet-line-ms' id='line-408b3' data-tip='milestone (unit=line, ed=Burnet, n=408b3)'>{3}</span> τὴν τῶν ἀνθρώπων κυβερνητικήν, ἣν δὴ σὺ πολιτικήν, ὦ
+          <span class='milestone burnet-line-ms' id='line-408b4' data-tip='milestone (unit=line, ed=Burnet, n=408b4)'>{4}</span> Σώκρατες, ἐπονομάζεις πολλάκις, τὴν αὐτὴν δὴ ταύτην δικαστικήν
+          <span class='milestone burnet-line-ms' id='line-408b5' data-tip='milestone (unit=line, ed=Burnet, n=408b5)'>{5}</span> τε καὶ δικαιοσύνην ὡς ἔστιν λέγων. τούτοις δὴ τοῖς
+          <span class='milestone burnet-line-ms' id='line-408b6' data-tip='milestone (unit=line, ed=Burnet, n=408b6)'>{6}</span> λόγοις καὶ ἑτέροις τοιούτοις παμπόλλοις καὶ παγκάλως λεγομένοις,
+          <span class='milestone burnet-line-ms' id='line-408b7' data-tip='milestone (unit=line, ed=Burnet, n=408b7)'>{7}</span> ὡς διδακτὸν ἀρετὴ καὶ πάντων ἑαυτοῦ δεῖ μάλιστα <span class='milestone stephanus-sec-ms' id='sec-408c' data-tip='milestone (unit=section, resp=Stephanus, n=408c)'>{408c}</span> 
+          <span class='milestone burnet-line-ms' id='line-408c1' data-tip='milestone (unit=line, ed=Burnet, n=408c1)'>{1}</span> ἐπιμελεῖσθαι, σχεδὸν οὔτʼ ἀντεῖπον πώποτε οὔτʼ οἶμαι μήποτε
+          <span class='milestone burnet-line-ms' id='line-408c2' data-tip='milestone (unit=line, ed=Burnet, n=408c2)'>{2}</span> ὕστερον ἀντείπω, προτρεπτικωτάτους τε ἡγοῦμαι καὶ
+          <span class='milestone burnet-line-ms' id='line-408c3' data-tip='milestone (unit=line, ed=Burnet, n=408c3)'>{3}</span> ὠφελιμωτάτους, καὶ ἀτεχνῶς ὥσπερ καθεύδοντας ἐπεγείρειν
+          <span class='milestone burnet-line-ms' id='line-408c4' data-tip='milestone (unit=line, ed=Burnet, n=408c4)'>{4}</span> ἡμᾶς. προσεῖχον δὴ τὸν νοῦν τὸ μετὰ ταῦτα ὡς ἀκουσόμενος,
+          <span class='milestone burnet-line-ms' id='line-408c5' data-tip='milestone (unit=line, ed=Burnet, n=408c5)'>{5}</span> ἐπανερωτῶν οὔτι σὲ τὸ πρῶτον, ὦ Σώκρατες, ἀλλὰ τῶν
+          <span class='milestone burnet-line-ms' id='line-408c6' data-tip='milestone (unit=line, ed=Burnet, n=408c6)'>{6}</span> ἡλικιωτῶν τε καὶ συνεπιθυμητῶν ἢ ἑταίρων σῶν, ἢ ὅπως δεῖ
+          <span class='milestone burnet-line-ms' id='line-408c7' data-tip='milestone (unit=line, ed=Burnet, n=408c7)'>{7}</span> πρὸς σὲ περὶ αὐτῶν τὸ τοιοῦτον ὀνομάζειν. τούτων γὰρ
+          <span class='milestone burnet-line-ms' id='line-408c8' data-tip='milestone (unit=line, ed=Burnet, n=408c8)'>{8}</span> τοὺς τὶ μάλιστα εἶναι δοξαζομένους ὑπὸ σοῦ πρώτους
+          <span class='milestone burnet-line-ms' id='line-408c9' data-tip='milestone (unit=line, ed=Burnet, n=408c9)'>{9}</span> ἐπανηρώτων, πυνθανόμενος τίς ὁ μετὰ ταῦτʼ εἴη λόγος, καὶ <span class='milestone stephanus-sec-ms' id='sec-408d' data-tip='milestone (unit=section, resp=Stephanus, n=408d)'>{408d}</span> 
+          <span class='milestone burnet-line-ms' id='line-408d1' data-tip='milestone (unit=line, ed=Burnet, n=408d1)'>{1}</span> κατὰ σὲ τρόπον τινὰ ὑποτείνων αὐτοῖς, <span class='tei-q'>«ὦ βέλτιστοι,»</span>
+          <span class='milestone burnet-line-ms' id='line-408d2' data-tip='milestone (unit=line, ed=Burnet, n=408d2)'>{2}</span> ἔφην, <span class='tei-q'>«ὑμεῖς, πῶς ποτε νῦν ἀποδεχόμεθα τὴν Σωκράτους
+          <span class='milestone burnet-line-ms' id='line-408d3' data-tip='milestone (unit=line, ed=Burnet, n=408d3)'>{3}</span> προτροπὴν ἡμῶν ἐπʼ ἀρετήν; ὡς ὄντος μόνου τούτου,
+          <span class='milestone burnet-line-ms' id='line-408d4' data-tip='milestone (unit=line, ed=Burnet, n=408d4)'>{4}</span> ἐπεξελθεῖν δὲ οὐκ ἔνι τῷ πράγματι καὶ λαβεῖν αὐτὸ τελέως,
+          <span class='milestone burnet-line-ms' id='line-408d5' data-tip='milestone (unit=line, ed=Burnet, n=408d5)'>{5}</span> ἀλλʼ ἡμῖν παρὰ πάντα δὴ τὸν βίον ἔργον τοῦτʼ ἔσται, τοὺς
+          <span class='milestone burnet-line-ms' id='line-408d6' data-tip='milestone (unit=line, ed=Burnet, n=408d6)'>{6}</span> μήπω προτετραμμένους προτρέπειν, καὶ ἐκείνους αὖ ἑτέρους;
+          <span class='milestone burnet-line-ms' id='line-408d7' data-tip='milestone (unit=line, ed=Burnet, n=408d7)'>{7}</span> ἢ δεῖ τὸν Σωκράτη καὶ ἀλλήλους ἡμᾶς τὸ μετὰ τοῦτʼ ἐπανερωτᾶν, <span class='milestone stephanus-sec-ms' id='sec-408e' data-tip='milestone (unit=section, resp=Stephanus, n=408e)'>{408e}</span> 
+          <span class='milestone burnet-line-ms' id='line-408e1' data-tip='milestone (unit=line, ed=Burnet, n=408e1)'>{1}</span> ὁμολογήσαντας τοῦτʼ αὐτὸ ἀνθρώπῳ πρακτέον εἶναι, τί
+          <span class='milestone burnet-line-ms' id='line-408e2' data-tip='milestone (unit=line, ed=Burnet, n=408e2)'>{2}</span> τοὐντεῦθεν; πῶς ἄρχεσθαι δεῖν φαμεν δικαιοσύνης πέρι
+          <span class='milestone burnet-line-ms' id='line-408e3' data-tip='milestone (unit=line, ed=Burnet, n=408e3)'>{3}</span> μαθήσεως; ὥσπερ ἂν εἴ τις ἡμᾶς προύτρεπεν τοῦ σώματος
+          <span class='milestone burnet-line-ms' id='line-408e4' data-tip='milestone (unit=line, ed=Burnet, n=408e4)'>{4}</span> ἐπιμέλειαν ποιεῖσθαι, μηδὲν προνοοῦντας ὁρῶν καθάπερ
+          <span class='milestone burnet-line-ms' id='line-408e5' data-tip='milestone (unit=line, ed=Burnet, n=408e5)'>{5}</span> παῖδας ὡς ἔστιν τις γυμναστικὴ καὶ ἰατρική, κἄπειτα ὠνείδιζεν,
+          <span class='milestone burnet-line-ms' id='line-408e6' data-tip='milestone (unit=line, ed=Burnet, n=408e6)'>{6}</span> λέγων ὡς αἰσχρὸν πυρῶν μὲν καὶ κριθῶν καὶ ἀμπέλων
+          <span class='milestone burnet-line-ms' id='line-408e7' data-tip='milestone (unit=line, ed=Burnet, n=408e7)'>{7}</span> ἐπιμέλειαν πᾶσαν ποιεῖσθαι, καὶ ὅσα τοῦ σώματος ἕνεκα
+          <span class='milestone burnet-line-ms' id='line-408e8' data-tip='milestone (unit=line, ed=Burnet, n=408e8)'>{8}</span> διαπονούμεθά τε καὶ κτώμεθα, τούτου δʼ αὐτοῦ μηδεμίαν
+          <span class='milestone burnet-line-ms' id='line-408e9' data-tip='milestone (unit=line, ed=Burnet, n=408e9)'>{9}</span> τέχνην μηδὲ μηχανήν, ὅπως ὡς βέλτιστον ἔσται τὸ σῶμα,
+          <span class='milestone burnet-line-ms' id='line-408e10' data-tip='milestone (unit=line, ed=Burnet, n=408e10)'>{10}</span> ἐξευρίσκειν, καὶ ταῦτα οὖσαν.»</span> <span class='tei-q'>«εἰ δʼ ἐπανηρόμεθα τὸν ταῦθʼ <span class='milestone stephanus-sec-ms' id='sec-409a' data-tip='milestone (unit=section, resp=Stephanus, n=409a)'>{409a}</span> 
+          <span class='milestone burnet-line-ms' id='line-409a1' data-tip='milestone (unit=line, ed=Burnet, n=409a1)'>{1}</span> ἡμᾶς προτρέποντα· λέγεις δὲ εἶναι τίνας ταύτας τὰς τέχνας;
+          <span class='milestone burnet-line-ms' id='line-409a2' data-tip='milestone (unit=line, ed=Burnet, n=409a2)'>{2}</span> εἶπεν ἂν ἴσως ὅτι γυμναστικὴ καὶ ἰατρική. καὶ νῦν δὴ τίνα
+          <span class='milestone burnet-line-ms' id='line-409a3' data-tip='milestone (unit=line, ed=Burnet, n=409a3)'>{3}</span> φαμὲν εἶναι τὴν ἐπὶ τῇ τῆς ψυχῆς ἀρετῇ τέχνην; λεγέσθω.»</span>
+          <span class='milestone burnet-line-ms' id='line-409a4' data-tip='milestone (unit=line, ed=Burnet, n=409a4)'>{4}</span> ὁ δὴ δοκῶν αὐτῶν ἐρρωμενέστατος εἶναι πρὸς ταῦτα ἀποκρινόμενος
+          <span class='milestone burnet-line-ms' id='line-409a5' data-tip='milestone (unit=line, ed=Burnet, n=409a5)'>{5}</span> εἶπέν μοι ταύτην τὴν τέχνην εἶναι ἥνπερ ἀκούεις
+          <span class='milestone burnet-line-ms' id='line-409a6' data-tip='milestone (unit=line, ed=Burnet, n=409a6)'>{6}</span> σὺ λέγοντος, ἔφη, Σωκράτους, οὐκ ἄλλην ἢ δικαιοσύνην.
+          <span class='milestone burnet-line-ms' id='line-409a7' data-tip='milestone (unit=line, ed=Burnet, n=409a7)'>{7}</span> εἰπόντος δʼ ἐμοῦ <span class='tei-q'>«μή μοι τὸ ὄνομα μόνον εἴπῃς, ἀλλὰ ὧδε. <span class='milestone stephanus-sec-ms' id='sec-409b' data-tip='milestone (unit=section, resp=Stephanus, n=409b)'>{409b}</span> 
+          <span class='milestone burnet-line-ms' id='line-409b1' data-tip='milestone (unit=line, ed=Burnet, n=409b1)'>{1}</span> ἰατρική πού τις λέγεται τέχνη· ταύτης δʼ ἐστὶν διττὰ τὰ
+          <span class='milestone burnet-line-ms' id='line-409b2' data-tip='milestone (unit=line, ed=Burnet, n=409b2)'>{2}</span> ἀποτελούμενα, τὸ μὲν ἰατροὺς ἀεὶ πρὸς τοῖς οὖσιν ἑτέρους
+          <span class='milestone burnet-line-ms' id='line-409b3' data-tip='milestone (unit=line, ed=Burnet, n=409b3)'>{3}</span> ἐξεργάζεσθαι, τὸ δὲ ὑγίειαν· ἔστιν δὲ τούτων θάτερον οὐκέτι
+          <span class='milestone burnet-line-ms' id='line-409b4' data-tip='milestone (unit=line, ed=Burnet, n=409b4)'>{4}</span> τέχνη, τῆς τέχνης δὲ τῆς διδασκούσης τε καὶ διδασκομένης
+          <span class='milestone burnet-line-ms' id='line-409b5' data-tip='milestone (unit=line, ed=Burnet, n=409b5)'>{5}</span> ἔργον, ὃ δὴ λέγομεν ὑγίειαν. καὶ τεκτονικῆς δὲ κατὰ ταὐτὰ
+          <span class='milestone burnet-line-ms' id='line-409b6' data-tip='milestone (unit=line, ed=Burnet, n=409b6)'>{6}</span> οἰκία τε καὶ τεκτονικὴ τὸ μὲν ἔργον, τὸ δὲ δίδαγμα. τῆς δὴ
+          <span class='milestone burnet-line-ms' id='line-409b7' data-tip='milestone (unit=line, ed=Burnet, n=409b7)'>{7}</span> δικαιοσύνης ὡσαύτως τὸ μὲν δικαίους ἔστω ποιεῖν, καθάπερ
+          <span class='milestone burnet-line-ms' id='line-409b8' data-tip='milestone (unit=line, ed=Burnet, n=409b8)'>{8}</span> ἐκεῖ τοὺς τεχνίτας ἑκάστους· τὸ δʼ ἕτερον, ὃ δύναται ποιεῖν <span class='milestone stephanus-sec-ms' id='sec-409c' data-tip='milestone (unit=section, resp=Stephanus, n=409c)'>{409c}</span> 
+          <span class='milestone burnet-line-ms' id='line-409c1' data-tip='milestone (unit=line, ed=Burnet, n=409c1)'>{1}</span> ἡμῖν ἔργον ὁ δίκαιος, τί τοῦτό φαμεν; εἰπέ.»</span> οὗτος μέν, ὡς
+          <span class='milestone burnet-line-ms' id='line-409c2' data-tip='milestone (unit=line, ed=Burnet, n=409c2)'>{2}</span> οἶμαι, τὸ συμφέρον ἀπεκρίνατο, ἄλλος δὲ τὸ δέον, ἕτερος δὲ
+          <span class='milestone burnet-line-ms' id='line-409c3' data-tip='milestone (unit=line, ed=Burnet, n=409c3)'>{3}</span> τὸ ὠφέλιμον, ὁ δὲ τὸ λυσιτελοῦν. ἐπανῄειν δὴ ἐγὼ λέγων
+          <span class='milestone burnet-line-ms' id='line-409c4' data-tip='milestone (unit=line, ed=Burnet, n=409c4)'>{4}</span> ὅτι <span class='tei-q'>«κἀκεῖ τά γε ὀνόματα ταῦτʼ ἐστὶν ἐν ἑκάστῃ τῶν τεχνῶν,
+          <span class='milestone burnet-line-ms' id='line-409c5' data-tip='milestone (unit=line, ed=Burnet, n=409c5)'>{5}</span> ὀρθῶς πράττειν, λυσιτελοῦντα, ὠφέλιμα καὶ τἆλλα τὰ τοιαῦτα·
+          <span class='milestone burnet-line-ms' id='line-409c6' data-tip='milestone (unit=line, ed=Burnet, n=409c6)'>{6}</span> ἀλλὰ πρὸς ὅτι ταῦτα πάντα τείνει, ἐρεῖ τὸ ἴδιον ἑκάστη ἡ
+          <span class='milestone burnet-line-ms' id='line-409c7' data-tip='milestone (unit=line, ed=Burnet, n=409c7)'>{7}</span> τέχνη, οἷον ἡ τεκτονικὴ τὸ εὖ, τὸ καλῶς, τὸ δεόντως, ὥστε <span class='milestone stephanus-sec-ms' id='sec-409d' data-tip='milestone (unit=section, resp=Stephanus, n=409d)'>{409d}</span> 
+          <span class='milestone burnet-line-ms' id='line-409d1' data-tip='milestone (unit=line, ed=Burnet, n=409d1)'>{1}</span> τὰ ξύλινα, φήσει, σκεύη γίγνεσθαι, ἃ δὴ οὐκ ἔστιν τέχνη.
+          <span class='milestone burnet-line-ms' id='line-409d2' data-tip='milestone (unit=line, ed=Burnet, n=409d2)'>{2}</span> λεγέσθω δὴ καὶ τὸ τῆς δικαιοσύνης ὡσαύτως.»</span> τελευτῶν
+          <span class='milestone burnet-line-ms' id='line-409d3' data-tip='milestone (unit=line, ed=Burnet, n=409d3)'>{3}</span> ἀπεκρίνατό τις ὦ Σώκρατές μοι τῶν σῶν ἑταίρων, ὃς δὴ
+          <span class='milestone burnet-line-ms' id='line-409d4' data-tip='milestone (unit=line, ed=Burnet, n=409d4)'>{4}</span> κομψότατα ἔδοξεν εἰπεῖν, ὅτι τοῦτʼ εἴη τὸ τῆς δικαιοσύνης
+          <span class='milestone burnet-line-ms' id='line-409d5' data-tip='milestone (unit=line, ed=Burnet, n=409d5)'>{5}</span> ἴδιον ἔργον, ὃ τῶν ἄλλων οὐδεμιᾶς, φιλίαν ἐν ταῖς πόλεσιν
+          <span class='milestone burnet-line-ms' id='line-409d6' data-tip='milestone (unit=line, ed=Burnet, n=409d6)'>{6}</span> ποιεῖν. οὗτος δʼ αὖ ἐρωτώμενος τὴν φιλίαν ἀγαθόν τʼ ἔφη
+          <span class='milestone burnet-line-ms' id='line-409d7' data-tip='milestone (unit=line, ed=Burnet, n=409d7)'>{7}</span> εἶναι καὶ οὐδέποτε κακόν, τὰς δὲ τῶν παίδων φιλίας καὶ
+          <span class='milestone burnet-line-ms' id='line-409d8' data-tip='milestone (unit=line, ed=Burnet, n=409d8)'>{8}</span> τὰς τῶν θηρίων, ἃς ἡμεῖς τοῦτο τοὔνομα ἐπονομάζομεν, οὐκ
+          <span class='milestone burnet-line-ms' id='line-409d9' data-tip='milestone (unit=line, ed=Burnet, n=409d9)'>{9}</span> ἀπεδέχετο εἶναι φιλίας ἐπανερωτώμενος· συνέβαινε γὰρ αὐτῷ <span class='milestone stephanus-sec-ms' id='sec-409e' data-tip='milestone (unit=section, resp=Stephanus, n=409e)'>{409e}</span> 
+          <span class='milestone burnet-line-ms' id='line-409e1' data-tip='milestone (unit=line, ed=Burnet, n=409e1)'>{1}</span> τὰ πλείω τὰς τοιαύτας βλαβερὰς ἢ ἀγαθὰς εἶναι. φεύγων
+          <span class='milestone burnet-line-ms' id='line-409e2' data-tip='milestone (unit=line, ed=Burnet, n=409e2)'>{2}</span> δὴ τὸ τοιοῦτον οὐδὲ φιλίας ἔφη τὰς τοιαύτας εἶναι, ψευδῶς
+          <span class='milestone burnet-line-ms' id='line-409e3' data-tip='milestone (unit=line, ed=Burnet, n=409e3)'>{3}</span> δὲ ὀνομάζειν αὐτὰς τοὺς οὕτως ὀνομάζοντας· τὴν δὲ ὄντως
+          <span class='milestone burnet-line-ms' id='line-409e4' data-tip='milestone (unit=line, ed=Burnet, n=409e4)'>{4}</span> καὶ ἀληθῶς φιλίαν εἶναι σαφέστατα ὁμόνοιαν. τὴν δὲ
+          <span class='milestone burnet-line-ms' id='line-409e5' data-tip='milestone (unit=line, ed=Burnet, n=409e5)'>{5}</span> ὁμόνοιαν ἐρωτώμενος εἰ ὁμοδοξίαν εἶναι λέγοι ἢ ἐπιστήμην,
+          <span class='milestone burnet-line-ms' id='line-409e6' data-tip='milestone (unit=line, ed=Burnet, n=409e6)'>{6}</span> τὴν μὲν ὁμοδοξίαν ἠτίμαζεν· ἠναγκάζοντο γὰρ πολλαὶ καὶ
+          <span class='milestone burnet-line-ms' id='line-409e7' data-tip='milestone (unit=line, ed=Burnet, n=409e7)'>{7}</span> βλαβεραὶ γίγνεσθαι ὁμοδοξίαι ἀνθρώπων, τὴν δὲ φιλίαν
+          <span class='milestone burnet-line-ms' id='line-409e8' data-tip='milestone (unit=line, ed=Burnet, n=409e8)'>{8}</span> ἀγαθὸν ὡμολογήκει πάντως εἶναι καὶ δικαιοσύνης ἔργον,
+          <span class='milestone burnet-line-ms' id='line-409e9' data-tip='milestone (unit=line, ed=Burnet, n=409e9)'>{9}</span> ὥστε ταὐτὸν ἔφησεν εἶναι ὁμόνοιαν <span class='tei-del' data-tip='del (삭제/제거)'><span class='crit-br'>[</span>καὶ<span class='crit-br'>]</span></span> ἐπιστήμην οὖσαν,
+          <span class='milestone burnet-line-ms' id='line-409e10' data-tip='milestone (unit=line, ed=Burnet, n=409e10)'>{10}</span> ἀλλʼ οὐ δόξαν. ὅτε δὴ ἐνταῦθα ἦμεν τοῦ λόγου ἀποροῦντες, <span class='milestone stephanus-sec-ms' id='sec-410a' data-tip='milestone (unit=section, resp=Stephanus, n=410a)'>{410a}</span> 
+          <span class='milestone burnet-line-ms' id='line-410a1' data-tip='milestone (unit=line, ed=Burnet, n=410a1)'>{1}</span> οἱ παρόντες ἱκανοὶ ἦσαν ἐπιπλήττειν τε αὐτῷ καὶ λέγειν ὅτι
+          <span class='milestone burnet-line-ms' id='line-410a2' data-tip='milestone (unit=line, ed=Burnet, n=410a2)'>{2}</span> περιδεδράμηκεν εἰς ταὐτὸν ὁ λόγος τοῖς πρώτοις, καὶ ἔλεγον
+          <span class='milestone burnet-line-ms' id='line-410a3' data-tip='milestone (unit=line, ed=Burnet, n=410a3)'>{3}</span> ὅτι <span class='tei-q'>«καὶ ἡ ἰατρικὴ ὁμόνοιά τίς ἐστι καὶ ἅπασαι αἱ τέχναι,
+          <span class='milestone burnet-line-ms' id='line-410a4' data-tip='milestone (unit=line, ed=Burnet, n=410a4)'>{4}</span> καὶ περὶ ὅτου εἰσὶν ἔχουσι λέγειν· τὴν δὲ ὑπὸ σοῦ λεγομένην
+          <span class='milestone burnet-line-ms' id='line-410a5' data-tip='milestone (unit=line, ed=Burnet, n=410a5)'>{5}</span> δικαιοσύνην ἢ ὁμόνοιαν, ὅποι τείνουσά ἐστιν, διαπέφευγεν,
+          <span class='milestone burnet-line-ms' id='line-410a6' data-tip='milestone (unit=line, ed=Burnet, n=410a6)'>{6}</span> καὶ ἄδηλον αὐτῆς ὅτι ποτʼ ἔστιν τὸ ἔργον.»</span><span class='para-break'></span>
+          <span class='milestone burnet-line-ms' id='line-410a7' data-tip='milestone (unit=line, ed=Burnet, n=410a7)'>{7}</span> ταῦτα, ὦ Σώκρατες, ἐγὼ τελευτῶν καὶ σὲ αὐτὸν ἠρώτων,
+          <span class='milestone burnet-line-ms' id='line-410a8' data-tip='milestone (unit=line, ed=Burnet, n=410a8)'>{8}</span> καὶ εἶπές μοι δικαιοσύνης εἶναι τοὺς μὲν ἐχθροὺς βλάπτειν, <span class='milestone stephanus-sec-ms' id='sec-410b' data-tip='milestone (unit=section, resp=Stephanus, n=410b)'>{410b}</span> 
+          <span class='milestone burnet-line-ms' id='line-410b1' data-tip='milestone (unit=line, ed=Burnet, n=410b1)'>{1}</span> τοὺς δὲ φίλους εὖ ποιεῖν. ὕστερον δὲ ἐφάνη βλάπτειν
+          <span class='milestone burnet-line-ms' id='line-410b2' data-tip='milestone (unit=line, ed=Burnet, n=410b2)'>{2}</span> γε οὐδέποτε ὁ δίκαιος οὐδένα· πάντα γὰρ ἐπʼ ὠφελίᾳ πάντας
+          <span class='milestone burnet-line-ms' id='line-410b3' data-tip='milestone (unit=line, ed=Burnet, n=410b3)'>{3}</span> δρᾶν. ταῦτα δὲ οὐχ ἅπαξ οὐδὲ δὶς ἀλλὰ πολὺν δὴ
+          <span class='milestone burnet-line-ms' id='line-410b4' data-tip='milestone (unit=line, ed=Burnet, n=410b4)'>{4}</span> ὑπομείνας χρόνον <span class='tei-del' data-tip='del (삭제/제거)'><span class='crit-br'>[</span>καὶ<span class='crit-br'>]</span></span> λιπαρῶν ἀπείρηκα, νομίσας σε τὸ
+          <span class='milestone burnet-line-ms' id='line-410b5' data-tip='milestone (unit=line, ed=Burnet, n=410b5)'>{5}</span> μὲν προτρέπειν εἰς ἀρετῆς ἐπιμέλειαν κάλλιστʼ ἀνθρώπων
+          <span class='milestone burnet-line-ms' id='line-410b6' data-tip='milestone (unit=line, ed=Burnet, n=410b6)'>{6}</span> δρᾶν, δυοῖν δὲ θάτερον, ἢ τοσοῦτον μόνον δύνασθαι, μακρότερον
+          <span class='milestone burnet-line-ms' id='line-410b7' data-tip='milestone (unit=line, ed=Burnet, n=410b7)'>{7}</span> δὲ οὐδέν, ὃ γένοιτʼ ἂν καὶ περὶ ἄλλην ἡντιναοῦν
+          <span class='milestone burnet-line-ms' id='line-410b8' data-tip='milestone (unit=line, ed=Burnet, n=410b8)'>{8}</span> τέχνην, οἷον μὴ ὄντα κυβερνήτην καταμελετῆσαι τὸν ἔπαινον <span class='milestone stephanus-sec-ms' id='sec-410c' data-tip='milestone (unit=section, resp=Stephanus, n=410c)'>{410c}</span> 
+          <span class='milestone burnet-line-ms' id='line-410c1' data-tip='milestone (unit=line, ed=Burnet, n=410c1)'>{1}</span> περὶ αὐτῆς, ὡς πολλοῦ τοῖς ἀνθρώποις ἀξία, καὶ περὶ τῶν
+          <span class='milestone burnet-line-ms' id='line-410c2' data-tip='milestone (unit=line, ed=Burnet, n=410c2)'>{2}</span> ἄλλων τεχνῶν ὡσαύτως· ταὐτὸν δὴ καὶ σοί τις ἐπενέγκοι
+          <span class='milestone burnet-line-ms' id='line-410c3' data-tip='milestone (unit=line, ed=Burnet, n=410c3)'>{3}</span> τάχʼ ἂν περὶ δικαιοσύνης, ὡς οὐ μᾶλλον ὄντι δικαιοσύνης
+          <span class='milestone burnet-line-ms' id='line-410c4' data-tip='milestone (unit=line, ed=Burnet, n=410c4)'>{4}</span> ἐπιστήμονι, διότι καλῶς αὐτὴν ἐγκωμιάζεις. οὐ μὴν τό γε
+          <span class='milestone burnet-line-ms' id='line-410c5' data-tip='milestone (unit=line, ed=Burnet, n=410c5)'>{5}</span> ἐμὸν οὕτως ἔχει· δυοῖν δὲ θάτερον, ἢ οὐκ εἰδέναι σε ἢ
+          <span class='milestone burnet-line-ms' id='line-410c6' data-tip='milestone (unit=line, ed=Burnet, n=410c6)'>{6}</span> οὐκ ἐθέλειν αὐτῆς ἐμοὶ κοινωνεῖν. διὰ ταῦτα δὴ καὶ πρὸς
+          <span class='milestone burnet-line-ms' id='line-410c7' data-tip='milestone (unit=line, ed=Burnet, n=410c7)'>{7}</span> Θρασύμαχον οἶμαι πορεύσομαι καὶ ἄλλοσε ὅποι δύναμαι,
+          <span class='milestone burnet-line-ms' id='line-410c8' data-tip='milestone (unit=line, ed=Burnet, n=410c8)'>{8}</span> ἀπορῶν· ἐπεὶ εἴ γʼ ἐθέλεις σὺ τούτων μὲν ἤδη παύσασθαι <span class='milestone stephanus-sec-ms' id='sec-410d' data-tip='milestone (unit=section, resp=Stephanus, n=410d)'>{410d}</span> 
+          <span class='milestone burnet-line-ms' id='line-410d1' data-tip='milestone (unit=line, ed=Burnet, n=410d1)'>{1}</span> πρὸς ἐμὲ τῶν λόγων τῶν προτρεπτικῶν, οἷον δέ, εἰ περὶ
+          <span class='milestone burnet-line-ms' id='line-410d2' data-tip='milestone (unit=line, ed=Burnet, n=410d2)'>{2}</span> γυμναστικῆς προτετραμμένος ἦ τοῦ σώματος δεῖν μὴ ἀμελεῖν,
+          <span class='milestone burnet-line-ms' id='line-410d3' data-tip='milestone (unit=line, ed=Burnet, n=410d3)'>{3}</span> τὸ ἐφεξῆς ἂν τῷ προτρεπτικῷ λόγῳ ἔλεγες οἷον τὸ σῶμά
+          <span class='milestone burnet-line-ms' id='line-410d4' data-tip='milestone (unit=line, ed=Burnet, n=410d4)'>{4}</span> μου φύσει ὂν οἵας θεραπείας δεῖται, καὶ νῦν δὴ ταὐτὸν
+          <span class='milestone burnet-line-ms' id='line-410d5' data-tip='milestone (unit=line, ed=Burnet, n=410d5)'>{5}</span> γιγνέσθω. θὲς τὸν Κλειτοφῶντα ὁμολογοῦντα ὡς ἔστιν καταγέλαστον
+          <span class='milestone burnet-line-ms' id='line-410d6' data-tip='milestone (unit=line, ed=Burnet, n=410d6)'>{6}</span> τῶν μὲν ἄλλων ἐπιμέλειαν ποιεῖσθαι, ψυχῆς δέ, <span class='milestone stephanus-sec-ms' id='sec-410e' data-tip='milestone (unit=section, resp=Stephanus, n=410e)'>{410e}</span> 
+          <span class='milestone burnet-line-ms' id='line-410e1' data-tip='milestone (unit=line, ed=Burnet, n=410e1)'>{1}</span> ἧς ἕνεκα τἆλλα διαπονούμεθα, ταύτης ἠμεληκέναι· καὶ τἆλλα
+          <span class='milestone burnet-line-ms' id='line-410e2' data-tip='milestone (unit=line, ed=Burnet, n=410e2)'>{2}</span> πάντα οἴου με νῦν οὕτως εἰρηκέναι τὰ τούτοις ἑξῆς, ἃ καὶ
+          <span class='milestone burnet-line-ms' id='line-410e3' data-tip='milestone (unit=line, ed=Burnet, n=410e3)'>{3}</span> νυνδὴ διῆλθον. καί σου δεόμενος λέγω μηδαμῶς ἄλλως ποιεῖν,
+          <span class='milestone burnet-line-ms' id='line-410e4' data-tip='milestone (unit=line, ed=Burnet, n=410e4)'>{4}</span> ἵνα μή, καθάπερ νῦν, τὰ μὲν ἐπαινῶ σε πρὸς Λυσίαν καὶ πρὸς
+          <span class='milestone burnet-line-ms' id='line-410e5' data-tip='milestone (unit=line, ed=Burnet, n=410e5)'>{5}</span> τοὺς ἄλλους, τὰ δέ τι καὶ ψέγω. μὴ μὲν γὰρ προτετραμμένῳ
+          <span class='milestone burnet-line-ms' id='line-410e6' data-tip='milestone (unit=line, ed=Burnet, n=410e6)'>{6}</span> σε ἀνθρώπῳ, ὦ Σώκρατες, ἄξιον εἶναι τοῦ παντὸς φήσω,
+          <span class='milestone burnet-line-ms' id='line-410e7' data-tip='milestone (unit=line, ed=Burnet, n=410e7)'>{7}</span> προτετραμμένῳ δὲ σχεδὸν καὶ ἐμπόδιον τοῦ πρὸς τέλος ἀρετῆς
+          <span class='milestone burnet-line-ms' id='line-410e8' data-tip='milestone (unit=line, ed=Burnet, n=410e8)'>{8}</span> ἐλθόντα εὐδαίμονα γενέσθαι.</span></p>
+
+        </section>
+
+
+        </section>
+
+    
+    </article>
+
+    
+  </main>
+
+  <footer class="doc-footer">
+    <div class="footer-left">
+      <span><b>Related Sites :</b></span>
+      <a href="https://classicaholic.synology.me/" target="_blank" rel="noopener noreferrer">ALEXANDREIA</a>
+      <span>·</span>
+      <a href="https://classicaholic.synology.me/Homer/" target="_blank" rel="noopener noreferrer">Homer’s Epics</a>
+      <span>·</span>
+      <a href="https://classicaholic.synology.me/Lexicon/" target="_blank" rel="noopener noreferrer">Ancient Greek Lexicon</a>
+    </div>
+    <div class="footer-links">
+      <span>ALEXANDREIA Press</span>
+      <span>·</span>
+      <span>Est. 2022</span>
+      <span>·</span>
+      <a href="mailto:alexandreia.press@gmail.com">alexandreia.press@gmail.com</a>
+    </div>
+  </footer>
+
+  <div id="floating-tip"></div>
+
+  <script>
+    function toggleMode(cls, btn) {
+      document.body.classList.toggle(cls);
+      btn.classList.toggle("active");
+    }
+
+    function setMarkerMode(mode) {
+      const isBurnet = mode === "burnet";
+      document.body.classList.toggle("marker-burnet", isBurnet);
+      document.body.classList.toggle("marker-stephanus", !isBurnet);
+      const stepBtn = document.getElementById("markerStephanusBtn");
+      const burnBtn = document.getElementById("markerBurnetBtn");
+      if (stepBtn) {
+        stepBtn.classList.toggle("active", !isBurnet);
+        stepBtn.setAttribute("aria-pressed", !isBurnet ? "true" : "false");
+      }
+      if (burnBtn) {
+        burnBtn.classList.toggle("active", isBurnet);
+        burnBtn.setAttribute("aria-pressed", isBurnet ? "true" : "false");
+      }
+      try {
+        localStorage.setItem("plato_marker_mode", isBurnet ? "burnet" : "stephanus");
+      } catch (_) {}
+    }
+
+    (function initMarkerMode() {
+      let saved = "stephanus";
+      try {
+        const val = localStorage.getItem("plato_marker_mode");
+        if (val === "burnet" || val === "stephanus") {
+          saved = val;
+        }
+      } catch (_) {}
+      setMarkerMode(saved);
+    })();
+
+    function toggleReaderWidth(btn) {
+      const isNarrow = document.body.classList.toggle("narrow-mode");
+      if (btn) {
+        btn.classList.toggle("active", isNarrow);
+        btn.setAttribute("aria-pressed", isNarrow ? "true" : "false");
+      }
+      try {
+        localStorage.setItem("plato_reader_narrow", isNarrow ? "1" : "0");
+      } catch (_) {}
+      syncStickyMetrics();
+      setTimeout(() => { syncStickyMetrics(); updateSubbarStuckState(); }, 220);
+    }
+
+    (function initReaderWidth() {
+      try {
+        if (localStorage.getItem("plato_reader_narrow") === "1") {
+          document.body.classList.add("narrow-mode");
+          const wBtn = document.getElementById("widthToggleBtn");
+          if (wBtn) {
+            wBtn.classList.add("active");
+            wBtn.setAttribute("aria-pressed", "true");
+          }
+        }
+      } catch (_) {}
+    })();
+
+    const tipBox = document.getElementById("floating-tip");
+    document.addEventListener("mouseover", (e) => {
+      const target = e.target.closest("[data-tip]");
+      if (!target) return;
+      tipBox.textContent = target.getAttribute("data-tip");
+      tipBox.classList.add("visible");
+    });
+    document.addEventListener("mousemove", (e) => {
+      if (!tipBox.classList.contains("visible")) return;
+      const x = Math.min(e.clientX + 14, window.innerWidth - tipBox.offsetWidth - 16);
+      const y = Math.min(e.clientY + 18, window.innerHeight - tipBox.offsetHeight - 16);
+      tipBox.style.left = x + "px";
+      tipBox.style.top = y + "px";
+    });
+    document.addEventListener("mouseout", (e) => {
+      const target = e.target.closest("[data-tip]");
+      if (target) tipBox.classList.remove("visible");
+    });
+
+    const toolbarEl = document.getElementById("docToolbar");
+    const subbarEl = document.getElementById("docStickySubbar");
+    const secNavEl = document.getElementById("sectionNavBar");
+    const docSearchPanelEl = document.getElementById("docSearchPanel");
+
+    function updateSubbarVisibility() {
+      if (!subbarEl) return;
+      const hasSearch = Boolean(docSearchPanelEl && docSearchPanelEl.classList.contains("active"));
+      const hasNav = Boolean(secNavEl);
+      subbarEl.classList.toggle("is-empty", !hasSearch && !hasNav);
+      syncStickyMetrics();
+      updateSubbarStuckState();
+    }
+
+    function syncStickyMetrics() {
+      const tbH = toolbarEl ? Math.floor(toolbarEl.getBoundingClientRect().height) : 0;
+      const subH = (subbarEl && !subbarEl.classList.contains("is-empty"))
+        ? Math.floor(subbarEl.getBoundingClientRect().height)
+        : 0;
+      document.documentElement.style.setProperty("--toolbar-h", tbH + "px");
+      document.documentElement.style.setProperty("--sticky-offset", (tbH + subH) + "px");
+    }
+
+    function updateSubbarStuckState() {
+      if (!toolbarEl) return;
+      syncStickyMetrics();
+      const tbRect = toolbarEl.getBoundingClientRect();
+      const tbStuck = tbRect.top <= 1;
+      toolbarEl.classList.toggle("is-scrolled", tbStuck);
+      let subStuck = false;
+      if (subbarEl && !subbarEl.classList.contains("is-empty")) {
+        const subTop = subbarEl.getBoundingClientRect().top;
+        subStuck = tbStuck && subTop <= tbRect.bottom + 1;
+        subbarEl.classList.toggle("is-stuck", subStuck);
+      } else if (subbarEl) {
+        subbarEl.classList.remove("is-stuck");
+      }
+      toolbarEl.classList.toggle("has-stuck-subbar", subStuck);
+    }
+
+    updateSubbarVisibility();
+    window.addEventListener("scroll", updateSubbarStuckState, { passive: true });
+    window.addEventListener("resize", updateSubbarStuckState);
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(updateSubbarStuckState);
+      if (toolbarEl) ro.observe(toolbarEl);
+      if (subbarEl) ro.observe(subbarEl);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateSubbarStuckState);
+    }
+
+    if (secNavEl) {
+      const navBtns = Array.from(secNavEl.querySelectorAll(".sec-nav-btn[data-target]"));
+      const targets = navBtns
+        .map((btn) => ({ btn, el: document.getElementById(btn.getAttribute("data-target")) }))
+        .filter((item) => item.el);
+
+      function updateActiveSection() {
+        const tbH = toolbarEl ? toolbarEl.getBoundingClientRect().height : 0;
+        const subH = (subbarEl && !subbarEl.classList.contains("is-empty"))
+          ? subbarEl.getBoundingClientRect().height
+          : 0;
+        const threshold = tbH + subH + 28;
+        let current = targets[0] || null;
+        for (const item of targets) {
+          if (item.el.getBoundingClientRect().top <= threshold) {
+            current = item;
+          } else {
+            break;
+          }
+        }
+        navBtns.forEach((b) => b.classList.toggle("active", Boolean(current && b === current.btn)));
+      }
+
+      updateActiveSection();
+      window.addEventListener("scroll", updateActiveSection, { passive: true });
+      window.addEventListener("resize", updateActiveSection);
+    }
+
+    /* 본문 내 Exact / Lemma 실시간·URL 검색 및 하이라이트 (?q=...&mode=lemma&lemma=...&exact=...&word=...#sec-...) */
+    (function () {
+      const API_LOOKUP_URL = "/morpheus/lookup";
+      const DIORISIS_JS_URL = "diorisis_lemmas.js";
+      let activeLemmaController = null;
+      let diorisisPromise = null;
+
+      let diorisisReverseMap = null;
+
+      function getDiorisisReverseMap(diorisisObj) {
+        if (diorisisReverseMap) return diorisisReverseMap;
+        if (!diorisisObj || typeof diorisisObj !== "object") return null;
+        const rev = new Map();
+        for (const [lemKey, forms] of Object.entries(diorisisObj)) {
+          if (!Array.isArray(forms)) continue;
+          for (const f of forms) {
+            if (!f) continue;
+            let arr = rev.get(f);
+            if (!arr) { arr = []; rev.set(f, arr); }
+            arr.push(lemKey);
+          }
+        }
+        diorisisReverseMap = rev;
+        return rev;
+      }
+
+      function ensureDiorisisLemmas() {
+        if (window.DIORISIS_LEMMA_FORMS && typeof window.DIORISIS_LEMMA_FORMS === "object") {
+          getDiorisisReverseMap(window.DIORISIS_LEMMA_FORMS);
+          return Promise.resolve(window.DIORISIS_LEMMA_FORMS);
+        }
+        if (diorisisPromise) return diorisisPromise;
+        diorisisPromise = new Promise((resolve) => {
+          const sc = document.createElement("script");
+          sc.src = DIORISIS_JS_URL;
+          sc.async = true;
+          sc.onload = () => {
+            const obj = window.DIORISIS_LEMMA_FORMS || null;
+            if (obj) getDiorisisReverseMap(obj);
+            resolve(obj);
+          };
+          sc.onerror = () => resolve(null);
+          document.head.appendChild(sc);
+        });
+        return diorisisPromise;
+      }
+
+      function getDiorisisFormsForHeadword(diorisisObj, hw) {
+        if (!diorisisObj || typeof diorisisObj !== "object") return [];
+        const k1 = buildNormWithMap(cleanGreekWord(hw), false).norm.trim();
+        const k2 = buildNormWithMap(hw, false).norm.trim();
+        const out = new Set();
+        const direct1 = k1 && diorisisObj[k1];
+        const direct2 = k2 && diorisisObj[k2];
+        if (Array.isArray(direct1)) direct1.forEach((f) => out.add(f));
+        if (Array.isArray(direct2)) direct2.forEach((f) => out.add(f));
+        if (out.size === 0 && k1) {
+          const rev = getDiorisisReverseMap(diorisisObj);
+          const parentLemmas = rev ? (rev.get(k1) || []) : [];
+          for (const pLem of parentLemmas) {
+            const pForms = diorisisObj[pLem];
+            if (Array.isArray(pForms)) pForms.forEach((f) => out.add(f));
+          }
+        }
+        return Array.from(out);
+      }
+
+      const searchBox = document.getElementById("searchBox");
+      const searchForm = document.getElementById("searchForm");
+      const searchInput = document.getElementById("docSearchInput");
+      const greekModeBtn = document.getElementById("greekModeBtn");
+      const searchModeSeg = document.getElementById("searchModeSeg");
+      const segButtons = searchModeSeg ? Array.from(searchModeSeg.querySelectorAll(".seg-btn")) : [];
+      const docBody = document.querySelector(".document-body");
+
+      const WORD_CHAR_RE = /[A-Za-z0-9\u0370-\u03FF\u1F00-\u1FFF]/;
+      const GREEK_LETTER_RE = /[\u0370-\u03FF\u1F00-\u1FFF]/;
+      const APOSTROPHE_RE = /[\u02BC'\u2019\u1FBD\u1FBF]/;
+
+      const BETA_LETTER_MAP = {
+        a: "α", b: "β", c: "ξ", d: "δ", e: "ε", f: "φ", g: "γ", h: "η",
+        i: "ι", j: "ς", k: "κ", l: "λ", m: "μ", n: "ν", o: "ο", p: "π",
+        q: "θ", r: "ρ", s: "σ", t: "τ", u: "υ", v: "ϝ", w: "ω", x: "χ",
+        y: "ψ", z: "ζ",
+        A: "Α", B: "Β", C: "Ξ", D: "Δ", E: "Ε", F: "Φ", G: "Γ", H: "Η",
+        I: "Ι", J: "Σ", K: "Κ", L: "Λ", M: "Μ", N: "Ν", O: "Ο", P: "Π",
+        Q: "Θ", R: "Ρ", S: "Σ", T: "Τ", U: "Υ", V: "Ϝ", W: "Ω", X: "Χ",
+        Y: "Ψ", Z: "Ζ"
+      };
+      const BETA_DIACRITIC_MAP = {
+        ")": "\u0313",
+        "(": "\u0314",
+        "/": "\u0301",
+        "\\": "\u0300",
+        "=": "\u0342",
+        "+": "\u0308",
+        "|": "\u0345"
+      };
+      const GREEK_VOWEL_BASES = new Set(["α", "ε", "η", "ι", "ο", "υ", "ω", "Α", "Ε", "Η", "Ι", "Ο", "Υ", "Ω"]);
+      const IOTA_SUB_BASES = new Set(["α", "η", "ω", "Α", "Η", "Ω"]);
+      const COMBINING_ORDER = {
+        "\u0313": 1, "\u0314": 1, "\u0308": 1,
+        "\u0301": 2, "\u0300": 2, "\u0342": 2,
+        "\u0345": 3
+      };
+
+      const docSearchPanel = document.getElementById("docSearchPanel");
+      const docSearchStatus = document.getElementById("docSearchStatus");
+      const docHitNav = document.getElementById("docHitNav");
+      const docHitCounter = document.getElementById("docHitCounter");
+      const docPrevHitBtn = document.getElementById("docPrevHitBtn");
+      const docNextHitBtn = document.getElementById("docNextHitBtn");
+      const docOptExact = document.getElementById("docOptExact");
+      const docOptWord = document.getElementById("docOptWord");
+      const docResetSearchBtn = document.getElementById("docResetSearchBtn");
+      const docLemmaStrip = document.getElementById("docLemmaStrip");
+
+      // Hover-only keymap hint (never blocks content while typing)
+      (function setupDocHoverHint() {
+        const gHint = document.getElementById("greekKeymapHint");
+        let hideTimer = null;
+        function openHint() {
+          clearTimeout(hideTimer);
+          if (searchBox) searchBox.classList.add("hint-open");
+        }
+        function closeHintSoon() {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => {
+            if (searchBox) searchBox.classList.remove("hint-open");
+          }, 150);
+        }
+        [greekModeBtn, gHint].forEach((el) => {
+          if (!el) return;
+          el.addEventListener("mouseenter", openHint);
+          el.addEventListener("mouseleave", closeHintSoon);
+        });
+      })();
+
+      const PLACEHOLDER_GREEK_EXACT = "Search Greek text...";
+      const PLACEHOLDER_GREEK_LEMMA = "Search by lemma...";
+      const PLACEHOLDER_LATIN = "Search Stephanus or citations...";
+
+      let greekInputEnabled = true;
+      let searchMode = "lemma"; // "lemma" | "exact"
+      let docExactOpt = false;
+      let docWordOpt = false;
+      let isComposing = false;
+      let debounceTimer = null;
+      let activeMarks = [];
+      let activeIdx = 0;
+
+      const lemmaApiCache = new Map();
+      let currentLemmaGroups = [];
+      let currentSelectedLemmaIdx = -1;
+      let lastDocQueryRaw = "";
+      let lastDocPreferredLemma = "";
+      let lastDocHashId = "";
+
+      function escHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function syncDocFilterVisibility() {
+        const isLemma = searchMode === "lemma";
+        if (docOptExact) {
+          docOptExact.classList.toggle("is-hidden", isLemma);
+          docOptExact.classList.toggle("active", !isLemma && docExactOpt);
+          docOptExact.setAttribute("aria-pressed", (!isLemma && docExactOpt) ? "true" : "false");
+        }
+        if (docOptWord) {
+          docOptWord.classList.toggle("is-hidden", isLemma);
+          docOptWord.classList.toggle("active", !isLemma && docWordOpt);
+          docOptWord.setAttribute("aria-pressed", (!isLemma && docWordOpt) ? "true" : "false");
+        }
+      }
+
+      function updatePlaceholder() {
+        if (!searchInput) return;
+        if (!greekInputEnabled) {
+          searchInput.placeholder = PLACEHOLDER_LATIN;
+        } else if (searchMode === "lemma") {
+          searchInput.placeholder = PLACEHOLDER_GREEK_LEMMA;
+        } else {
+          searchInput.placeholder = PLACEHOLDER_GREEK_EXACT;
+        }
+      }
+
+      function setSearchMode(mode, triggerSearch = true) {
+        if (mode === "lemma" && !greekInputEnabled) {
+          mode = "exact";
+        }
+        searchMode = mode === "lemma" ? "lemma" : "exact";
+        segButtons.forEach((btn) => {
+          const isAct = btn.getAttribute("data-mode") === searchMode;
+          btn.classList.toggle("active", isAct);
+          btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        syncDocFilterVisibility();
+        updatePlaceholder();
+        if (triggerSearch && searchInput && searchInput.value.trim()) {
+          clearTimeout(debounceTimer);
+          runDocSearch(searchInput.value, { shouldScroll: true });
+        }
+      }
+
+      function tryCombineGreekDiacritic(prevChar, mark) {
+        if (!prevChar) return null;
+        const nfd = prevChar.normalize("NFD");
+        const base = nfd[0];
+        if (mark === "\u0345" && !IOTA_SUB_BASES.has(base)) return null;
+        if ((mark === "\u0313" || mark === "\u0314") && !(GREEK_VOWEL_BASES.has(base) || base === "ρ" || base === "Ρ")) {
+          return null;
+        }
+        if ((mark === "\u0301" || mark === "\u0300" || mark === "\u0342" || mark === "\u0308") && !GREEK_VOWEL_BASES.has(base)) {
+          return null;
+        }
+        const marks = Array.from(nfd.slice(1));
+        const rank = COMBINING_ORDER[mark] || 2;
+        const filtered = marks.filter((m) => (COMBINING_ORDER[m] || 2) !== rank);
+        filtered.push(mark);
+        filtered.sort((a, b) => (COMBINING_ORDER[a] || 2) - (COMBINING_ORDER[b] || 2));
+        return (base + filtered.join("")).normalize("NFC");
+      }
+
+      function convertBetaInputWithSelection(str, selStart, selEnd) {
+        const outChars = [];
+        let newStart = selStart;
+        let newEnd = selEnd;
+
+        function recordPos(origIdx) {
+          if (origIdx === selStart) newStart = outChars.length;
+          if (origIdx === selEnd) newEnd = outChars.length;
+        }
+
+        for (let i = 0; i < str.length; i++) {
+          recordPos(i);
+          const ch = str[i];
+          const prevOut = outChars.length ? outChars[outChars.length - 1] : "";
+          if (/[a-eA-E]/.test(ch) && /[0-9]/.test(prevOut)) {
+            outChars.push(ch);
+            continue;
+          }
+          if (Object.prototype.hasOwnProperty.call(BETA_LETTER_MAP, ch)) {
+            outChars.push(BETA_LETTER_MAP[ch]);
+            continue;
+          }
+          if (Object.prototype.hasOwnProperty.call(BETA_DIACRITIC_MAP, ch) && outChars.length > 0) {
+            const combined = tryCombineGreekDiacritic(prevOut, BETA_DIACRITIC_MAP[ch]);
+            if (combined !== null) {
+              outChars[outChars.length - 1] = combined;
+              continue;
+            }
+          }
+          outChars.push(ch);
+        }
+        recordPos(str.length);
+
+        for (let j = 0; j < outChars.length; j++) {
+          const cur = outChars[j];
+          if (cur !== "σ" && cur !== "ς") continue;
+          const prevIsGrk = j > 0 && GREEK_LETTER_RE.test(outChars[j - 1]);
+          const nextIsGrk = j + 1 < outChars.length && GREEK_LETTER_RE.test(outChars[j + 1]);
+          if (cur === "σ" && prevIsGrk && !nextIsGrk) {
+            outChars[j] = "ς";
+          } else if (cur === "ς" && nextIsGrk) {
+            outChars[j] = "σ";
+          }
+        }
+        return { text: outChars.join(""), start: newStart, end: newEnd };
+      }
+
+      function setGreekMode(on) {
+        greekInputEnabled = on;
+        if (greekModeBtn) {
+          greekModeBtn.classList.toggle("active", on);
+          greekModeBtn.setAttribute("aria-pressed", on ? "true" : "false");
+          greekModeBtn.textContent = on ? "αβγ" : "abc";
+          greekModeBtn.title = on
+            ? "Greek Beta Code input ON (click to switch to Latin/Stephanus)"
+            : "Latin/Stephanus input mode (click to enable Greek Beta Code)";
+        }
+        if (searchBox) searchBox.classList.toggle("greek-on", on);
+        if (searchModeSeg) {
+          searchModeSeg.classList.toggle("is-disabled", !on);
+          segButtons.forEach((btn) => {
+            btn.disabled = !on;
+          });
+        }
+        if (!on && searchMode === "lemma") {
+          setSearchMode("exact", false);
+        } else {
+          updatePlaceholder();
+        }
+      }
+
+      function cleanGreekWord(str) {
+        return String(str || "")
+          .trim()
+          .normalize("NFD")
+          .replace(/[\u0304\u0306]/g, "")
+          .normalize("NFC");
+      }
+
+      function buildNormWithMap(str, isExact) {
+        const src = isExact ? str.normalize("NFC") : str;
+        let norm = "";
+        const map = [];
+        let lastSpace = false;
+        for (let i = 0; i < src.length; i++) {
+          const ch = src[i];
+          if (/\s/.test(ch)) {
+            if (!lastSpace) {
+              norm += " ";
+              map.push(i);
+              lastSpace = true;
+            }
+            continue;
+          }
+          if (isExact) {
+            lastSpace = false;
+            const mapped = APOSTROPHE_RE.test(ch) ? "\u02BC" : ch.toLowerCase();
+            norm += mapped;
+            map.push(i);
+          } else {
+            if (APOSTROPHE_RE.test(ch)) continue;
+            const decomp = ch.normalize("NFD");
+            for (let k = 0; k < decomp.length; k++) {
+              const code = decomp.charCodeAt(k);
+              if (code >= 0x0300 && code <= 0x036F) continue;
+              let c = decomp[k].toLowerCase();
+              if (c === "\u03C2") c = "\u03C3";
+              norm += c;
+              map.push(i);
+              lastSpace = false;
+            }
+          }
+        }
+        return { src, norm, map };
+      }
+
+      async function fetchParserMatches(word, signal) {
+        if (window.location.protocol === "file:") {
+          throw new Error("file:// protocol");
+        }
+        const key = cleanGreekWord(word);
+        if (!key) return [];
+        if (lemmaApiCache.has(key)) return lemmaApiCache.get(key);
+        const res = await fetch(
+          `${API_LOOKUP_URL}?word=${encodeURIComponent(key)}&mode=greek`,
+          signal ? { signal } : undefined
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const matches = Array.isArray(data.matches) ? data.matches : [];
+        lemmaApiCache.set(key, matches);
+        return matches;
+      }
+
+      async function resolveLemmaGroups(rawGreekWord) {
+        const cleanQ = cleanGreekWord(rawGreekWord);
+        if (!cleanQ) return [];
+        if (activeLemmaController) {
+          activeLemmaController.abort();
+        }
+        activeLemmaController = new AbortController();
+        const signal = activeLemmaController.signal;
+        const [initialMatches, diorisisObj] = await Promise.all([
+          fetchParserMatches(cleanQ, signal).catch(() => []),
+          ensureDiorisisLemmas(),
+        ]);
+
+        const groupMap = new Map();
+        const qFold = buildNormWithMap(cleanQ, false).norm.trim();
+
+        function scoreHeadwordDisplay(hw) {
+          let score = 0;
+          if (/\u0342/.test(hw)) score += 3;
+          if (cleanGreekWord(hw) === cleanQ) score += 1;
+          return score;
+        }
+
+        function upsertGroup(hwRaw, posRaw, seedForms = []) {
+          const hw = cleanGreekWord(hwRaw);
+          if (!hw) return;
+          const hwFold = buildNormWithMap(hw, false).norm.trim();
+          if (!hwFold) return;
+          const pos = (posRaw || "").trim();
+          const gKey = `${hwFold}|||${pos}`;
+          const dForms = getDiorisisFormsForHeadword(diorisisObj, hw);
+          if (!groupMap.has(gKey)) {
+            const fSet = new Set([hw, cleanQ, ...seedForms.filter(Boolean), ...dForms.filter(Boolean)]);
+            groupMap.set(gKey, { headword: hw, pos, formsSet: fSet });
+          } else {
+            const grp = groupMap.get(gKey);
+            if (scoreHeadwordDisplay(hw) > scoreHeadwordDisplay(grp.headword)) {
+              grp.headword = hw;
+            }
+            for (const sf of seedForms) { if (sf) grp.formsSet.add(sf); }
+            for (const df of dForms) { if (df) grp.formsSet.add(df); }
+          }
+        }
+
+        for (const m of initialMatches) {
+          const hw = cleanGreekWord(m.headword || cleanQ);
+          if (!hw) continue;
+          const parserForms = (Array.isArray(m.forms) ? m.forms : [])
+            .map((fObj) => cleanGreekWord(typeof fObj === "string" ? fObj : (fObj.form || "")))
+            .filter(Boolean);
+          upsertGroup(hw, m.pos || "", parserForms);
+        }
+
+        if (diorisisObj && qFold) {
+          if (Array.isArray(diorisisObj[qFold]) && diorisisObj[qFold].length > 0) {
+            upsertGroup(cleanQ, "", diorisisObj[qFold]);
+          }
+          const rev = getDiorisisReverseMap(diorisisObj);
+          const matchedLemmas = rev ? (rev.get(qFold) || []) : [];
+          for (const lemKey of matchedLemmas) {
+            const lForms = diorisisObj[lemKey];
+            if (Array.isArray(lForms) && lForms.length > 0) {
+              upsertGroup(lemKey, "", lForms);
+            }
+          }
+        }
+
+        const merged = [];
+        const byFold = new Map();
+        for (const g of groupMap.values()) {
+          const fKey = buildNormWithMap(g.headword, false).norm.trim();
+          if (!byFold.has(fKey)) byFold.set(fKey, []);
+          byFold.get(fKey).push(g);
+        }
+        for (const list of byFold.values()) {
+          const withPos = list.filter((x) => x.pos);
+          const noPos = list.filter((x) => !x.pos);
+          if (withPos.length > 0 && noPos.length > 0) {
+            for (const np of noPos) {
+              for (const f of np.formsSet) withPos[0].formsSet.add(f);
+            }
+            merged.push(...withPos);
+          } else {
+            merged.push(...list);
+          }
+        }
+
+        return merged.map((g) => ({
+          headword: g.headword,
+          pos: g.pos,
+          forms: Array.from(g.formsSet),
+        }));
+      }
+
+      function buildActiveLemmaFormSet(groups, lemmaIdx, isExact) {
+        const chosen = lemmaIdx >= 0 && lemmaIdx < groups.length ? [groups[lemmaIdx]] : groups;
+        const set = new Set();
+        for (const g of chosen) {
+          for (const f of g.forms) {
+            const norm = buildNormWithMap(f, isExact).norm.trim();
+            if (norm) set.add(norm);
+          }
+        }
+        return set;
+      }
+
+      function focusDocHit(idx, scrollNow) {
+        if (!activeMarks.length) return;
+        activeMarks.forEach((m) => m.classList.remove("current-hit"));
+        activeIdx = (idx + activeMarks.length) % activeMarks.length;
+        const target = activeMarks[activeIdx];
+        target.classList.add("current-hit");
+        if (scrollNow) {
+          syncStickyMetrics();
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        if (docHitCounter) {
+          docHitCounter.textContent = (activeIdx + 1) + " / " + activeMarks.length;
+        }
+      }
+
+      function renderDocLemmaChips() {
+        if (!docLemmaStrip) return;
+        if (searchMode !== "lemma" || !currentLemmaGroups.length) {
+          docLemmaStrip.classList.remove("visible");
+          docLemmaStrip.innerHTML = "";
+          updateSubbarVisibility();
+          return;
+        }
+
+        const chips = [];
+        if (currentLemmaGroups.length > 1) {
+          const allAct = currentSelectedLemmaIdx === -1 ? " active" : "";
+          chips.push(
+            `<button type="button" class="lemma-chip-btn${allAct}" data-lemma-idx="-1">All lemmas (${currentLemmaGroups.length})</button>`
+          );
+        }
+
+        currentLemmaGroups.forEach((g, idx) => {
+          const isAct = (currentLemmaGroups.length === 1 || currentSelectedLemmaIdx === idx) ? " active" : "";
+          const posTxt = g.pos ? ` (${escHtml(g.pos)})` : "";
+          chips.push(
+            `<button type="button" class="lemma-chip-btn${isAct}" data-lemma-idx="${idx}">` +
+              `<span class="chip-grc" lang="grc">${escHtml(g.headword)}</span>` +
+              `<span class="chip-meta">${posTxt} · ${g.forms.length} forms</span>` +
+            `</button>`
+          );
+        });
+
+        docLemmaStrip.innerHTML =
+          '<span class="lemma-matches-label">Lemma:</span>' + chips.join("");
+        docLemmaStrip.classList.add("visible");
+        updateSubbarVisibility();
+      }
+
+      function clearSearchHighlights(clearUrl = false) {
+        for (const mk of activeMarks) {
+          if (mk.parentNode) {
+            const parent = mk.parentNode;
+            parent.replaceChild(document.createTextNode(mk.textContent), mk);
+            parent.normalize();
+          }
+        }
+        activeMarks = [];
+        document.querySelectorAll(".milestone.milestone-target").forEach((el) => {
+          el.classList.remove("milestone-target");
+        });
+        if (docSearchPanel) {
+          docSearchPanel.classList.remove("active");
+        }
+        if (docLemmaStrip) {
+          docLemmaStrip.classList.remove("visible");
+          docLemmaStrip.innerHTML = "";
+        }
+        if (docHitNav) {
+          docHitNav.classList.add("is-hidden");
+        }
+        updateSubbarVisibility();
+        if (clearUrl && window.location.protocol !== "file:") {
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.delete("q");
+            url.searchParams.delete("mode");
+            url.searchParams.delete("lemma");
+            url.searchParams.delete("exact");
+            url.searchParams.delete("word");
+            window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+          } catch (_) {}
+        }
+      }
+
+      function syncUrlQuery(q) {
+        if (window.location.protocol === "file:") return;
+        try {
+          const url = new URL(window.location.href);
+          if (q) {
+            url.searchParams.set("q", q);
+            url.searchParams.set("mode", searchMode);
+            if (searchMode !== "lemma") url.searchParams.delete("lemma");
+          } else {
+            url.searchParams.delete("q");
+            url.searchParams.delete("mode");
+            url.searchParams.delete("lemma");
+            url.searchParams.delete("exact");
+            url.searchParams.delete("word");
+          }
+          window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        } catch (_) {}
+      }
+
+      const SKIP_SELECTOR = ".milestone, .speaker-top, .speaker-nested, .speaker-deep, .speaker-self-inferred, .tei-del, .tei-surplus, .choice-orig, .tei-note-ref, .tei-span-mark, .tei-pb, .tei-lb, .section-anchor-head, .speech-anchor-head, .line-num, .crit-br";
+
+      function highlightMatchesInBody(normQuery, exact, wholeWord, lemmaFormSet) {
+        if (!docBody) return [];
+        const walker = document.createTreeWalker(docBody, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const parent = node.parentElement;
+            if (parent && parent.closest(SKIP_SELECTOR)) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          },
+        });
+
+        const textNodes = [];
+        let curNode;
+        while ((curNode = walker.nextNode())) textNodes.push(curNode);
+
+        const marks = [];
+        for (const node of textNodes) {
+          const { src, norm, map } = buildNormWithMap(node.nodeValue, exact);
+          const ranges = [];
+
+          if (lemmaFormSet) {
+            let i = 0;
+            while (i < norm.length) {
+              if (!WORD_CHAR_RE.test(norm[i])) {
+                i++;
+                continue;
+              }
+              let j = i + 1;
+              while (j < norm.length && WORD_CHAR_RE.test(norm[j])) {
+                j++;
+              }
+              const tok = norm.slice(i, j);
+              if (lemmaFormSet.has(tok)) {
+                const origStart = map[i];
+                let origEnd = map[j - 1] + 1;
+                while (origEnd < src.length) {
+                  const cc = src.charCodeAt(origEnd);
+                  if (cc >= 0x0300 && cc <= 0x036F) origEnd++;
+                  else break;
+                }
+                ranges.push([origStart, origEnd]);
+              }
+              i = j;
+            }
+          } else {
+            let pos = 0;
+            while ((pos = norm.indexOf(normQuery, pos)) !== -1) {
+              const endPos = pos + normQuery.length;
+              if (wholeWord) {
+                const leftOk = pos === 0 || !WORD_CHAR_RE.test(norm[pos - 1]);
+                const rightOk = endPos === norm.length || !WORD_CHAR_RE.test(norm[endPos]);
+                if (!leftOk || !rightOk) {
+                  pos += 1;
+                  continue;
+                }
+              }
+              const origStart = map[pos];
+              const lastNormIdx = endPos - 1;
+              let origEnd = map[lastNormIdx] + 1;
+              while (origEnd < src.length) {
+                const cc = src.charCodeAt(origEnd);
+                if (cc >= 0x0300 && cc <= 0x036F) origEnd++;
+                else break;
+              }
+              ranges.push([origStart, origEnd]);
+              pos = endPos;
+            }
+          }
+
+          if (!ranges.length) continue;
+
+          const frag = document.createDocumentFragment();
+          let cursor = 0;
+          for (const [s, e] of ranges) {
+            if (s > cursor) frag.appendChild(document.createTextNode(src.slice(cursor, s)));
+            const mk = document.createElement("mark");
+            mk.className = "search-hit";
+            mk.textContent = src.slice(s, e);
+            frag.appendChild(mk);
+            marks.push(mk);
+            cursor = e;
+          }
+          if (cursor < src.length) frag.appendChild(document.createTextNode(src.slice(cursor)));
+          node.parentNode.replaceChild(frag, node);
+        }
+        return marks;
+      }
+
+      let currentRenderHighlightsFn = null;
+
+      async function runDocSearch(rawQuery, options = {}) {
+        const trimmed = (rawQuery || "").trim();
+        lastDocQueryRaw = trimmed;
+        if (typeof options.exact === "boolean") docExactOpt = options.exact;
+        if (typeof options.word === "boolean") docWordOpt = options.word;
+        const exact = searchMode === "lemma" ? false : docExactOpt;
+        const wholeWord = searchMode === "lemma" ? false : docWordOpt;
+        const preferredLemma = (options.preferredLemma || "").trim();
+        const hashId = options.hashId || "";
+        lastDocPreferredLemma = preferredLemma;
+        lastDocHashId = hashId;
+        const shouldScroll = options.shouldScroll !== false;
+        const updateUrl = options.updateUrl !== false;
+
+        syncDocFilterVisibility();
+        clearSearchHighlights(false);
+        currentLemmaGroups = [];
+        currentSelectedLemmaIdx = -1;
+        currentRenderHighlightsFn = null;
+
+        if (!trimmed) {
+          if (updateUrl) syncUrlQuery("");
+          if (hashId) {
+            const anchorEl = document.getElementById(hashId);
+            if (anchorEl) {
+              if (anchorEl.classList.contains("milestone")) {
+                anchorEl.classList.add("milestone-target");
+              }
+              if (shouldScroll) {
+                requestAnimationFrame(() => {
+                  syncStickyMetrics();
+                  anchorEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                });
+              }
+            }
+          }
+          return;
+        }
+
+        if (updateUrl) syncUrlQuery(trimmed);
+
+        const normQuery = buildNormWithMap(trimmed, exact).norm.trim();
+        if (!normQuery) return;
+
+        const isStephanusQuery = /^\d{1,3}[a-e]?$/i.test(normQuery);
+        if (normQuery.length < 2 && !isStephanusQuery) return;
+
+        let targetMilestone = hashId ? document.getElementById(hashId) : null;
+        if (targetMilestone && targetMilestone.classList.contains("milestone")) {
+          targetMilestone.classList.add("milestone-target");
+        }
+
+        if (isStephanusQuery && !targetMilestone) {
+          const allMilestones = Array.from(document.querySelectorAll(".document-body .milestone"));
+          const exactMs = allMilestones.find(
+            (el) => el.textContent.replace(/[{}]/g, "").trim().toLowerCase() === normQuery.toLowerCase()
+          );
+          const prefixMs = exactMs || (
+            normQuery.length >= 2
+              ? allMilestones.find((el) =>
+                  el.textContent.replace(/[{}]/g, "").trim().toLowerCase().startsWith(normQuery.toLowerCase())
+                )
+              : null
+          );
+          if (prefixMs) {
+            targetMilestone = prefixMs;
+            targetMilestone.classList.add("milestone-target");
+          }
+        }
+
+        function countHitSections(marks) {
+          if (!docBody || !marks.length) return 0;
+          const nodes = docBody.querySelectorAll(".milestone, mark.search-hit");
+          let curSecKey = "__pre__";
+          const hitSecs = new Set();
+          for (const el of nodes) {
+            if (el.classList.contains("milestone")) {
+              curSecKey = el.id || el.textContent.trim();
+            } else {
+              hitSecs.add(curSecKey);
+            }
+          }
+          return hitSecs.size;
+        }
+
+        if (docSearchPanel) {
+          docSearchPanel.classList.add("active");
+          if (docSearchStatus) {
+            docSearchStatus.innerHTML =
+              `<span class="status-prefix">Results for</span>` +
+              `<span class="status-query" lang="grc">${escHtml(trimmed)}</span>` +
+              `<span class="status-sep">—</span>` +
+              `<span class="status-empty">Searching...</span>`;
+          }
+          updateSubbarVisibility();
+        }
+
+        let lemmaFallbackNote = "";
+        if (searchMode === "lemma" && GREEK_LETTER_RE.test(trimmed) && !isStephanusQuery) {
+          if (docSearchStatus) {
+            docSearchStatus.innerHTML =
+              `<span class="status-prefix">Results for</span>` +
+              `<span class="status-query" lang="grc">${escHtml(trimmed)}</span>` +
+              `<span class="status-sep">—</span>` +
+              `<span class="status-empty">Resolving lemma &amp; forms...</span>`;
+          }
+          try {
+            const groups = await resolveLemmaGroups(trimmed);
+            if (searchInput && searchInput.value.trim() !== trimmed) return;
+            if (groups.length > 0) {
+              currentLemmaGroups = groups;
+              if (preferredLemma) {
+                const foundIdx = groups.findIndex((g) => g.headword === preferredLemma);
+                if (foundIdx >= 0) currentSelectedLemmaIdx = foundIdx;
+              }
+            } else {
+              lemmaFallbackNote = "exact match";
+            }
+          } catch (err) {
+            if ((err && err.name === "AbortError") || (searchInput && searchInput.value.trim() !== trimmed)) return;
+            lemmaFallbackNote = "exact match";
+          }
+        }
+
+        function renderHighlightsAndPanel(scrollOnOpen) {
+          for (const mk of activeMarks) {
+            if (mk.parentNode) {
+              const p = mk.parentNode;
+              p.replaceChild(document.createTextNode(mk.textContent), mk);
+              p.normalize();
+            }
+          }
+          activeMarks = [];
+
+          const hasLemma = searchMode === "lemma" && currentLemmaGroups.length > 0;
+          const lemmaFormSet = hasLemma
+            ? buildActiveLemmaFormSet(currentLemmaGroups, currentSelectedLemmaIdx, false)
+            : null;
+
+          const marks = highlightMatchesInBody(normQuery, exact, wholeWord, lemmaFormSet);
+          activeMarks = marks;
+          activeIdx = 0;
+
+          if (targetMilestone && marks.length) {
+            const afterIdx = marks.findIndex(
+              (mk) => Boolean(targetMilestone.compareDocumentPosition(mk) & Node.DOCUMENT_POSITION_FOLLOWING)
+            );
+            if (afterIdx !== -1) activeIdx = afterIdx;
+          }
+
+          if (docSearchPanel) docSearchPanel.classList.add("active");
+          syncDocFilterVisibility();
+          renderDocLemmaChips();
+
+          const lemmaNoteHtml = hasLemma
+            ? (() => {
+                if (currentLemmaGroups.length === 1) {
+                  return `<span class="status-lemma-note">(<span class="status-lemma-grc" lang="grc">${escHtml(currentLemmaGroups[0].headword)}</span>)</span>`;
+                }
+                if (currentSelectedLemmaIdx >= 0 && currentLemmaGroups[currentSelectedLemmaIdx]) {
+                  return `<span class="status-lemma-note">(<span class="status-lemma-grc" lang="grc">${escHtml(currentLemmaGroups[currentSelectedLemmaIdx].headword)}</span>)</span>`;
+                }
+                return `<span class="status-lemma-note">(${currentLemmaGroups.length} lemmas)</span>`;
+              })()
+            : (lemmaFallbackNote ? `<span class="status-lemma-note">(${escHtml(lemmaFallbackNote)})</span>` : "");
+
+          const statusHeadHtml =
+            `<span class="status-prefix">Results for</span>` +
+            `<span class="status-query" lang="grc">${escHtml(trimmed)}</span>` +
+            lemmaNoteHtml +
+            `<span class="status-sep">—</span>`;
+
+          if (docSearchStatus) {
+            if (marks.length > 0) {
+              const secCount = countHitSections(marks);
+              docSearchStatus.innerHTML =
+                statusHeadHtml +
+                `<span class="status-stats">` +
+                  secCount + (secCount === 1 ? " section" : " sections") +
+                  `<span class="status-sep">·</span>` +
+                  marks.length + (marks.length === 1 ? " hit" : " hits") +
+                `</span>`;
+            } else if (targetMilestone) {
+              docSearchStatus.innerHTML =
+                `<span class="status-prefix">Results for</span>` +
+                `<span class="status-query" lang="grc">${escHtml(trimmed)}</span>` +
+                `<span class="status-sep">—</span>` +
+                `<span class="status-stats">Stephanus section</span>`;
+            } else {
+              docSearchStatus.innerHTML = statusHeadHtml + `<span class="status-empty">0 hits</span>`;
+            }
+          }
+
+          if (docHitNav && docHitCounter) {
+            if (marks.length > 0) {
+              docHitNav.classList.remove("is-hidden");
+              docHitCounter.textContent = (activeIdx + 1) + " / " + marks.length;
+              if (docPrevHitBtn) docPrevHitBtn.style.display = marks.length > 1 ? "" : "none";
+              if (docNextHitBtn) docNextHitBtn.style.display = marks.length > 1 ? "" : "none";
+            } else {
+              docHitNav.classList.add("is-hidden");
+            }
+          }
+
+          updateSubbarVisibility();
+
+          if (marks.length) {
+            focusDocHit(activeIdx, false);
+            if (scrollOnOpen) {
+              requestAnimationFrame(() => {
+                syncStickyMetrics();
+                if (targetMilestone) {
+                  targetMilestone.scrollIntoView({ behavior: "smooth", block: "start" });
+                } else {
+                  activeMarks[activeIdx].scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+              });
+            }
+          } else if (targetMilestone && scrollOnOpen) {
+            requestAnimationFrame(() => {
+              syncStickyMetrics();
+              targetMilestone.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          }
+        }
+
+        currentRenderHighlightsFn = renderHighlightsAndPanel;
+        renderHighlightsAndPanel(shouldScroll);
+      }
+
+      if (docLemmaStrip) {
+        docLemmaStrip.addEventListener("click", (e) => {
+          const btn = e.target.closest(".lemma-chip-btn");
+          if (!btn || !currentRenderHighlightsFn) return;
+          const idx = parseInt(btn.getAttribute("data-lemma-idx"), 10);
+          if (Number.isNaN(idx)) return;
+          currentSelectedLemmaIdx = idx;
+          currentRenderHighlightsFn(true);
+        });
+      }
+
+      if (docPrevHitBtn) {
+        docPrevHitBtn.addEventListener("click", () => focusDocHit(activeIdx - 1, true));
+      }
+      if (docNextHitBtn) {
+        docNextHitBtn.addEventListener("click", () => focusDocHit(activeIdx + 1, true));
+      }
+      if (docOptExact) {
+        docOptExact.addEventListener("click", () => {
+          docExactOpt = !docExactOpt;
+          syncDocFilterVisibility();
+          if (searchMode !== "lemma" && lastDocQueryRaw) {
+            runDocSearch(lastDocQueryRaw, {
+              exact: docExactOpt,
+              word: docWordOpt,
+              preferredLemma: lastDocPreferredLemma,
+              hashId: lastDocHashId,
+              shouldScroll: false,
+              updateUrl: false,
+            });
+          }
+        });
+      }
+      if (docOptWord) {
+        docOptWord.addEventListener("click", () => {
+          docWordOpt = !docWordOpt;
+          syncDocFilterVisibility();
+          if (searchMode !== "lemma" && lastDocQueryRaw) {
+            runDocSearch(lastDocQueryRaw, {
+              exact: docExactOpt,
+              word: docWordOpt,
+              preferredLemma: lastDocPreferredLemma,
+              hashId: lastDocHashId,
+              shouldScroll: false,
+              updateUrl: false,
+            });
+          }
+        });
+      }
+      if (docResetSearchBtn) {
+        docResetSearchBtn.addEventListener("click", () => {
+          if (searchInput) searchInput.value = "";
+          lastDocQueryRaw = "";
+          clearSearchHighlights(true);
+          if (searchInput) searchInput.focus();
+        });
+      }
+
+      if (searchModeSeg) {
+        searchModeSeg.addEventListener("click", (e) => {
+          const btn = e.target.closest(".seg-btn");
+          if (!btn || btn.disabled) return;
+          const nextMode = btn.getAttribute("data-mode");
+          if (nextMode && nextMode !== searchMode) {
+            setSearchMode(nextMode, true);
+          }
+          if (searchInput) searchInput.focus();
+        });
+      }
+
+      function applyGreekTransformIfNeeded() {
+        if (!greekInputEnabled || isComposing || !searchInput) return;
+        const val = searchInput.value;
+        if (!val) return;
+        const s0 = typeof searchInput.selectionStart === "number" ? searchInput.selectionStart : val.length;
+        const e0 = typeof searchInput.selectionEnd === "number" ? searchInput.selectionEnd : val.length;
+        const conv = convertBetaInputWithSelection(val, s0, e0);
+        if (conv.text !== val) {
+          searchInput.value = conv.text;
+          try {
+            searchInput.setSelectionRange(conv.start, conv.end);
+          } catch (_) {}
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("compositionstart", () => {
+          isComposing = true;
+        });
+
+        searchInput.addEventListener("compositionend", () => {
+          isComposing = false;
+          applyGreekTransformIfNeeded();
+          clearTimeout(debounceTimer);
+          if (!searchInput.value.trim()) {
+            clearSearchHighlights(true);
+            return;
+          }
+          debounceTimer = setTimeout(() => runDocSearch(searchInput.value, { shouldScroll: true }), 180);
+        });
+
+        searchInput.addEventListener("input", () => {
+          applyGreekTransformIfNeeded();
+          clearTimeout(debounceTimer);
+          if (!searchInput.value.trim()) {
+            clearSearchHighlights(true);
+            return;
+          }
+          debounceTimer = setTimeout(() => runDocSearch(searchInput.value, { shouldScroll: true }), 180);
+        });
+
+        searchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            searchInput.value = "";
+            clearSearchHighlights(true);
+          }
+        });
+      }
+
+      if (greekModeBtn) {
+        greekModeBtn.addEventListener("click", () => {
+          setGreekMode(!greekInputEnabled);
+          if (searchInput) searchInput.focus();
+        });
+      }
+
+      if (searchForm) {
+        searchForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          clearTimeout(debounceTimer);
+          if (searchInput) {
+            runDocSearch(searchInput.value, { shouldScroll: true });
+          }
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "/" &&
+          searchInput &&
+          document.activeElement !== searchInput &&
+          !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)
+        ) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      syncDocFilterVisibility();
+      const params = new URLSearchParams(window.location.search);
+      const initQ = (params.get("q") || "").trim();
+      const initMode = params.get("mode");
+      const initLemma = (params.get("lemma") || "").trim();
+      const hashId = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : "";
+      if (initQ && searchInput) {
+        if (/[A-Za-z]/.test(initQ) && !GREEK_LETTER_RE.test(initQ) && !/^\d{1,3}[a-e]?$/i.test(initQ)) {
+          setGreekMode(false);
+        } else if (initMode === "exact") {
+          setSearchMode("exact", false);
+        } else {
+          setSearchMode("lemma", false);
+        }
+        searchInput.value = initQ;
+      }
+      runDocSearch(initQ, {
+        exact: params.get("exact") === "1",
+        word: params.get("word") === "1",
+        preferredLemma: initLemma,
+        hashId,
+        shouldScroll: true,
+        updateUrl: false,
+      });
+    })();
+  </script>
+  <!-- GoatCounter 트래킹 스크립트 -->
+  <script data-goatcounter="https://classicaholic.synology.me/count"
+          async src="//classicaholic.synology.me/count.js"></script>
+</body>
+</html>
