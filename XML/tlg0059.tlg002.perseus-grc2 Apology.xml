@@ -76,7 +76,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Byung-hwak Kim" when="2026-12-16">Removed stray 'τ' in 36b5 (οὖν; τ τί → οὖν; τί) and restored missing 'τ' in 36c1 (ῷ ὄντι → τῷ ὄντι).</change>
+      <change who="Byung-hwak Kim" when="2026-12-16">Removed stray 'τ' in 36b5 (οὖν; τ τί → οὖν; τί) and restored missing 'τ' in 36c1 (ῷ ὄντι → τῷ ὄντι).</change>
       <change who="Byung-hwak Kim" when="2026-11-28">Added speaker names and four ellipses for Meletus.</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-03-16" who="Lisa Cerrato">minor updates to bring into better compliance with other work in this corpus</change>

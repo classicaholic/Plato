@@ -84,7 +84,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Byung-hwak Kim" when="2026-12-16">Corrected ᾁ → ᾄ in 144a8 (ᾁττοντες → ᾄττοντες) and 164c5 (ᾁδειν → ᾄδειν), and removed stray '&gt;' in 161c8.</change>
+      <change who="Byung-hwak Kim" when="2026-12-16">Corrected ᾁ → ᾄ in 144a8 (ᾁττοντες → ᾄττοντες) and 164c5 (ᾁδειν → ᾄδειν), and removed stray '&gt;' in 161c8.</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-03-30" who="Lisa Cerrato">EpiDoc and CTS conversion; fixing quotes and other items</change>
       <change when="2014-05-01" who="Bridget Almas">Converted speaker to said and section milestones to divs.</change>
@@ -2381,8 +2381,8 @@
           <milestone unit="line" ed="Burnet" n="181d1"/>τῷ αὐτῷ, γηράσκῃ δέ, ἢ μέλαν ἐκ λευκοῦ ἢ σκληρὸν ἐκ
           <milestone unit="line" ed="Burnet" n="181d2"/>μαλακοῦ γίγνηται, ἤ τινα ἄλλην ἀλλοίωσιν ἀλλοιῶται, ἆρα
           <milestone unit="line" ed="Burnet" n="181d3"/>οὐκ ἄξιον ἕτερον εἶδος φάναι κινήσεως;</said></p>
-          <p><said who="#Θεόδωρος"><label>ΘΕΟ.</label> <del>ἔμοιγε δοκεῖ</del>
-          <milestone unit="line" ed="Burnet" n="181d4"/>ἀναγκαῖον μὲν οὖν.</said></p>
+          <p><said who="#Θεόδωρος"><label>ΘΕΟ.</label>
+          <milestone unit="line" ed="Burnet" n="181d4"/><del>ἔμοιγε δοκεῖ</del> ἀναγκαῖον μὲν οὖν.</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="181d5"/>δύο δὴ λέγω τούτω εἴδει κινήσεως, ἀλλοίωσιν, τὴν δὲ φοράν.</said></p>
           <p><said who="#Θεόδωρος"><label>ΘΕΟ.</label>

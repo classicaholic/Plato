@@ -83,7 +83,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Byung-hwak Kim" when="2026-11-28">Added nested speaker names and removed stray '1' in 163c (1 μετὰ τοῦ καλοῦ γίγνηται → μετὰ τοῦ καλοῦ γίγνηται).</change>
+      <change who="Byung-hwak Kim" when="2026-11-28">Added nested speaker names and removed stray '1' in 163c (1 μετὰ τοῦ καλοῦ γίγνηται → μετὰ τοῦ καλοῦ γίγνηται).</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-06-06" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
@@ -537,9 +537,10 @@
           <milestone unit="line" ed="Burnet" n="162b5"/>προύβαλεν, ὡς ὂν χαλεπὸν τὸ τὰ αὑτοῦ πράττειν γνῶναι
           <milestone unit="line" ed="Burnet" n="162b6"/>ὅτι ποτε ἔστιν. </said> <milestone unit="para" ed="P"/><said who="#Χαρμίδης" direct="false"><label>ΧΑΡ.</label>
           <milestone unit="line" ed="Burnet" n="162b7"/>ἴσως, ἔφη. </said> <milestone unit="para" ed="P"/><said who="#Σωκράτης" direct="false"><label>ΣΩ.</label>
-          <milestone unit="line" ed="Burnet" n="162b8"/>τί οὖν ἂν εἴη ποτὲ τὸ τὰ αὑτοῦ πράττειν; ἔχεις εἰπεῖν; </said> <milestone unit="para" ed="P"/><said who="#Χαρμίδης" direct="false"><label>ΧΑΡ.</label>οὐκ οἶδα μὰ Δία ἔγωγε,</said> ἦ δʼ ὅς· <said who="#Χαρμίδης" direct="false"><label>ΧΑΡ.</label>ἀλλʼ ἴσως οὐδὲν κωλύει
-          <milestone unit="line" ed="Burnet" n="162b9"/>μηδὲ τὸν λέγοντα μηδὲν εἰδέναι ὅτι ἐνόει.</said> καὶ ἅμα ταῦτα
-          <milestone unit="line" ed="Burnet" n="162b10"/>λέγων ὑπεγέλα τε καὶ εἰς τὸν Κριτίαν ἀπέβλεπεν. <milestone unit="section" resp="Stephanus" n="162c"/> <milestone unit="para" ed="P"/>
+          <milestone unit="line" ed="Burnet" n="162b8"/>τί οὖν ἂν εἴη ποτὲ τὸ τὰ αὑτοῦ πράττειν; ἔχεις εἰπεῖν; </said> <milestone unit="para" ed="P"/><said who="#Χαρμίδης" direct="false"><label>ΧΑΡ.</label>
+          <milestone unit="line" ed="Burnet" n="162b9"/>οὐκ οἶδα μὰ Δία ἔγωγε,</said> ἦ δʼ ὅς· <said who="#Χαρμίδης" direct="false"><label>ΧΑΡ.</label>ἀλλʼ ἴσως οὐδὲν κωλύει
+          <milestone unit="line" ed="Burnet" n="162b10"/>μηδὲ τὸν λέγοντα μηδὲν εἰδέναι ὅτι ἐνόει.</said> καὶ ἅμα ταῦτα
+          <milestone unit="line" ed="Burnet" n="162b11"/>λέγων ὑπεγέλα τε καὶ εἰς τὸν Κριτίαν ἀπέβλεπεν. <milestone unit="section" resp="Stephanus" n="162c"/> <milestone unit="para" ed="P"/>
           <milestone unit="line" ed="Burnet" n="162c1"/>καὶ ὁ Κριτίας δῆλος μὲν ἦν καὶ πάλαι ἀγωνιῶν καὶ
           <milestone unit="line" ed="Burnet" n="162c2"/>φιλοτίμως πρός τε τὸν Χαρμίδην καὶ πρὸς τοὺς παρόντας
           <milestone unit="line" ed="Burnet" n="162c3"/>ἔχων, μόγις δʼ ἑαυτὸν ἐν τῷ πρόσθεν κατέχων τότε οὐχ οἷός
@@ -851,7 +852,8 @@
           <milestone unit="line" ed="Burnet" n="168d6"/>οὐκοῦν εἴπερ αὐτὴ αὑτῆς ἀκούσεται, φωνὴν ἐχούσης
           <milestone unit="line" ed="Burnet" n="168d7"/>ἑαυτῆς ἀκούσεται· οὐ γὰρ ἂν ἄλλως ἀκούσειεν. </said> <milestone unit="para" ed="P"/><said who="#Κριτίας" direct="false"><label>ΚΡ.</label>
           <milestone unit="line" ed="Burnet" n="168d8"/>πολλὴ ἀνάγκη. </said> <milestone unit="para" ed="P"/><said who="#Σωκράτης" direct="false"><label>ΣΩ.</label>
-          <milestone unit="line" ed="Burnet" n="168d9"/>καὶ ἡ ὄψις γέ που, ὦ ἄριστε, εἴπερ ὄψεται αὐτὴ ἑαυτήν, χρῶμά τι αὐτὴν ἀνάγκη ἔχειν· ἄχρων γὰρ ὄψις οὐδὲν <del>ἂν</del> <milestone unit="section" resp="Stephanus" n="168e"/>
+          <milestone unit="line" ed="Burnet" n="168d9"/>καὶ ἡ ὄψις γέ που, ὦ ἄριστε, εἴπερ ὄψεται αὐτὴ ἑαυτήν, 
+          <milestone unit="line" ed="Burnet" n="168d10"/>χρῶμά τι αὐτὴν ἀνάγκη ἔχειν· ἄχρων γὰρ ὄψις οὐδὲν <del>ἂν</del> <milestone unit="section" resp="Stephanus" n="168e"/>
           <milestone unit="line" ed="Burnet" n="168e1"/>μή ποτε ἴδῃ. </said> <milestone unit="para" ed="P"/><said who="#Κριτίας" direct="false"><label>ΚΡ.</label>
           <milestone unit="line" ed="Burnet" n="168e2"/>οὐ γὰρ οὖν. </said> <milestone unit="para" ed="P"/><said who="#Σωκράτης" direct="false"><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="168e3"/>ὁρᾷς οὖν, ὦ Κριτία, ὅτι ὅσα διεληλύθαμεν, τὰ μὲν αὐτῶν
@@ -1130,8 +1132,8 @@
           <milestone unit="line" ed="Burnet" n="174a12"/>οὐδαμῶς ὁμοίως, ἔφη. </said> <milestone unit="section" resp="Stephanus" n="174b"/> <milestone unit="para" ed="P"/><said who="#Σωκράτης" direct="false"><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="174b1"/>ἀλλὰ ποία μάλιστα; ᾗ τί οἶδεν καὶ τῶν ὄντων καὶ τῶν
           <milestone unit="line" ed="Burnet" n="174b2"/>γεγονότων καὶ τῶν μελλόντων ἔσεσθαι; ἆρά γε ᾗ τὸ
-          <milestone unit="line" ed="Burnet" n="174b3"/>πεττευτικόν; </said> <milestone unit="para" ed="P"/><said who="#Κριτίας" direct="false"><label>ΚΡ.</label>ποῖον,
-          <milestone unit="line" ed="Burnet" n="174b4"/>ἦ δʼ ὅς, πεττευτικόν; </said> <milestone unit="para" ed="P"/><said who="#Σωκράτης" direct="false"><label>ΣΩ.</label>
+          <milestone unit="line" ed="Burnet" n="174b3"/>πεττευτικόν; </said> <milestone unit="para" ed="P"/><said who="#Κριτίας" direct="false"><label>ΚΡ.</label>
+          <milestone unit="line" ed="Burnet" n="174b4"/>ποῖον, ἦ δʼ ὅς, πεττευτικόν; </said> <milestone unit="para" ed="P"/><said who="#Σωκράτης" direct="false"><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="174b5"/>ἀλλʼ ᾗ τὸ λογιστικόν; </said> <milestone unit="para" ed="P"/><said who="#Κριτίας" direct="false"><label>ΚΡ.</label>
           <milestone unit="line" ed="Burnet" n="174b6"/>οὐδαμῶς. </said> <milestone unit="para" ed="P"/><said who="#Σωκράτης" direct="false"><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="174b7"/>ἀλλʼ ᾗ τὸ ὑγιεινόν; </said> <milestone unit="para" ed="P"/><said who="#Κριτίας" direct="false"><label>ΚΡ.</label>

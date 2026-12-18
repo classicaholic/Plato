@@ -74,7 +74,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
+      <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-04-13" who="Lisa Cerrato">EpiDoc and CTS conversion; speaker to said tags, quotes and language conversion</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
       <change when="1992-07-01" who="DAS">Tagged in conformance with Prose.e dtd.</change>
@@ -455,8 +455,8 @@
           <milestone unit="line" ed="Burnet" n="134b5"/>οὐ γὰρ οὖν.<milestone unit="para" ed="P"/>
           <milestone unit="line" ed="Burnet" n="134b6"/>γιγνώσκεται δέ γέ που ὑπʼ αὐτοῦ τοῦ εἴδους τοῦ τῆς
           <milestone unit="line" ed="Burnet" n="134b7"/>ἐπιστήμης αὐτὰ τὰ γένη ἃ ἔστιν ἕκαστα;<milestone unit="para" ed="P"/>
-          <milestone unit="line" ed="Burnet" n="134b8"/>ναί.<milestone unit="para" ed="P"/>ὅ
-          <milestone unit="line" ed="Burnet" n="134b9"/>γε ἡμεῖς οὐκ ἔχομεν.<milestone unit="para" ed="P"/>
+          <milestone unit="line" ed="Burnet" n="134b8"/>ναί.<milestone unit="para" ed="P"/>
+          <milestone unit="line" ed="Burnet" n="134b9"/>ὅ γε ἡμεῖς οὐκ ἔχομεν.<milestone unit="para" ed="P"/>
           <milestone unit="line" ed="Burnet" n="134b10"/>οὐ γάρ.<milestone unit="para" ed="P"/>
           <milestone unit="line" ed="Burnet" n="134b11"/>οὐκ ἄρα ὑπό γε ἡμῶν γιγνώσκεται τῶν εἰδῶν οὐδέν,
           <milestone unit="line" ed="Burnet" n="134b12"/>ἐπειδὴ αὐτῆς ἐπιστήμης οὐ μετέχομεν.<milestone unit="para" ed="P"/>
@@ -1032,11 +1032,12 @@
           <milestone unit="line" ed="Burnet" n="146e7"/>οὐδὲ μὴν ἑαυτοῖς γε ἕτερʼ ἂν εἴη ἀλλήλων, μὴ μετέχοντα <milestone n="147" unit="page"/><milestone unit="section" resp="Stephanus" n="147a"/>
           <milestone unit="line" ed="Burnet" n="147a1"/>τοῦ ἑτέρου.</said> <said>πῶς γάρ;</said> <said>εἰ δὲ μήτε αὑτοῖς ἕτερά ἐστι μήτε
           <milestone unit="line" ed="Burnet" n="147a2"/>τῷ ἑτέρῳ, οὐ πάντῃ ἤδη ἂν ἐκφεύγοι τὸ μὴ ἕτερα εἶναι
-          <milestone unit="line" ed="Burnet" n="147a3"/>ἀλλήλων;</said> <said>ἐκφεύγοι.</said> <said>ἀλλὰ μὴν οὐδὲ τοῦ ἑνός γε μετέχει τὰ μὴ ἕν· οὐ γὰρ ἂν μὴ ἓν ἦν, ἀλλά πῃ ἂν ἓν ἦν.</said> <said>ἀληθῆ.</said> <said>
-          <milestone unit="line" ed="Burnet" n="147a4"/>οὐδʼ ἂν ἀριθμὸς εἴη ἄρα τὰ μὴ ἕν· οὐδὲ γὰρ ἂν οὕτω μὴ ἓν
-          <milestone unit="line" ed="Burnet" n="147a5"/>ἦν παντάπασιν, ἀριθμόν γε ἔχοντα.</said> <said>οὐ γὰρ οὖν.</said> <said>τί δέ;
-          <milestone unit="line" ed="Burnet" n="147a6"/>τὰ μὴ ἓν τοῦ ἑνὸς ἆρα μόριά ἐστιν; ἢ κἂν οὕτω μετεῖχε τοῦ
-          <milestone unit="line" ed="Burnet" n="147a7"/>ἑνὸς τὰ μὴ ἕν;</said> <said>μετεῖχεν.</said> <said>εἰ ἄρα πάντῃ τὸ μὲν ἕν ἐστι, <milestone unit="section" resp="Stephanus" n="147b"/>
+          <milestone unit="line" ed="Burnet" n="147a3"/>ἀλλήλων;</said> <said>ἐκφεύγοι.</said> <said>ἀλλὰ μὴν οὐδὲ τοῦ ἑνός γε μετέχει 
+          <milestone unit="line" ed="Burnet" n="147a4"/>τὰ μὴ ἕν· οὐ γὰρ ἂν μὴ ἓν ἦν, ἀλλά πῃ ἂν ἓν ἦν.</said> <said>ἀληθῆ.</said> <said>
+          <milestone unit="line" ed="Burnet" n="147a5"/>οὐδʼ ἂν ἀριθμὸς εἴη ἄρα τὰ μὴ ἕν· οὐδὲ γὰρ ἂν οὕτω μὴ ἓν
+          <milestone unit="line" ed="Burnet" n="147a6"/>ἦν παντάπασιν, ἀριθμόν γε ἔχοντα.</said> <said>οὐ γὰρ οὖν.</said> <said>τί δέ;
+          <milestone unit="line" ed="Burnet" n="147a7"/>τὰ μὴ ἓν τοῦ ἑνὸς ἆρα μόριά ἐστιν; ἢ κἂν οὕτω μετεῖχε τοῦ
+          <milestone unit="line" ed="Burnet" n="147a8"/>ἑνὸς τὰ μὴ ἕν;</said> <said>μετεῖχεν.</said> <said>εἰ ἄρα πάντῃ τὸ μὲν ἕν ἐστι, <milestone unit="section" resp="Stephanus" n="147b"/>
           <milestone unit="line" ed="Burnet" n="147b1"/>τὰ δὲ μὴ ἕν, οὔτʼ ἂν μόριον τῶν μὴ ἓν τὸ ἓν εἴη οὔτε ὅλον
           <milestone unit="line" ed="Burnet" n="147b2"/>ὡς μορίων· οὔτε αὖ τὰ μὴ ἓν τοῦ ἑνὸς μόρια, οὔτε ὅλα ὡς
           <milestone unit="line" ed="Burnet" n="147b3"/>μορίῳ τῷ ἑνί.</said> <said>οὐ γάρ.</said> <said>ἀλλὰ μὴν ἔφαμεν τὰ μήτε μόρια

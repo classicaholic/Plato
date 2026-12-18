@@ -86,7 +86,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Byung-hwak Kim" when="2026-12-16">Corrected ᾁ → ᾄ in 204d6, 205c2, 205d2, 205d4, 205d6, 205d7, and 206c7, and removed stray 'v' in 204a2 and '&gt;' in 210a1.</change>
+      <change who="Byung-hwak Kim" when="2026-12-16">Corrected ᾁ → ᾄ in 204d6, 205c2, 205d2, 205d4, 205d6, 205d7, and 206c7, and removed stray 'v' in 204a2 and '&gt;' in 210a1.</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-06-07" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
@@ -606,11 +606,12 @@
           <p><said who="#Σωκράτης" rend="merge">ἢ τί ἂν παθεῖν, ὃ μὴ καὶ ὑφʼ <milestone n="215" resp="Stephanus" unit="page"/><milestone unit="section" resp="Stephanus" n="215a"/>
           <milestone unit="line" ed="Burnet" n="215a1"/>αὑτοῦ πάθοι; τὰ δὴ τοιαῦτα πῶς ἂν ὑπʼ ἀλλήλων ἀγαπηθείη,
           <milestone unit="line" ed="Burnet" n="215a2"/>μηδεμίαν ἐπικουρίαν ἀλλήλοις ἔχοντα; ἔστιν ὅπως;—<said who="#Λύσις" direct="false">οὐκ
-          <milestone unit="line" ed="Burnet" n="215a3"/>ἔστιν.</said>—ὃ δὲ μὴ ἀγαπῷτο, πῶς φίλον;—<said who="#Λύσις" direct="false">οὐδαμῶς.</said>—ἀλλὰ δὴ ὁ μὲν ὅμοιος τῷ ὁμοίῳ οὐ φίλος· ὁ δὲ ἀγαθὸς τῷ ἀγαθῷ
-          <milestone unit="line" ed="Burnet" n="215a4"/>καθʼ ὅσον ἀγαθός, οὐ καθʼ ὅσον ὅμοιος, φίλος ἂν εἴη;—<said who="#Λύσις" direct="false">ἴσως.</said>—
-          <milestone unit="line" ed="Burnet" n="215a5"/>τί δέ; οὐχ ὁ ἀγαθός, καθʼ ὅσον ἀγαθός, κατὰ τοσοῦτον
-          <milestone unit="line" ed="Burnet" n="215a6"/>ἱκανὸς ἂν εἴη αὑτῷ;—<said who="#Λύσις" direct="false">ναί.</said>—ὁ δέ γε ἱκανὸς οὐδενὸς δεόμενος
-          <milestone unit="line" ed="Burnet" n="215a7"/>κατὰ τὴν ἱκανότητα.—<said who="#Λύσις" direct="false">πῶς γὰρ οὔ;</said>—ὁ δὲ μή του <milestone unit="section" resp="Stephanus" n="215b"/>
+          <milestone unit="line" ed="Burnet" n="215a3"/>ἔστιν.</said>—ὃ δὲ μὴ ἀγαπῷτο, πῶς φίλον;—<said who="#Λύσις" direct="false">οὐδαμῶς.</said>—ἀλλὰ 
+          <milestone unit="line" ed="Burnet" n="215a4"/>δὴ ὁ μὲν ὅμοιος τῷ ὁμοίῳ οὐ φίλος· ὁ δὲ ἀγαθὸς τῷ ἀγαθῷ
+          <milestone unit="line" ed="Burnet" n="215a5"/>καθʼ ὅσον ἀγαθός, οὐ καθʼ ὅσον ὅμοιος, φίλος ἂν εἴη;—<said who="#Λύσις" direct="false">ἴσως.</said>—
+          <milestone unit="line" ed="Burnet" n="215a6"/>τί δέ; οὐχ ὁ ἀγαθός, καθʼ ὅσον ἀγαθός, κατὰ τοσοῦτον
+          <milestone unit="line" ed="Burnet" n="215a7"/>ἱκανὸς ἂν εἴη αὑτῷ;—<said who="#Λύσις" direct="false">ναί.</said>—ὁ δέ γε ἱκανὸς οὐδενὸς δεόμενος
+          <milestone unit="line" ed="Burnet" n="215a8"/>κατὰ τὴν ἱκανότητα.—<said who="#Λύσις" direct="false">πῶς γὰρ οὔ;</said>—ὁ δὲ μή του <milestone unit="section" resp="Stephanus" n="215b"/>
           <milestone unit="line" ed="Burnet" n="215b1"/>δεόμενος οὐδέ τι ἀγαπῴη ἄν.—<said who="#Λύσις" direct="false">οὐ γὰρ οὖν.</said>—ὃ δὲ μὴ
           <milestone unit="line" ed="Burnet" n="215b2"/>ἀγαπῴη, οὐδʼ ἂν φιλοῖ.—<said who="#Λύσις" direct="false">οὐ δῆτα.</said>—ὁ δὲ μὴ φιλῶν γε οὐ
           <milestone unit="line" ed="Burnet" n="215b3"/>φίλος.—<said who="#Λύσις" direct="false">οὐ φαίνεται.</said>—πῶς οὖν οἱ ἀγαθοὶ τοῖς ἀγαθοῖς

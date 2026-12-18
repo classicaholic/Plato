@@ -89,7 +89,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
+      <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-06-06" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
       <change when="1992-07-01" who="WPM">Tagged in conformance with Prose.e dtd.</change>
@@ -419,8 +419,8 @@
           <milestone unit="line" ed="Burnet" n="185b8"/>πῶς λέγεις;</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="185b9"/>ὧδε ἴσως μᾶλλον κατάδηλον ἔσται. οὔ μοι δοκεῖ
-          <milestone unit="line" ed="Burnet" n="185b10"/>ἐξ ἀρχῆς ἡμῖν ὡμολογῆσθαι τί ποτʼ ἔστιν περὶ οὗ βουλευόμεθα <del>καὶ σκεπτόμεθα</del>,
-          <milestone unit="line" ed="Burnet" n="185b11"/>ὅστις ἡμῶν τεχνικὸς καὶ τούτου <milestone unit="section" resp="Stephanus" n="185c"/>
+          <milestone unit="line" ed="Burnet" n="185b10"/>ἐξ ἀρχῆς ἡμῖν ὡμολογῆσθαι τί ποτʼ ἔστιν περὶ οὗ βουλευόμεθα 
+          <milestone unit="line" ed="Burnet" n="185b11"/><del>καὶ σκεπτόμεθα</del>, ὅστις ἡμῶν τεχνικὸς καὶ τούτου <milestone unit="section" resp="Stephanus" n="185c"/>
           <milestone unit="line" ed="Burnet" n="185c1"/>ἕνεκα διδασκάλους ἐκτήσατο, καὶ ὅστις μή.</said></p>
           <p><said who="#Νικίας"><label>ΝΙ.</label>
           <milestone unit="line" ed="Burnet" n="185c2"/>οὐ γάρ, ὦ Σώκρατες, περὶ τοῦ ἐν ὅπλοις μάχεσθαι

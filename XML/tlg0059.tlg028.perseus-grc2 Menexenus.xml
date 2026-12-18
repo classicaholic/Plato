@@ -77,7 +77,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
+      <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-07-18" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
       <change when="1992-07-01" who="WPM">Tagged in conformance with Prose.e dtd.</change>
@@ -668,10 +668,11 @@
           <milestone unit="line" ed="Burnet" n="248a7"/>ἄγαν φανήσεται διὰ τὸ αὑτῷ πεποιθέναι. τοιούτους <milestone unit="section" resp="Stephanus" n="248b"/>
           <milestone unit="line" ed="Burnet" n="248b1"/>δὲ ἡμεῖς γε ἀξιοῦμεν καὶ τοὺς ἡμετέρους εἶναι καὶ βουλόμεθα
           <milestone unit="line" ed="Burnet" n="248b2"/>καὶ φαμέν, καὶ ἡμᾶς αὐτοὺς νῦν παρέχομεν τοιούτους, οὐκ
-          <milestone unit="line" ed="Burnet" n="248b3"/>ἀγανακτοῦντας οὐδὲ φοβουμένους ἄγαν εἰ δεῖ τελευτᾶν ἐν τῷ παρόντι. δεόμεθα δὴ καὶ πατέρων καὶ μητέρων τῇ αὐτῇ ταύτῃ
-          <milestone unit="line" ed="Burnet" n="248b4"/>διανοίᾳ χρωμένους τὸν ἐπίλοιπον βίον διάγειν, καὶ εἰδέναι
-          <milestone unit="line" ed="Burnet" n="248b5"/>ὅτι οὐ θρηνοῦντες οὐδὲ ὀλοφυρόμενοι ἡμᾶς ἡμῖν μάλιστα
-          <milestone unit="line" ed="Burnet" n="248b6"/>χαριοῦνται, ἀλλʼ εἴ τις ἔστι τοῖς τετελευτηκόσιν αἴσθησις <milestone unit="section" resp="Stephanus" n="248c"/>
+          <milestone unit="line" ed="Burnet" n="248b3"/>ἀγανακτοῦντας οὐδὲ φοβουμένους ἄγαν εἰ δεῖ τελευτᾶν ἐν τῷ 
+          <milestone unit="line" ed="Burnet" n="248b4"/>παρόντι. δεόμεθα δὴ καὶ πατέρων καὶ μητέρων τῇ αὐτῇ ταύτῃ
+          <milestone unit="line" ed="Burnet" n="248b5"/>διανοίᾳ χρωμένους τὸν ἐπίλοιπον βίον διάγειν, καὶ εἰδέναι
+          <milestone unit="line" ed="Burnet" n="248b6"/>ὅτι οὐ θρηνοῦντες οὐδὲ ὀλοφυρόμενοι ἡμᾶς ἡμῖν μάλιστα
+          <milestone unit="line" ed="Burnet" n="248b7"/>χαριοῦνται, ἀλλʼ εἴ τις ἔστι τοῖς τετελευτηκόσιν αἴσθησις <milestone unit="section" resp="Stephanus" n="248c"/>
           <milestone unit="line" ed="Burnet" n="248c1"/>τῶν ζώντων, οὕτως ἀχάριστοι εἶεν ἂν μάλιστα, ἑαυτούς τε
           <milestone unit="line" ed="Burnet" n="248c2"/>κακοῦντες καὶ βαρέως φέροντες τὰς συμφοράς· κούφως δὲ καὶ
           <milestone unit="line" ed="Burnet" n="248c3"/>μετρίως μάλιστʼ ἂν χαρίζοιντο. τὰ μὲν γὰρ ἡμέτερα τελευτὴν

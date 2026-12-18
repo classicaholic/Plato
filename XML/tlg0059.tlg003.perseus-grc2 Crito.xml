@@ -77,7 +77,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
+      <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-03-16" who="Lisa Cerrato">EpiDoc and CTS file conversion; further refinements</change>
       <change when="2014-05-01" who="Bridget Almas">Converted speaker to said and section milestones to divs.</change>
       <change when="1992-07-01" who="DAS">Tagged in conformance with Prose.e dtd.</change>
@@ -346,14 +346,15 @@
           <milestone unit="line" ed="Burnet" n="47c11"/>ὧν νῦν ἡ βουλὴ ἡμῖν ἐστιν, πότερον τῇ τῶν πολλῶν δόξῃ <milestone unit="section" resp="Stephanus" n="47d"/>
           <milestone unit="line" ed="Burnet" n="47d1"/>δεῖ ἡμᾶς ἕπεσθαι καὶ φοβεῖσθαι αὐτὴν ἢ τῇ τοῦ ἑνός, εἴ τίς
           <milestone unit="line" ed="Burnet" n="47d2"/>ἐστιν ἐπαΐων, ὃν δεῖ καὶ αἰσχύνεσθαι καὶ φοβεῖσθαι μᾶλλον
-          <milestone unit="line" ed="Burnet" n="47d3"/>ἢ σύμπαντας τοὺς ἄλλους; ᾧ εἰ μὴ ἀκολουθήσομεν, διαφθεροῦμεν ἐκεῖνο καὶ λωβησόμεθα, ὃ τῷ μὲν δικαίῳ βέλτιον ἐγίγνετο
-          <milestone unit="line" ed="Burnet" n="47d4"/>τῷ δὲ ἀδίκῳ ἀπώλλυτο. ἢ οὐδέν ἐστι τοῦτο;</said></p>
+          <milestone unit="line" ed="Burnet" n="47d3"/>ἢ σύμπαντας τοὺς ἄλλους; ᾧ εἰ μὴ ἀκολουθήσομεν, διαφθεροῦμεν 
+          <milestone unit="line" ed="Burnet" n="47d4"/>ἐκεῖνο καὶ λωβησόμεθα, ὃ τῷ μὲν δικαίῳ βέλτιον ἐγίγνετο
+          <milestone unit="line" ed="Burnet" n="47d5"/>τῷ δὲ ἀδίκῳ ἀπώλλυτο. ἢ οὐδέν ἐστι τοῦτο;</said></p>
           <p><said who="#Κρίτων"><label>ΚΡ.</label>
-          <milestone unit="line" ed="Burnet" n="47d5"/>οἶμαι ἔγωγε, ὦ Σώκρατες.</said></p>
+          <milestone unit="line" ed="Burnet" n="47d6"/>οἶμαι ἔγωγε, ὦ Σώκρατες.</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
-          <milestone unit="line" ed="Burnet" n="47d6"/>φέρε δή, ἐὰν τὸ ὑπὸ τοῦ ὑγιεινοῦ μὲν βέλτιον
-          <milestone unit="line" ed="Burnet" n="47d7"/>γιγνόμενον, ὑπὸ τοῦ νοσώδους δὲ διαφθειρόμενον διολέσωμεν
-          <milestone unit="line" ed="Burnet" n="47d8"/>πειθόμενοι μὴ τῇ τῶν ἐπαϊόντων δόξῃ, ἆρα βιωτὸν ἡμῖν ἐστιν <milestone unit="section" resp="Stephanus" n="47e"/>
+          <milestone unit="line" ed="Burnet" n="47d7"/>φέρε δή, ἐὰν τὸ ὑπὸ τοῦ ὑγιεινοῦ μὲν βέλτιον
+          <milestone unit="line" ed="Burnet" n="47d8"/>γιγνόμενον, ὑπὸ τοῦ νοσώδους δὲ διαφθειρόμενον διολέσωμεν
+          <milestone unit="line" ed="Burnet" n="47d9"/>πειθόμενοι μὴ τῇ τῶν ἐπαϊόντων δόξῃ, ἆρα βιωτὸν ἡμῖν ἐστιν <milestone unit="section" resp="Stephanus" n="47e"/>
           <milestone unit="line" ed="Burnet" n="47e1"/>διεφθαρμένου αὐτοῦ; ἔστι δέ που τοῦτο σῶμα· ἢ οὐχί;</said></p>
           <p><said who="#Κρίτων"><label>ΚΡ.</label>
           <milestone unit="line" ed="Burnet" n="47e2"/>ναί.</said></p>

@@ -75,7 +75,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Byung-hwak Kim" when="2026-12-16">Corrected ᾁ → ᾄ in 108a6, 108c8, and 118b7, and removed stray '&gt;' in 105d.</change>
+      <change who="Byung-hwak Kim" when="2026-12-16">Corrected ᾁ → ᾄ in 108a6, 108c8, and 118b7, and removed stray '&gt;' in 105d.</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-05-12" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-05-01" who="Bridget Almas">Converted speaker to said and section milestones to divs.</change>
@@ -1081,7 +1081,8 @@
 
         <div type="textpart" subtype="section" resp="perseus" n="116">
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
-          <milestone unit="line" ed="Burnet" n="115e15"/>οὐκοῦν ὧδε δίκαιον προσαγορεύειν ἑκάστην τῶν πράξεων· εἴπερ ᾗ κακὸν ἀπεργάζεται κακὴν καλεῖς, καὶ ᾗ <milestone n="116" unit="page"/><milestone unit="section" resp="Stephanus" n="116a"/>
+          <milestone unit="line" ed="Burnet" n="115e15"/>οὐκοῦν ὧδε δίκαιον προσαγορεύειν ἑκάστην τῶν 
+          <milestone unit="line" ed="Burnet" n="115e16"/>πράξεων· εἴπερ ᾗ κακὸν ἀπεργάζεται κακὴν καλεῖς, καὶ ᾗ <milestone n="116" unit="page"/><milestone unit="section" resp="Stephanus" n="116a"/>
           <milestone unit="line" ed="Burnet" n="116a1"/>ἀγαθὸν ἀγαθὴν κλητέον.</said></p>
           <p><said who="#Ἀλκιβιάδης"><label>ΑΛ.</label>
           <milestone unit="line" ed="Burnet" n="116a2"/>ἔμοιγε δοκεῖ.</said></p>

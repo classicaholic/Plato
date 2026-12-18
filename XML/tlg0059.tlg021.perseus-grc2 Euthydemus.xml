@@ -89,7 +89,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
+      <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-06-13" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
       <change when="1992-07-01" who="DAS">Tagged in conformance with Prose.e dtd.</change>
@@ -949,8 +949,8 @@
           <milestone unit="line" ed="Burnet" n="290a5"/>ἔφην ἐγώ, ἄλλως πως δοκεῖ; <milestone unit="para" ed="P"/> <said who="#Κλεινίας" direct="false">
           <milestone unit="line" ed="Burnet" n="290a6"/>οὔκ, ἀλλʼ οὕτω μοι φαίνεται,</said> ἔφη, <said who="#Κλεινίας" direct="false">ὡς σὺ λέγεις.</said> <milestone unit="para" ed="P"/>
           <milestone unit="line" ed="Burnet" n="290a7"/>ποῖ οὖν, ἔφην ἐγώ, τραποίμεθʼ ἂν ἔτι; ἐπὶ ποίαν τέχνην; <milestone unit="para" ed="P"/> <said who="#Κλεινίας" direct="false">
-          <milestone unit="line" ed="Burnet" n="290a8"/>ἐγὼ μὲν οὐκ εὐπορῶ,</said> ἔφη. <milestone unit="para" ed="P"/> ἀλλʼ,
-          <milestone unit="line" ed="Burnet" n="290a9"/>ἦν δʼ ἐγώ, ἐμὲ οἶμαι ηὑρηκέναι. <milestone unit="para" ed="P"/> <said who="#Κλεινίας" direct="false">
+          <milestone unit="line" ed="Burnet" n="290a8"/>ἐγὼ μὲν οὐκ εὐπορῶ,</said> ἔφη. <milestone unit="para" ed="P"/>
+          <milestone unit="line" ed="Burnet" n="290a9"/>ἀλλʼ, ἦν δʼ ἐγώ, ἐμὲ οἶμαι ηὑρηκέναι. <milestone unit="para" ed="P"/> <said who="#Κλεινίας" direct="false">
           <milestone unit="line" ed="Burnet" n="290a10"/>τίνα;</said> ἔφη ὁ Κλεινίας. <milestone unit="section" resp="Stephanus" n="290b"/> <milestone unit="para" ed="P"/>
           <milestone unit="line" ed="Burnet" n="290b1"/>ἡ στρατηγική μοι δοκεῖ, ἔφην ἐγώ, τέχνη παντὸς μᾶλλον
           <milestone unit="line" ed="Burnet" n="290b2"/>εἶναι ἣν ἄν τις κτησάμενος εὐδαίμων εἴη. <milestone unit="para" ed="P"/> <said who="#Κλεινίας" direct="false">
@@ -1188,8 +1188,8 @@
           <milestone unit="line" ed="Burnet" n="294b4"/>τεκτονικὴν καὶ σκυτικήν; <milestone unit="para" ed="P"/> <said who="#Διονυσόδωρος" direct="false">
           <milestone unit="line" ed="Burnet" n="294b5"/>πάνυ γʼ,</said> ἔφη. <milestone unit="para" ed="P"/>
           <milestone unit="line" ed="Burnet" n="294b6"/>ἦ καὶ νευρορραφεῖν δυνατώ ἐστον; <milestone unit="para" ed="P"/> <said who="#Διονυσόδωρος" direct="false">
-          <milestone unit="line" ed="Burnet" n="294b7"/>καὶ ναὶ μὰ Δία καττύειν,</said> ἔφη. <milestone unit="para" ed="P"/> ἦ
-          <milestone unit="line" ed="Burnet" n="294b8"/>καὶ τὰ τοιαῦτα, τοὺς ἀστέρας ὁπόσοι εἰσί, καὶ τὴν
+          <milestone unit="line" ed="Burnet" n="294b7"/>καὶ ναὶ μὰ Δία καττύειν,</said> ἔφη. <milestone unit="para" ed="P"/>
+          <milestone unit="line" ed="Burnet" n="294b8"/>ἦ καὶ τὰ τοιαῦτα, τοὺς ἀστέρας ὁπόσοι εἰσί, καὶ τὴν
           <milestone unit="line" ed="Burnet" n="294b9"/>ἄμμον; <milestone unit="para" ed="P"/> <said who="#Διονυσόδωρος" direct="false">
           <milestone unit="line" ed="Burnet" n="294b10"/>πάνυ γε,</said> ἦ δʼ ὅς· <said who="#Διονυσόδωρος" direct="false">εἶτʼ οὐκ ἂν οἴει ὁμολογῆσαι ἡμᾶς;</said> <milestone unit="para" ed="P"/>
           <milestone unit="line" ed="Burnet" n="294b11"/>καὶ ὁ Κτήσιππος ὑπολαβών· <said who="#Κτήσιππος" direct="false">πρὸς Διός,</said> ἔφη, <said who="#Κτήσιππος" direct="false">Διονυσόδωρε, <milestone unit="section" resp="Stephanus" n="294c"/>

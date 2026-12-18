@@ -86,7 +86,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Byung-hwak Kim" when="2026-12-16">Corrected ᾁ → ᾄ in 451e3, 484b2, 502a6, and 502b7.</change>
+      <change who="Byung-hwak Kim" when="2026-12-16">Corrected ᾁ → ᾄ in 451e3, 484b2, 502a6, and 502b7.</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-06-23" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
@@ -812,8 +812,9 @@
           <milestone unit="line" ed="Burnet" n="459b5"/>πιθανώτερος ᾖ. τοῦτο συμβαίνει ἢ ἄλλο τι;</said></p>
           <p><said who="#Γοργίας"><label>ΓΟΡ.</label> τοῦτο
           <milestone unit="line" ed="Burnet" n="459b6"/>ἐνταῦθά γε συμβαίνει.</said></p>
-          <p><said who="#Σωκράτης"><label>ΣΩ.</label> οὐκοῦν καὶ περὶ τὰς ἄλλας ἁπάσας τέχνας ὡσαύτως ἔχει ὁ ῥήτωρ καὶ ἡ ῥητορική· αὐτὰ
-          <milestone unit="line" ed="Burnet" n="459b7"/>μὲν τὰ πράγματα οὐδὲν δεῖ αὐτὴν εἰδέναι ὅπως ἔχει, μηχανὴν <milestone unit="section" resp="Stephanus" n="459c"/>
+          <p><said who="#Σωκράτης"><label>ΣΩ.</label> οὐκοῦν καὶ περὶ τὰς ἄλλας 
+          <milestone unit="line" ed="Burnet" n="459b7"/>ἁπάσας τέχνας ὡσαύτως ἔχει ὁ ῥήτωρ καὶ ἡ ῥητορική· αὐτὰ
+          <milestone unit="line" ed="Burnet" n="459b8"/>μὲν τὰ πράγματα οὐδὲν δεῖ αὐτὴν εἰδέναι ὅπως ἔχει, μηχανὴν <milestone unit="section" resp="Stephanus" n="459c"/>
           <milestone unit="line" ed="Burnet" n="459c1"/>δέ τινα πειθοῦς ηὑρηκέναι ὥστε φαίνεσθαι τοῖς οὐκ εἰδόσι
           <milestone unit="line" ed="Burnet" n="459c2"/>μᾶλλον εἰδέναι τῶν εἰδότων.</said></p>
           <p><said who="#Γοργίας"><label>ΓΟΡ.</label>
@@ -3150,8 +3151,8 @@
           <p><said who="#Σωκράτης"><label>ΣΩ.</label> τί οὖν;
           <milestone unit="line" ed="Burnet" n="498a7"/>ἀπιόντων τῶν πολεμίων πότεροί σοι ἐδόκουν μᾶλλον χαίρειν,
           <milestone unit="line" ed="Burnet" n="498a8"/>οἱ δειλοὶ ἢ οἱ ἀνδρεῖοι;</said></p>
-          <p><said who="#Καλλίκλης"><label>ΚΑΛ.</label> ἀμφότεροι ἔμοιγε <milestone unit="section" resp="Stephanus" n="498b"/> <del>μᾶλλον</del>·
-          <milestone unit="line" ed="Burnet" n="498b1"/>εἰ δὲ μή, παραπλησίως γε.</said></p>
+          <p><said who="#Καλλίκλης"><label>ΚΑΛ.</label> ἀμφότεροι ἔμοιγε <milestone unit="section" resp="Stephanus" n="498b"/> 
+          <milestone unit="line" ed="Burnet" n="498b1"/><del>μᾶλλον</del>· εἰ δὲ μή, παραπλησίως γε.</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label> οὐδὲν διαφέρει.
           <milestone unit="line" ed="Burnet" n="498b2"/>χαίρουσιν δʼ οὖν καὶ οἱ δειλοί;</said></p>
           <p><said who="#Καλλίκλης"><label>ΚΑΛ.</label> σφόδρα γε.</said></p>

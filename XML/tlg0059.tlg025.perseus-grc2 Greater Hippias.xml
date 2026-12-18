@@ -77,7 +77,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Byung-hwak Kim" when="2026-12-16">Corrected ᾁ → ᾄ in 292c7.</change>
+      <change who="Byung-hwak Kim" when="2026-12-16">Corrected ᾁ → ᾄ in 292c7.</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-07-10" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
@@ -457,24 +457,25 @@
           <p><said who="#Σωκράτης"><label>ΣΩ.</label> <q>ἆρʼ οὖν οὐ καὶ τὰ καλὰ πάντα τῷ καλῷ <milestone unit="section" resp="Stephanus" n="287d"/>
           <milestone unit="line" ed="Burnet" n="287d1"/>ἐστι καλά;</q></said></p>
           <p><said who="#Ἱππίας"><label>ΙΠ.</label> ναί, τῷ καλῷ.</said></p>
-          <p><said who="#Σωκράτης"><label>ΣΩ.</label> <q>ὄντι γέ τινι τούτῳ;</q></said></p>
+          <p><said who="#Σωκράτης"><label>ΣΩ.</label> <q>ὄντι γέ τινι 
+          <milestone unit="line" ed="Burnet" n="287d2"/>τούτῳ;</q></said></p>
           <p><said who="#Ἱππίας"><label>ΙΠ.</label> ὄντι· ἀλλὰ τί γὰρ μέλλει;</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label> <q>εἰπὲ
-          <milestone unit="line" ed="Burnet" n="287d2"/>δή, ὦ ξένε,</q> φήσει, <q>τί ἐστι τοῦτο τὸ καλόν;</q></said></p>
+          <milestone unit="line" ed="Burnet" n="287d3"/>δή, ὦ ξένε,</q> φήσει, <q>τί ἐστι τοῦτο τὸ καλόν;</q></said></p>
           <p><said who="#Ἱππίας"><label>ΙΠ.</label>
-          <milestone unit="line" ed="Burnet" n="287d3"/>ἄλλο τι οὖν, ὦ Σώκρατες, ὁ τοῦτο ἐρωτῶν δεῖται
-          <milestone unit="line" ed="Burnet" n="287d4"/>πυθέσθαι τί ἐστι καλόν;</said></p>
+          <milestone unit="line" ed="Burnet" n="287d4"/>ἄλλο τι οὖν, ὦ Σώκρατες, ὁ τοῦτο ἐρωτῶν δεῖται
+          <milestone unit="line" ed="Burnet" n="287d5"/>πυθέσθαι τί ἐστι καλόν;</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
-          <milestone unit="line" ed="Burnet" n="287d5"/>οὔ μοι δοκεῖ, ἀλλʼ ὅτι ἐστὶ τὸ καλόν, ὦ Ἱππία.</said></p>
+          <milestone unit="line" ed="Burnet" n="287d6"/>οὔ μοι δοκεῖ, ἀλλʼ ὅτι ἐστὶ τὸ καλόν, ὦ Ἱππία.</said></p>
           <p><said who="#Ἱππίας"><label>ΙΠ.</label>
-          <milestone unit="line" ed="Burnet" n="287d6"/>καὶ τί διαφέρει τοῦτʼ ἐκείνου;</said></p>
+          <milestone unit="line" ed="Burnet" n="287d7"/>καὶ τί διαφέρει τοῦτʼ ἐκείνου;</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
-          <milestone unit="line" ed="Burnet" n="287d7"/>οὐδέν σοι δοκεῖ;</said></p>
+          <milestone unit="line" ed="Burnet" n="287d8"/>οὐδέν σοι δοκεῖ;</said></p>
           <p><said who="#Ἱππίας"><label>ΙΠ.</label>
-          <milestone unit="line" ed="Burnet" n="287d8"/>οὐδὲν γὰρ διαφέρει.</said></p>
+          <milestone unit="line" ed="Burnet" n="287d9"/>οὐδὲν γὰρ διαφέρει.</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
-          <milestone unit="line" ed="Burnet" n="287d9"/>ἀλλὰ μέντοι δῆλον ὅτι σὺ κάλλιον οἶσθα. ὅμως
-          <milestone unit="line" ed="Burnet" n="287d10"/>δέ, ὠγαθέ, ἄθρει· ἐρωτᾷ γάρ σε οὐ τί ἐστι καλόν, ἀλλʼ ὅτι <milestone unit="section" resp="Stephanus" n="287e"/>
+          <milestone unit="line" ed="Burnet" n="287d10"/>ἀλλὰ μέντοι δῆλον ὅτι σὺ κάλλιον οἶσθα. ὅμως
+          <milestone unit="line" ed="Burnet" n="287d11"/>δέ, ὠγαθέ, ἄθρει· ἐρωτᾷ γάρ σε οὐ τί ἐστι καλόν, ἀλλʼ ὅτι <milestone unit="section" resp="Stephanus" n="287e"/>
           <milestone unit="line" ed="Burnet" n="287e1"/>ἐστὶ τὸ καλόν.</said></p>
           <p><said who="#Ἱππίας"><label>ΙΠ.</label>
           <milestone unit="line" ed="Burnet" n="287e2"/>μανθάνω, ὠγαθέ, καὶ ἀποκρινοῦμαί γε αὐτῷ ὅτι ἐστι

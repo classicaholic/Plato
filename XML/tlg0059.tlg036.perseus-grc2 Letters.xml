@@ -78,7 +78,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Byung-hwak Kim" when="2026-12-16">Corrected double breathing and stray opening mark in 359e3 (ʽἁ̓ντιλέγεται → ἀντιλέγεται).</change>
+      <change who="Byung-hwak Kim" when="2026-12-16">Corrected double breathing and stray opening mark in 359e3 (ʽἁ̓ντιλέγεται → ἀντιλέγεται).</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-10-16" who="Lisa Cerrato">EpiDoc and CTS conversion</change>
       <change when="1992-07-01" who="DAS">Tagged in conformance with Prose.e dtd.</change>
@@ -1463,12 +1463,13 @@
             <milestone unit="line" ed="Burnet" n="343d7"/>ἐνίοτε ὡς οὐχ ἡ ψυχὴ τοῦ γράψαντος ἢ λέξαντος
             <milestone unit="line" ed="Burnet" n="343d8"/>ἐλέγχεται, ἀλλʼ ἡ τῶν τεττάρων φύσις ἑκάστου, πεφυκυῖα <milestone unit="section" resp="Stephanus" n="343e"/>
             <milestone unit="line" ed="Burnet" n="343e1"/>φαύλως. ἡ δὲ διὰ πάντων αὐτῶν διαγωγή, ἄνω καὶ κάτω
-            <milestone unit="line" ed="Burnet" n="343e2"/>μεταβαίνουσα ἐφʼ ἕκαστον, μόγις ἐπιστήμην ἐνέτεκεν εὖ πεφυκότος εὖ πεφυκότι·</p>
+            <milestone unit="line" ed="Burnet" n="343e2"/>μεταβαίνουσα ἐφʼ ἕκαστον, μόγις ἐπιστήμην ἐνέτεκεν εὖ 
+            <milestone unit="line" ed="Burnet" n="343e3"/>πεφυκότος εὖ πεφυκότι·</p>
           </div>
 
           <div type="textpart" subtype="section" resp="perseus" n="344">
             <p>κακῶς δὲ ἂν φυῇ, ὡς ἡ τῶν πολλῶν
-            <milestone unit="line" ed="Burnet" n="343e3"/>ἕξις τῆς ψυχῆς εἴς τε τὸ μαθεῖν εἴς τε τὰ λεγόμενα ἤθη <milestone unit="page" resp="Stephanus" n="344"/> <milestone unit="section" resp="Stephanus" n="344a"/>
+            <milestone unit="line" ed="Burnet" n="343e4"/>ἕξις τῆς ψυχῆς εἴς τε τὸ μαθεῖν εἴς τε τὰ λεγόμενα ἤθη <milestone unit="page" resp="Stephanus" n="344"/> <milestone unit="section" resp="Stephanus" n="344a"/>
             <milestone unit="line" ed="Burnet" n="344a1"/>πέφυκεν, τὰ δὲ διέφθαρται, οὐδʼ ἂν ὁ Λυγκεὺς ἰδεῖν ποιήσειεν
             <milestone unit="line" ed="Burnet" n="344a2"/>τοὺς τοιούτους. ἑνὶ δὲ λόγῳ, τὸν μὴ συγγενῆ τοῦ
             <milestone unit="line" ed="Burnet" n="344a3"/>πράγματος οὔτʼ ἂν εὐμάθεια ποιήσειέν ποτε οὔτε μνήμη—

@@ -76,7 +76,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Byung-hwak Kim" when="2026-12-16">Removed stray 'γ' at the end of 7b1, 7e4, 9d6, 10b2, 10d2, 10e1, 14a3, 15a6, and 15b2.</change>
+      <change who="Byung-hwak Kim" when="2026-12-16">Removed stray 'γ' at the end of 7b1, 7e4, 9d6, 10b2, 10d2, 10e1, 14a3, 15a6, and 15b2.</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change who="Lisa Cerrato" when="2017-03-13">CTS and EpiDoc file conversion</change>
       <change who="DAS" when="1992-07-01">Tagged in conformance with Prose.e dtd.</change>
@@ -213,8 +213,8 @@
           <milestone unit="line" ed="Burnet" n="4a10"/>φόνου, ὦ Σώκρατες.</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="4a11"/>Ἡράκλεις. ἦ που, ὦ Εὐθύφρων, ἀγνοεῖται ὑπὸ τῶν
-          <milestone unit="line" ed="Burnet" n="4a12"/>πολλῶν ὅπῃ ποτὲ ὀρθῶς ἔχει· οὐ γὰρ οἶμαί γε τοῦ ἐπιτυχόντος <milestone n="4b" unit="section" resp="Stephanus"/><del>ὀρθῶς</del>
-          <milestone unit="line" ed="Burnet" n="4b1"/>αὐτὸ πρᾶξαι ἀλλὰ πόρρω που ἤδη σοφίας
+          <milestone unit="line" ed="Burnet" n="4a12"/>πολλῶν ὅπῃ ποτὲ ὀρθῶς ἔχει· οὐ γὰρ οἶμαί γε τοῦ ἐπιτυχόντος <milestone n="4b" unit="section" resp="Stephanus"/>
+          <milestone unit="line" ed="Burnet" n="4b1"/><del>ὀρθῶς</del> αὐτὸ πρᾶξαι ἀλλὰ πόρρω που ἤδη σοφίας
           <milestone unit="line" ed="Burnet" n="4b2"/>ἐλαύνοντος.</said></p>
           <p><said who="#Εὐθύφρων"><label>ΕΥΘ.</label>
           <milestone unit="line" ed="Burnet" n="4b3"/>πόρρω μέντοι νὴ Δία, ὦ Σώκρατες.</said></p>

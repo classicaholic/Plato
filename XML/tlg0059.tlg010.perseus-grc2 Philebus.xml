@@ -78,7 +78,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Byung-hwak Kim" when="2026-12-16">Inserted missing space in 18d7 (καὶΠρώταρχος → καὶ Πρώταρχος).</change>
+      <change who="Byung-hwak Kim" when="2026-12-16">Inserted missing space in 18d7 (καὶΠρώταρχος → καὶ Πρώταρχος).</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-04-18" who="Lisa Cerrato">EpiDoc and CTS conversion; speaker to said tags, quotes and language conversion</change>
       <change when="2014-05-01" who="Bridget Almas">Converted speaker to said and section milestones to divs.</change>
@@ -1341,8 +1341,8 @@
           <milestone unit="line" ed="Burnet" n="30d9"/>ἔστι γὰρ οὖν.</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="30d10"/>τῇ δέ γε ἐμῇ ζητήσει πεπορικὼς ἀπόκρισιν, ὅτι νοῦς <milestone unit="section" resp="Stephanus" n="30e"/>
-          <milestone unit="line" ed="Burnet" n="30e1"/>ἐστὶ γένους τῆς τοῦ πάντων αἰτίου λεχθέντος <del>τῶν τεττάρων, <del>ὧν</del> ἦν ἡμῖν ἓν τοῦτο</del>.
-          <milestone unit="line" ed="Burnet" n="30e2"/>ἔχεις γὰρ δήπου νῦν ἡμῶν
+          <milestone unit="line" ed="Burnet" n="30e1"/>ἐστὶ γένους τῆς τοῦ πάντων αἰτίου λεχθέντος <del>τῶν τεττάρων, 
+          <milestone unit="line" ed="Burnet" n="30e2"/><del>ὧν</del> ἦν ἡμῖν ἓν τοῦτο</del>. ἔχεις γὰρ δήπου νῦν ἡμῶν
           <milestone unit="line" ed="Burnet" n="30e3"/>ἤδη τὴν ἀπόκρισιν.</said></p>
           <p><said who="#Πρώταρχος"><label>ΠΡΩ.</label>
           <milestone unit="line" ed="Burnet" n="30e4"/>ἔχω καὶ μάλα ἱκανῶς· καίτοι με ἀποκρινάμενος
@@ -1506,8 +1506,8 @@
           <milestone unit="line" ed="Burnet" n="33a6"/>διαπεράνωμεν.</said></p>
           <p><said who="#Πρώταρχος"><label>ΠΡΩ.</label>
           <milestone unit="line" ed="Burnet" n="33a7"/>λέγε ποῖον.</said></p>
-          <p><said who="#Σωκράτης"><label>ΣΩ.</label> <del>τῷ</del>
-          <milestone unit="line" ed="Burnet" n="33a8"/>τὸν τοῦ φρονεῖν <del>ἑλομένῳ</del> βίον οἶσθʼ ὡς
+          <p><said who="#Σωκράτης"><label>ΣΩ.</label>
+          <milestone unit="line" ed="Burnet" n="33a8"/><del>τῷ</del> τὸν τοῦ φρονεῖν <del>ἑλομένῳ</del> βίον οἶσθʼ ὡς
           <milestone unit="line" ed="Burnet" n="33a9"/>τοῦτον τὸν τρόπον οὐδὲν ἀποκωλύει ζῆν.</said></p>
           <p><said who="#Πρώταρχος"><milestone unit="section" resp="Stephanus" n="33b"/><label>ΠΡΩ.</label>
           <milestone unit="line" ed="Burnet" n="33b1"/>τὸν τοῦ μὴ χαίρειν μηδὲ λυπεῖσθαι λέγεις;</said></p>
@@ -2629,8 +2629,8 @@
           <milestone unit="line" ed="Burnet" n="46e2"/>καὶ εἰς τοὐναντίον πυρίαις μεταβάλλοντες ἐνίοτε ἀμηχάνους
           <milestone unit="line" ed="Burnet" n="46e3"/>ἡδονάς, τοτὲ δὲ τοὐναντίον τοῖς ἐντὸς πρὸς τὰ τῶν ἔξω, λύπας
           <milestone unit="line" ed="Burnet" n="46e4"/>ἡδοναῖς συγκερασθείσας, εἰς ὁπότερʼ ἂν ῥέψῃ, παρέσχοντο
-          <milestone unit="line" ed="Burnet" n="46e5"/>τῷ τὰ συγκεκριμένα βίᾳ διαχεῖν ἢ τὰ διακεκριμένα συγχεῖν <milestone unit="page" resp="Stephanus" n="47"/><milestone unit="section" resp="Stephanus" n="47a"/>—<del>καὶ</del>
-          <milestone unit="line" ed="Burnet" n="47a1"/>ὁμοῦ λύπας ἡδοναῖς παρατιθέναι.</said></p>
+          <milestone unit="line" ed="Burnet" n="46e5"/>τῷ τὰ συγκεκριμένα βίᾳ διαχεῖν ἢ τὰ διακεκριμένα συγχεῖν <milestone unit="page" resp="Stephanus" n="47"/><milestone unit="section" resp="Stephanus" n="47a"/>
+          <milestone unit="line" ed="Burnet" n="47a1"/>—<del>καὶ</del> ὁμοῦ λύπας ἡδοναῖς παρατιθέναι.</said></p>
         </div>
 
         <div type="textpart" subtype="section" resp="perseus" n="47">
@@ -3006,8 +3006,8 @@
           <milestone unit="line" ed="Burnet" n="52c4"/>ἀμετρίαν, ταῖς δὲ μὴ τοὐναντίον ἐμμετρίαν· καὶ <add>τὰς</add> τὸ
           <milestone unit="line" ed="Burnet" n="52c5"/>μέγα καὶ τὸ σφοδρὸν αὖ <add>δεχομένας</add>, καὶ πολλάκις καὶ
           <milestone unit="line" ed="Burnet" n="52c6"/>ὀλιγάκις γιγνομένας τοιαύτας, τῆς τοῦ ἀπείρου γε ἐκείνου
-          <milestone unit="line" ed="Burnet" n="52c7"/>καὶ ἧττον καὶ μᾶλλον διά τε σώματος καὶ ψυχῆς φερομένου <milestone unit="section" resp="Stephanus" n="52d"/> <del>προς</del>
-          <milestone unit="line" ed="Burnet" n="52d1"/>θῶμεν αὐτὰς εἶναι γένους, τὰς δὲ μὴ τῶν ἐμμέτρων.</said></p>
+          <milestone unit="line" ed="Burnet" n="52c7"/>καὶ ἧττον καὶ μᾶλλον διά τε σώματος καὶ ψυχῆς φερομένου <milestone unit="section" resp="Stephanus" n="52d"/> 
+          <milestone unit="line" ed="Burnet" n="52d1"/><del>προς</del>θῶμεν αὐτὰς εἶναι γένους, τὰς δὲ μὴ τῶν ἐμμέτρων.</said></p>
           <p><said who="#Πρώταρχος"><label>ΠΡΩ.</label>
           <milestone unit="line" ed="Burnet" n="52d2"/>ὀρθότατα λέγεις, ὦ Σώκρατες.</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>

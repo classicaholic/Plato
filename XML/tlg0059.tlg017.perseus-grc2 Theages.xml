@@ -80,7 +80,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
+      <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-05-17" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
       <change when="1992-07-01" who="WPM">Tagged in conformance with Prose.e dtd.</change>
@@ -608,14 +608,15 @@
           <milestone unit="line" ed="Burnet" n="128e1"/>γενόμενον, τὸν Γλαύκωνος· οὗτός ποτε ἐτύγχανε ἐμοὶ ἀνακοινούμενος
           <milestone unit="line" ed="Burnet" n="128e2"/>μέλλων ἀσκήσειν στάδιον εἰς Νεμέαν, καὶ εὐθὺς
           <milestone unit="line" ed="Burnet" n="128e3"/>αὐτοῦ ἀρχομένου λέγειν ὅτι μέλλοι ἀσκεῖν ἐγένετο ἡ φωνή,
-          <milestone unit="line" ed="Burnet" n="128e4"/>καὶ ἐγὼ διεκώλυόν τε αὐτὸν καὶ εἶπον ὅτι <q>λέγοντός σου μεταξὺ γέγονέ μοι ἡ φωνὴ ἡ τοῦ δαιμονίου· ἀλλὰ μὴ ἄσκει.</q> <q>
-          <milestone unit="line" ed="Burnet" n="128e5"/>ἴσως,</q> ἔφη, <q>σημαίνει σοι ὅτι οὐ νικήσω· ἐγὼ δὲ κἂν
-          <milestone unit="line" ed="Burnet" n="128e6"/>μὴ μέλλω νικᾶν, γυμνασάμενός γε τοῦτον τὸν χρόνον ὠφεληθήσομαι.</q></said></p>
+          <milestone unit="line" ed="Burnet" n="128e4"/>καὶ ἐγὼ διεκώλυόν τε αὐτὸν καὶ εἶπον ὅτι <q>λέγοντός σου 
+          <milestone unit="line" ed="Burnet" n="128e5"/>μεταξὺ γέγονέ μοι ἡ φωνὴ ἡ τοῦ δαιμονίου· ἀλλὰ μὴ ἄσκει.</q> <q>
+          <milestone unit="line" ed="Burnet" n="128e6"/>ἴσως,</q> ἔφη, <q>σημαίνει σοι ὅτι οὐ νικήσω· ἐγὼ δὲ κἂν
+          <milestone unit="line" ed="Burnet" n="128e7"/>μὴ μέλλω νικᾶν, γυμνασάμενός γε τοῦτον τὸν χρόνον ὠφεληθήσομαι.</q></said></p>
         </div>
 
         <div type="textpart" subtype="section" resp="perseus" n="129">
           <p><said who="#Σωκράτης" rend="merge"><label>ΣΩ.</label>
-          <milestone unit="line" ed="Burnet" n="128e7"/>ταῦτα εἰπὼν ἤσκει· ἄξιον οὖν πυθέσθαι αὐτοῦ <milestone n="129" unit="page"/><milestone unit="section" resp="Stephanus" n="129a"/>
+          <milestone unit="line" ed="Burnet" n="128e8"/>ταῦτα εἰπὼν ἤσκει· ἄξιον οὖν πυθέσθαι αὐτοῦ <milestone n="129" unit="page"/><milestone unit="section" resp="Stephanus" n="129a"/>
           <milestone unit="line" ed="Burnet" n="129a1"/>ἃ αὐτῷ συνέβη ἀπὸ ταύτης τῆς ἀσκήσεως. εἰ δὲ βούλεσθε,
           <milestone unit="line" ed="Burnet" n="129a2"/>τὸν Τιμάρχου ἀδελφὸν Κλειτόμαχον ἔρεσθε τί εἶπεν αὐτῷ
           <milestone unit="line" ed="Burnet" n="129a3"/>Τίμαρχος ἡνίκα ἀποθανούμενος ᾔει <sic>εὐθὺ τοῦ δαιμονίου</sic>,
@@ -635,13 +636,14 @@
           <milestone unit="line" ed="Burnet" n="129b6"/>δὲ ὀλίγον ὕστερον, ἐὰν τύχω.</q> καί μοι ἐγένετο ἡ φωνή,
           <milestone unit="line" ed="Burnet" n="129b7"/>καὶ εἶπον πρὸς αὐτόν, <q>μηδαμῶς,</q> ἔφην, <q>ἀναστῇς· γέγονε
           <milestone unit="line" ed="Burnet" n="129b8"/>γάρ μοι τὸ εἰωθὸς σημεῖον τὸ δαιμόνιον.</q> καὶ ὃς ἐπέσχε. <milestone unit="section" resp="Stephanus" n="129c"/>
-          <milestone unit="line" ed="Burnet" n="129c1"/>καὶ διαλιπὼν χρόνον αὖθις ὡρμᾶτο ἰέναι, καὶ ἔφη· <q>εἶμι δή, Σώκρατες.</q> αὖθις ἐγένετο ἡ φωνή· αὖθις οὖν αὐτὸν
-          <milestone unit="line" ed="Burnet" n="129c2"/>ἠνάγκασα ἐπισχεῖν. τὸ τρίτον, βουλόμενός με λαθεῖν,
-          <milestone unit="line" ed="Burnet" n="129c3"/>ἀνέστη οὐκέτι εἰπών μοι οὐδὲν ἀλλὰ λαθών, ἐπιτηρήσας
-          <milestone unit="line" ed="Burnet" n="129c4"/>ἄλλοσε τὸν νοῦν ἔχοντα· καὶ οὕτως ᾤχετο ἀπιὼν καὶ διεπράξατο
-          <milestone unit="line" ed="Burnet" n="129c5"/>ἐξ ὧν ᾔει ἀποθανούμενος. ὅθεν δὴ τοῦτο εἶπεν
-          <milestone unit="line" ed="Burnet" n="129c6"/>πρὸς τὸν ἀδελφὸν ὅπερ νῦν ὑμῖν ἐγώ, ὅτι ἴοι ἀποθανούμενος
-          <milestone unit="line" ed="Burnet" n="129c7"/>διὰ τὸ ἐμοὶ ἀπιστῆσαι. ἔτι τοίνυν περὶ τῶν ἐν Σικελίᾳ <milestone unit="section" resp="Stephanus" n="129d"/>
+          <milestone unit="line" ed="Burnet" n="129c1"/>καὶ διαλιπὼν χρόνον αὖθις ὡρμᾶτο ἰέναι, καὶ ἔφη· <q>εἶμι 
+          <milestone unit="line" ed="Burnet" n="129c2"/>δή, Σώκρατες.</q> αὖθις ἐγένετο ἡ φωνή· αὖθις οὖν αὐτὸν
+          <milestone unit="line" ed="Burnet" n="129c3"/>ἠνάγκασα ἐπισχεῖν. τὸ τρίτον, βουλόμενός με λαθεῖν,
+          <milestone unit="line" ed="Burnet" n="129c4"/>ἀνέστη οὐκέτι εἰπών μοι οὐδὲν ἀλλὰ λαθών, ἐπιτηρήσας
+          <milestone unit="line" ed="Burnet" n="129c5"/>ἄλλοσε τὸν νοῦν ἔχοντα· καὶ οὕτως ᾤχετο ἀπιὼν καὶ διεπράξατο
+          <milestone unit="line" ed="Burnet" n="129c6"/>ἐξ ὧν ᾔει ἀποθανούμενος. ὅθεν δὴ τοῦτο εἶπεν
+          <milestone unit="line" ed="Burnet" n="129c7"/>πρὸς τὸν ἀδελφὸν ὅπερ νῦν ὑμῖν ἐγώ, ὅτι ἴοι ἀποθανούμενος
+          <milestone unit="line" ed="Burnet" n="129c8"/>διὰ τὸ ἐμοὶ ἀπιστῆσαι. ἔτι τοίνυν περὶ τῶν ἐν Σικελίᾳ <milestone unit="section" resp="Stephanus" n="129d"/>
           <milestone unit="line" ed="Burnet" n="129d1"/>πολλῶν ἀκούσεσθον ἃ ἐγὼ ἔλεγον περὶ τῆς διαφθορᾶς τοῦ
           <milestone unit="line" ed="Burnet" n="129d2"/>στρατοπέδου. καὶ τὰ μὲν παρεληλυθότα τῶν εἰδότων ἔστιν
           <milestone unit="line" ed="Burnet" n="129d3"/>ἀκοῦσαι· πεῖραν δʼ ἔξεστι νυνὶ λαβεῖν τοῦ σημείου εἰ ἄρα

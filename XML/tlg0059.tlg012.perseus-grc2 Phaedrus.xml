@@ -75,7 +75,7 @@
     </profileDesc>
     <revisionDesc>
       <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
-            <change who="Byung-hwak Kim" when="2026-12-16">Corrected ᾁ → ᾄ in 258e7, 259c1, and 259c4.</change>
+      <change who="Byung-hwak Kim" when="2026-12-16">Corrected ᾁ → ᾄ in 258e7, 259c1, and 259c4.</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-04-18" who="Lisa Cerrato">EpiDoc and CTS conversion; speaker to said tags, quotes and language conversion</change>
       <change when="2014-05-01" who="Bridget Almas">Converted speaker to said and section milestones to divs.</change>
@@ -2001,8 +2001,8 @@
           <p><said who="#Φαῖδρος"><label>ΦΑΙ.</label>
           <milestone unit="line" ed="Burnet" n="266d5"/>καὶ μάλα που συχνά, ὦ Σώκρατες, τά γʼ ἐν τοῖς
           <milestone unit="line" ed="Burnet" n="266d6"/>βιβλίοις τοῖς περὶ λόγων τέχνης γεγραμμένοις.</said></p>
-          <p><said who="#Σωκράτης"><label>ΣΩ.</label> <del>καὶ</del>
-          <milestone unit="line" ed="Burnet" n="266d7"/>καλῶς γε ὑπέμνησας. <term>προοίμιον</term> μὲν οἶμαι
+          <p><said who="#Σωκράτης"><label>ΣΩ.</label>
+          <milestone unit="line" ed="Burnet" n="266d7"/><del>καὶ</del> καλῶς γε ὑπέμνησας. <term>προοίμιον</term> μὲν οἶμαι
           <milestone unit="line" ed="Burnet" n="266d8"/>πρῶτον ὡς δεῖ τοῦ λόγου λέγεσθαι ἐν ἀρχῇ· ταῦτα λέγεις —
           <milestone unit="line" ed="Burnet" n="266d9"/>ἦ γάρ; —τὰ κομψὰ τῆς τέχνης;</said></p>
           <p><said who="#Φαῖδρος"><milestone unit="section" resp="Stephanus" n="266e"/><label>ΦΑΙ.</label>
