@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader xml:lang="eng">
     <fileDesc>
@@ -88,7 +88,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
+      <change who="Byung-hwak Kim" when="2026-12-18">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-06-13" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
@@ -132,12 +132,12 @@
           <milestone unit="line" ed="Burnet" n="271c7"/>παγκρατιασταί. τούτω γάρ ἐστον κομιδῇ παμμάχω. οὐ κατὰ
           <milestone unit="line" ed="Burnet" n="271c8"/>τὼ Ἀκαρνᾶνε ἐγενέσθην τὼ παγκρατιαστὰ ἀδελφώ· ἐκείνω <milestone unit="section" resp="Stephanus" n="271d"/>
           <milestone unit="line" ed="Burnet" n="271d1"/>μὲν γὰρ τῷ σώματι μόνον οἵω τε μάχεσθαι, τούτω δὲ πρῶτον
-          <milestone unit="line" ed="Burnet" n="271d2"/>μὲν τῷ σώματι δεινοτάτω ἐστὸν <del>καὶ μάχῃ, ᾗ πάντων ἔστι κρατεῖν</del></said></p>
+          <milestone unit="line" ed="Burnet" n="271d2"/>μὲν τῷ σώματι δεινοτάτω ἐστὸν <del>καὶ μάχῃ, ᾗ πάντων ἔστι
+          <milestone unit="line" ed="Burnet" n="271d3"/>κρατεῖν</del></said></p>
         </div>
 
         <div type="textpart" subtype="section" resp="perseus" n="272">
-          <p><said who="#Σωκράτης" rend="merge"><label>ΣΩ.</label> —
-          <milestone unit="line" ed="Burnet" n="271d3"/>ἐν ὅπλοις γὰρ αὐτώ τε σοφὼ πάνυ μάχεσθαι καὶ <milestone n="272" unit="page"/> <milestone unit="section" resp="Stephanus" n="272a"/>
+          <p><said who="#Σωκράτης" rend="merge"><label>ΣΩ.</label> — ἐν ὅπλοις γὰρ αὐτώ τε σοφὼ πάνυ μάχεσθαι καὶ <milestone n="272" unit="page"/> <milestone unit="section" resp="Stephanus" n="272a"/>
           <milestone unit="line" ed="Burnet" n="272a1"/>ἄλλον, ὃς ἂν διδῷ μισθόν, οἵω τε ποιῆσαι—ἔπειτα τὴν ἐν
           <milestone unit="line" ed="Burnet" n="272a2"/>τοῖς δικαστηρίοις μάχην κρατίστω καὶ ἀγωνίσασθαι καὶ
           <milestone unit="line" ed="Burnet" n="272a3"/>ἄλλον διδάξαι λέγειν τε καὶ συγγράφεσθαι λόγους οἵους
@@ -185,8 +185,8 @@
 
         <div type="textpart" subtype="section" resp="perseus" n="273">
           <p><said who="#Σωκράτης" rend="merge"><label>ΣΩ.</label> πάλιν οὖν ἐκαθεζόμην, καὶ ὀλίγῳ <milestone n="273" unit="page"/> <milestone unit="section" resp="Stephanus" n="273a"/>
-          <milestone unit="line" ed="Burnet" n="273a1"/>ὕστερον εἰσέρχεσθον τούτω—ὅ τʼ Εὐθύδημος καὶ ὁ Διονυσόδωρος—καὶ
-          <milestone unit="line" ed="Burnet" n="273a2"/>ἄλλοι μαθηταὶ ἅμα αὖ πολλοὶ ἐμοὶ δοκεῖν·
+          <milestone unit="line" ed="Burnet" n="273a1"/>ὕστερον εἰσέρχεσθον τούτω—ὅ τʼ Εὐθύδημος καὶ ὁ Διονυσόδωρος
+          <milestone unit="line" ed="Burnet" n="273a2"/>—καὶ ἄλλοι μαθηταὶ ἅμα αὖ πολλοὶ ἐμοὶ δοκεῖν·
           <milestone unit="line" ed="Burnet" n="273a3"/>εἰσελθόντε δὲ περιπατείτην ἐν τῷ καταστέγῳ δρόμῳ. καὶ
           <milestone unit="line" ed="Burnet" n="273a4"/>οὔπω τούτω δύʼ ἢ τρεῖς δρόμους περιεληλυθότε ἤστην,
           <milestone unit="line" ed="Burnet" n="273a5"/>καὶ εἰσέρχεται Κλεινίας, ὃν σὺ φῂς πολὺ ἐπιδεδωκέναι,
@@ -237,10 +237,9 @@
           <milestone unit="line" ed="Burnet" n="274a5"/>ἀλλʼ εὖ ἴσθι, ὦ Σώκρατες,</said> <del>ἔφατον,</del> <said who="#Εὐθύδημος #Διονυσόδωρος" direct="false">τοῦτο οὕτως ἔχον.</said> <milestone unit="para" ed="P"/>
           <milestone unit="line" ed="Burnet" n="274a6"/>μακαρίζω ἄρʼ ὑμᾶς ἔγωγε τοῦ κτήματος πολὺ μᾶλλον ἢ
           <milestone unit="line" ed="Burnet" n="274a7"/>μέγαν βασιλέα τῆς ἀρχῆς· τοσόνδε δέ μοι εἴπετον, εἰ ἐν νῷ
-          <milestone unit="line" ed="Burnet" n="274a8"/>ἔχετον ἐπιδεικνύναι ταύτην
-          <milestone unit="line" ed="Burnet" n="274a9"/>τὴν σοφίαν, ἢ πῶς σφῷν
-          <milestone unit="line" ed="Burnet" n="274a10"/>βεβούλευται. <milestone unit="para" ed="P"/> <said who="#Εὐθύδημος #Διονυσόδωρος" direct="false">
-          <milestone unit="line" ed="Burnet" n="274a11"/>ἐπʼ αὐτό γε τοῦτο πάρεσμεν, ὦ Σώκρατες, ὡς ἐπιδείξοντε <milestone unit="section" resp="Stephanus" n="274b"/>
+          <milestone unit="line" ed="Burnet" n="274a8"/>ἔχετον ἐπιδεικνύναι ταύτην τὴν σοφίαν, ἢ πῶς σφῷν
+          <milestone unit="line" ed="Burnet" n="274a9"/>βεβούλευται. <milestone unit="para" ed="P"/> <said who="#Εὐθύδημος #Διονυσόδωρος" direct="false">
+          <milestone unit="line" ed="Burnet" n="274a10"/>ἐπʼ αὐτό γε τοῦτο πάρεσμεν, ὦ Σώκρατες, ὡς ἐπιδείξοντε <milestone unit="section" resp="Stephanus" n="274b"/>
           <milestone unit="line" ed="Burnet" n="274b1"/>καὶ διδάξοντε, ἐάν τις ἐθέλῃ μανθάνειν.</said> <milestone unit="para" ed="P"/>
           <milestone unit="line" ed="Burnet" n="274b2"/>ἀλλʼ ὅτι μὲν ἐθελήσουσιν ἅπαντες οἱ μὴ ἔχοντες, ἐγὼ
           <milestone unit="line" ed="Burnet" n="274b3"/>ὑμῖν ἐγγυῶμαι, πρῶτος μὲν ἐγώ, ἔπειτα δὲ Κλεινίας οὑτοσί,
@@ -369,10 +368,9 @@
           <milestone unit="line" ed="Burnet" n="277a3"/>ὡμολόγει.—<said who="#Εὐθύδημος" direct="false">ὅταν οὖν τις ἀποστοματίζῃ ὁτιοῦν, οὐ γράμματα
           <milestone unit="line" ed="Burnet" n="277a4"/>ἀποστοματίζει;</said>—ὡμολόγει.—<said who="#Εὐθύδημος" direct="false">οὐκοῦν ὧν τι σὺ ἐπίστασαι,</said>
           <milestone unit="line" ed="Burnet" n="277a5"/>ἔφη, <said who="#Εὐθύδημος" direct="false">ἀποστοματίζει, εἴπερ πάντα ἐπίστασαι;</said>—καὶ τοῦτο
-          <milestone unit="line" ed="Burnet" n="277a6"/>ὡμολόγει.—<said who="#Εὐθύδημος" direct="false">
-          <milestone unit="line" ed="Burnet" n="277a7"/>τί οὖν;</said> ἦ δʼ ὅς, <said who="#Εὐθύδημος" direct="false">ἆρα σὺ <add>οὐ</add> μανθάνεις ἅττʼ ἂν
-          <milestone unit="line" ed="Burnet" n="277a8"/>ἀποστοματίζῃ τις, ὁ δὲ μὴ ἐπιστάμενος γράμματα μανθάνει;</said>—<said who="#Κλεινίας" direct="false">
-          <milestone unit="line" ed="Burnet" n="277a9"/>οὔκ, ἀλλʼ,</said> ἦ δʼ ὅς, <said who="#Κλεινίας" direct="false">μανθάνω.</said>—<said who="#Εὐθύδημος" direct="false">οὐκοῦν ἃ ἐπίστασαι, ἦ δʼ <milestone unit="section" resp="Stephanus" n="277b"/>
+          <milestone unit="line" ed="Burnet" n="277a6"/>ὡμολόγει.—<said who="#Εὐθύδημος" direct="false">τί οὖν;</said> ἦ δʼ ὅς, <said who="#Εὐθύδημος" direct="false">ἆρα σὺ <add>οὐ</add> μανθάνεις ἅττʼ ἂν
+          <milestone unit="line" ed="Burnet" n="277a7"/>ἀποστοματίζῃ τις, ὁ δὲ μὴ ἐπιστάμενος γράμματα μανθάνει;</said>—<said who="#Κλεινίας" direct="false">
+          <milestone unit="line" ed="Burnet" n="277a8"/>οὔκ, ἀλλʼ,</said> ἦ δʼ ὅς, <said who="#Κλεινίας" direct="false">μανθάνω.</said>—<said who="#Εὐθύδημος" direct="false">οὐκοῦν ἃ ἐπίστασαι, ἦ δʼ <milestone unit="section" resp="Stephanus" n="277b"/>
           <milestone unit="line" ed="Burnet" n="277b1"/>ὅς, μανθάνεις, εἴπερ γε ἅπαντα τὰ γράμματα ἐπίστασαι.</said>—
           <milestone unit="line" ed="Burnet" n="277b2"/>ὡμολόγησεν.—<said who="#Εὐθύδημος" direct="false">οὐκ ἄρα ὀρθῶς ἀπεκρίνω,</said> ἔφη. <milestone unit="para" ed="P"/>
           <milestone unit="line" ed="Burnet" n="277b3"/>καὶ οὔπω σφόδρα τι ταῦτα εἴρητο τῷ Εὐθυδήμῳ, καὶ ὁ
@@ -415,9 +413,8 @@
           <milestone unit="line" ed="Burnet" n="278a4"/>ἢ λεγόμενον—μᾶλλον μὲν αὐτὸ συνιέναι καλοῦσιν ἢ μανθάνειν,
           <milestone unit="line" ed="Burnet" n="278a5"/>ἔστι δʼ ὅτε καὶ μανθάνειν—σὲ δὲ τοῦτο, ὡς οὗτοι
           <milestone unit="line" ed="Burnet" n="278a6"/>ἐνδείκνυνται, διαλέληθεν, ταὐτὸν ὄνομα ἐπʼ ἀνθρώποις ἐναντίως
-          <milestone unit="line" ed="Burnet" n="278a7"/>ἔχουσιν
-          <milestone unit="line" ed="Burnet" n="278a8"/>κείμενον, τῷ τε εἰδότι καὶ ἐπὶ τῷ μή· παραπλήσιον
-          <milestone unit="line" ed="Burnet" n="278a9"/>δὲ τούτῳ καὶ τὸ ἐν τῷ δευτέρῳ ἐρωτήματι, ἐν ᾧ <milestone unit="section" resp="Stephanus" n="278b"/>
+          <milestone unit="line" ed="Burnet" n="278a7"/>ἔχουσιν κείμενον, τῷ τε εἰδότι καὶ ἐπὶ τῷ μή· παραπλήσιον
+          <milestone unit="line" ed="Burnet" n="278a8"/>δὲ τούτῳ καὶ τὸ ἐν τῷ δευτέρῳ ἐρωτήματι, ἐν ᾧ <milestone unit="section" resp="Stephanus" n="278b"/>
           <milestone unit="line" ed="Burnet" n="278b1"/>ἠρώτων σε πότερα μανθάνουσιν οἱ ἄνθρωποι ἃ ἐπίστανται
           <milestone unit="line" ed="Burnet" n="278b2"/>ἢ ἃ μή. ταῦτα δὴ τῶν μαθημάτων παιδιά ἐστιν—διὸ καί
           <milestone unit="line" ed="Burnet" n="278b3"/>φημι ἐγώ σοι τούτους προσπαίζειν—παιδιὰν δὲ λέγω διὰ
@@ -458,8 +455,8 @@
           <milestone unit="line" ed="Burnet" n="279a6"/>χαλεπὸν οὐδὲ σεμνοῦ ἀνδρὸς πάνυ τι οὐδὲ τοῦτο ἔοικεν εἶναι
           <milestone unit="line" ed="Burnet" n="279a7"/>εὐπορεῖν; πᾶς γὰρ ἂν ἡμῖν εἴποι ὅτι τὸ πλουτεῖν ἀγαθόν·
           <milestone unit="line" ed="Burnet" n="279a8"/>ἦ γάρ;—<said who="#Κλεινίας" direct="false">πάνυ γʼ,</said> ἔφη.—οὐκοῦν καὶ τὸ ὑγιαίνειν καὶ τὸ <milestone unit="section" resp="Stephanus" n="279b"/>
-          <milestone unit="line" ed="Burnet" n="279b1"/>καλὸν εἶναι καὶ τἆλλα κατὰ τὸ σῶμα ἱκανῶς παρεσκευάσθαι;—συνεδόκει.—
-          <milestone unit="line" ed="Burnet" n="279b2"/>ἀλλὰ μὴν εὐγένειαί γε καὶ δυνάμεις καὶ
+          <milestone unit="line" ed="Burnet" n="279b1"/>καλὸν εἶναι καὶ τἆλλα κατὰ τὸ σῶμα ἱκανῶς παρεσκευάσθαι;
+          <milestone unit="line" ed="Burnet" n="279b2"/>—συνεδόκει.—ἀλλὰ μὴν εὐγένειαί γε καὶ δυνάμεις καὶ
           <milestone unit="line" ed="Burnet" n="279b3"/>τιμαὶ ἐν τῇ ἑαυτοῦ δῆλά ἐστιν ἀγαθὰ ὄντα.—ὡμολόγει.—
           <milestone unit="line" ed="Burnet" n="279b4"/>τί οὖν, ἔφην, ἔτι ἡμῖν λείπεται τῶν ἀγαθῶν; τί ἄρα ἐστὶν
           <milestone unit="line" ed="Burnet" n="279b5"/>τὸ σώφρονά τε εἶναι καὶ δίκαιον καὶ ἀνδρεῖον; πότερον
@@ -1375,8 +1372,8 @@
           <milestone unit="line" ed="Burnet" n="298a5"/>μέντοι μοι δοκῶ.—<said who="#Διονυσόδωρος" direct="false">οὐκοῦν ἕτερος εἶ,</said> ἔφη, <said who="#Διονυσόδωρος" direct="false">τοῦ λίθου;</said>—
           <milestone unit="line" ed="Burnet" n="298a6"/>ἕτερος μέντοι.—<said who="#Διονυσόδωρος" direct="false">ἄλλο τι οὖν ἕτερος,</said> ἦ δʼ ὅς, <said who="#Διονυσόδωρος" direct="false">ὢν λίθου οὐ
           <milestone unit="line" ed="Burnet" n="298a7"/>λίθος εἶ; καὶ ἕτερος ὢν χρυσοῦ οὐ χρυσὸς εἶ;</said>—ἔστι ταῦτα.—<said who="#Διονυσόδωρος" direct="false">
-          <milestone unit="line" ed="Burnet" n="298a8"/>οὔκουν καὶ ὁ Χαιρέδημος,</said> ἔφη, <said who="#Διονυσόδωρος" direct="false">ἕτερος ὢν πατρὸς <del>οὐκ ἂν</del>
-          <milestone unit="line" ed="Burnet" n="298a9"/>πατήρ ἐστιν.</said>—ἔοικεν, ἦν δʼ ἐγώ, οὐ πατὴρ εἶναι. <milestone unit="section" resp="Stephanus" n="298b"/> <milestone unit="para" ed="P"/> <said who="#Εὐθύδημος" direct="false">
+          <milestone unit="line" ed="Burnet" n="298a8"/>οὔκουν καὶ ὁ Χαιρέδημος,</said> ἔφη, <said who="#Διονυσόδωρος" direct="false">ἕτερος ὢν πατρὸς <del>οὐκ
+          <milestone unit="line" ed="Burnet" n="298a9"/>ἂν</del> πατήρ ἐστιν.</said>—ἔοικεν, ἦν δʼ ἐγώ, οὐ πατὴρ εἶναι. <milestone unit="section" resp="Stephanus" n="298b"/> <milestone unit="para" ed="P"/> <said who="#Εὐθύδημος" direct="false">
           <milestone unit="line" ed="Burnet" n="298b1"/>εἰ γὰρ δήπου,</said> ἔφη, <said who="#Εὐθύδημος" direct="false">πατήρ ἐστιν ὁ Χαιρέδημος,</said> ὑπολαβὼν
           <milestone unit="line" ed="Burnet" n="298b2"/>ὁ Εὐθύδημος, <said who="#Εὐθύδημος" direct="false">πάλιν αὖ ὁ Σωφρονίσκος ἕτερος ὢν πατρὸς
           <milestone unit="line" ed="Burnet" n="298b3"/>οὐ πατήρ ἐστιν, ὥστε σύ, ὦ Σώκρατες, ἀπάτωρ εἶ.</said> <milestone unit="para" ed="P"/>
@@ -1386,8 +1383,8 @@
           <milestone unit="line" ed="Burnet" n="298b7"/>αὐτός;</said>—<said who="#Εὐθύδημος" direct="false">ὁ αὐτὸς μέντοι.</said>—<said who="#Κτήσιππος" direct="false">οὐκ ἂν συμβουλοίμην. ἀλλὰ <milestone unit="section" resp="Stephanus" n="298c"/>
           <milestone unit="line" ed="Burnet" n="298c1"/>πότερον, ὦ Εὐθύδημε, ἐμὸς μόνον ἐστὶ πατὴρ ἢ καὶ τῶν
           <milestone unit="line" ed="Burnet" n="298c2"/>ἄλλων ἀνθρώπων;</said>—<said who="#Εὐθύδημος" direct="false">καὶ τῶν ἄλλων,</said> ἔφη· <said who="#Εὐθύδημος" direct="false">ἢ οἴει τὸν αὐτὸν
-          <milestone unit="line" ed="Burnet" n="298c3"/>πατέρα ὄντα οὐ πατέρα εἶναι;</said>—<said who="#Κτήσιππος" direct="false">ὤιμην δῆτα,</said> ἔφη ὁ Κτήσιππος.—<said who="#Εὐθύδημος" direct="false">τί
-          <milestone unit="line" ed="Burnet" n="298c4"/>δέ;</said> ἦ δʼ ὅς· <said who="#Εὐθύδημος" direct="false">χρυσὸν ὄντα μὴ χρυσὸν εἶναι;
+          <milestone unit="line" ed="Burnet" n="298c3"/>πατέρα ὄντα οὐ πατέρα εἶναι;</said>—<said who="#Κτήσιππος" direct="false">ὤιμην δῆτα,</said> ἔφη ὁ Κτήσιππος.
+          <milestone unit="line" ed="Burnet" n="298c4"/>—<said who="#Εὐθύδημος" direct="false">τί δέ;</said> ἦ δʼ ὅς· <said who="#Εὐθύδημος" direct="false">χρυσὸν ὄντα μὴ χρυσὸν εἶναι;
           <milestone unit="line" ed="Burnet" n="298c5"/>ἢ ἄνθρωπον ὄντα μὴ ἄνθρωπον;</said>—<said who="#Κτήσιππος" direct="false">μὴ γάρ,</said> ἔφη ὁ Κτήσιππος, <said who="#Κτήσιππος" direct="false">
           <milestone unit="line" ed="Burnet" n="298c6"/>ὦ Εὐθύδημε, τὸ λεγόμενον, οὐ λίνον λίνῳ συνάπτεις·
           <milestone unit="line" ed="Burnet" n="298c7"/>δεινὸν γὰρ λέγεις πρᾶγμα εἰ ὁ σὸς πατὴρ πάντων ἐστὶν

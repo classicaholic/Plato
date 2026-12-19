@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader xml:lang="eng">
     <fileDesc>
@@ -73,7 +73,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
+      <change who="Byung-hwak Kim" when="2026-12-18">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-05-17" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
@@ -351,8 +351,8 @@
           <p><milestone unit="para" ed="P"/>
           <milestone unit="line" ed="Burnet" n="136c7"/>φέρε δὴ σύ, ἦν δʼ ἐγώ, εἰ τύχοις ἢ αὐτὸς ἀσθενήσας ἢ
           <milestone unit="line" ed="Burnet" n="136c8"/>τῶν φίλων τις τῶν σῶν περὶ ὧν σὺ σπουδὴν μεγάλην ἔχεις,
-          <milestone unit="line" ed="Burnet" n="136c9"/>πότερον ὑγείαν βουλόμενος κτήσασθαι τὸν ὕπακρον ἐκεῖνον <del>τὸν φιλόσοφον</del>
-          <milestone unit="line" ed="Burnet" n="136c10"/>εἰσάγοις ἂν εἰς τὴν οἰκίαν ἢ τὸν ἰατρὸν
+          <milestone unit="line" ed="Burnet" n="136c9"/>πότερον ὑγείαν βουλόμενος κτήσασθαι τὸν ὕπακρον ἐκεῖνον
+          <milestone unit="line" ed="Burnet" n="136c10"/><del>τὸν φιλόσοφον</del> εἰσάγοις ἂν εἰς τὴν οἰκίαν ἢ τὸν ἰατρὸν
           <milestone unit="line" ed="Burnet" n="136c11"/>λάβοις;</p>
           <p><milestone unit="section" resp="Stephanus" n="136d"/><milestone unit="para" ed="P"/>
           <milestone unit="line" ed="Burnet" n="136d1"/>ἀμφοτέρους ἔγωγʼ ἄν, ἔφη.</p>

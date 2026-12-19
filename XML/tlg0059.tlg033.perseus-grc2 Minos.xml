@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader xml:lang="eng">
     <fileDesc>
@@ -76,7 +76,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
+      <change who="Byung-hwak Kim" when="2026-12-18">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-08-23" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
@@ -89,16 +89,15 @@
       <div n="urn:cts:greekLit:tlg0059.tlg033.perseus-grc2" type="edition" xml:lang="grc">
         <div type="textpart" subtype="section" resp="perseus" n="313">
           <p><said who="#Σωκράτης"><milestone n="313" unit="page"/><milestone unit="section" resp="Stephanus" n="313a"/><label>ΣΩ.</label>
-          <milestone unit="line" ed="Burnet" n="313a1"/>ὁ
-          <milestone unit="line" ed="Burnet" n="313a2"/>νόμος ἡμῖν τί ἐστιν;</said></p>
+          <milestone unit="line" ed="Burnet" n="313a1"/>ὁ νόμος ἡμῖν τί ἐστιν;</said></p>
           <p><said who="#Ἑταῖρος"><label>ΕΤ.</label>
-          <milestone unit="line" ed="Burnet" n="313a3"/>ὁποῖον καὶ ἐρωτᾷς τῶν νόμων;</said></p>
+          <milestone unit="line" ed="Burnet" n="313a2"/>ὁποῖον καὶ ἐρωτᾷς τῶν νόμων;</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
-          <milestone unit="line" ed="Burnet" n="313a4"/>τί δʼ; ἔστιν ὅτι διαφέρει νόμος νόμου κατʼ αὐτὸ
-          <milestone unit="line" ed="Burnet" n="313a5"/>τοῦτο, κατὰ τὸ νόμος εἶναι; σκόπει γὰρ δὴ ὃ τυγχάνω
-          <milestone unit="line" ed="Burnet" n="313a6"/>ἐρωτῶν σε. ἐρωτῶ γάρ, ὥσπερ εἰ ἀνηρόμην τί ἐστιν χρυσός,
-          <milestone unit="line" ed="Burnet" n="313a7"/>εἴ με ὡσαύτως ἀνήρου ὁποῖον καὶ λέγω χρυσόν, οἴομαί σε
-          <milestone unit="line" ed="Burnet" n="313a8"/>οὐκ ἂν ὀρθῶς ἐρέσθαι. οὐδὲν γάρ που διαφέρει οὔτε χρυσὸς <milestone unit="section" resp="Stephanus" n="313b"/>
+          <milestone unit="line" ed="Burnet" n="313a3"/>τί δʼ; ἔστιν ὅτι διαφέρει νόμος νόμου κατʼ αὐτὸ
+          <milestone unit="line" ed="Burnet" n="313a4"/>τοῦτο, κατὰ τὸ νόμος εἶναι; σκόπει γὰρ δὴ ὃ τυγχάνω
+          <milestone unit="line" ed="Burnet" n="313a5"/>ἐρωτῶν σε. ἐρωτῶ γάρ, ὥσπερ εἰ ἀνηρόμην τί ἐστιν χρυσός,
+          <milestone unit="line" ed="Burnet" n="313a6"/>εἴ με ὡσαύτως ἀνήρου ὁποῖον καὶ λέγω χρυσόν, οἴομαί σε
+          <milestone unit="line" ed="Burnet" n="313a7"/>οὐκ ἂν ὀρθῶς ἐρέσθαι. οὐδὲν γάρ που διαφέρει οὔτε χρυσὸς <milestone unit="section" resp="Stephanus" n="313b"/>
           <milestone unit="line" ed="Burnet" n="313b1"/>χρυσοῦ οὔτε λίθος λίθου κατά γε τὸ λίθος εἶναι καὶ κατὰ
           <milestone unit="line" ed="Burnet" n="313b2"/>τὸ χρυσός· οὕτω δὲ οὐδὲ νόμος που νόμου οὐδὲν διαφέρει,
           <milestone unit="line" ed="Burnet" n="313b3"/>ἀλλὰ πάντες εἰσὶν ταὐτόν. νόμος γὰρ ἕκαστος αὐτῶν ἐστιν
@@ -284,7 +283,7 @@
           <milestone unit="line" ed="Burnet" n="316a6"/>ἀλλὰ τὰ πλεῖον ἕλκοντα βαρύτερα, τὰ δὲ ἔλαττον κουφότερα.</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="316a7"/>οὐκοῦν καὶ ἐν Καρχηδόνι καὶ ἐν Λυκαίᾳ;</said></p>
-          <p><said who="#Ἑταῖρος"><label>ΕΤ.</label> 
+          <p><said who="#Ἑταῖρος"><label>ΕΤ.</label>
           <milestone unit="line" ed="Burnet" n="316a8"/>ναί.</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label> τὰ μὲν καλά, ὡς ἔοικε, πανταχοῦ νομίζεται <milestone unit="section" resp="Stephanus" n="316b"/>
           <milestone unit="line" ed="Burnet" n="316b1"/>καλὰ καὶ τὰ αἰσχρὰ αἰσχρά, ἀλλʼ οὐ τὰ αἰσχρὰ καλὰ οὐδὲ
@@ -496,8 +495,8 @@
           <milestone unit="line" ed="Burnet" n="318d4"/>Ἑλλήνων;</said></p>
           <p><said who="#Ἑταῖρος"><label>ΕΤ.</label>
           <milestone unit="line" ed="Burnet" n="318d5"/>ναί.</said></p>
-          <p><said who="#Σωκράτης"><label>ΣΩ.</label> οἶσθα
-          <milestone unit="line" ed="Burnet" n="318d6"/>οὖν τίνες τούτων ἀγαθοὶ βασιλῆς ἦσαν; Μίνως
+          <p><said who="#Σωκράτης"><label>ΣΩ.</label> 
+          <milestone unit="line" ed="Burnet" n="318d6"/>οἶσθα οὖν τίνες τούτων ἀγαθοὶ βασιλῆς ἦσαν; Μίνως
           <milestone unit="line" ed="Burnet" n="318d7"/>καὶ Ῥαδάμανθυς, οἱ Διὸς καὶ Εὐρώπης παῖδες, ὧν
           <milestone unit="line" ed="Burnet" n="318d8"/>οἵδε εἰσὶν οἱ νόμοι.</said></p>
           <p><said who="#Ἑταῖρος"><label>ΕΤ.</label>
@@ -533,11 +532,10 @@
           <milestone unit="line" ed="Burnet" n="319a9"/>ἤδη οὖν καὶ περὶ Μίνω, ὡς αὐτὸν Ὅμηρός τε καὶ Ἡσίοδος <milestone unit="section" resp="Stephanus" n="319b"/>
           <milestone unit="line" ed="Burnet" n="319b1"/>ἐγκωμιάζουσι, τούτου ἕνεκα φράσω, ἵνα μὴ ἄνθρωπος ὢν
           <milestone unit="line" ed="Burnet" n="319b2"/>ἀνθρώπου εἰς ἥρω Διὸς ὑὸν λόγῳ ἐξαμαρτάνῃς. Ὅμηρος
-          <milestone unit="line" ed="Burnet" n="319b3"/>γὰρ περὶ Κρήτης λέγων ὅτι πολλοὶ ἄνθρωποι ἐν αὐτῇ
-          <milestone unit="line" ed="Burnet" n="319b4"/>εἰσιν
-          <milestone unit="line" ed="Burnet" n="319b5"/>καὶ ἐνενήκοντα πόληες, τῇσι δέ, φησίν—<quote type="verse"><l met="dactylic">
-          <milestone unit="line" ed="Burnet" n="319b6"/>ἔνι Κνωσὸς μεγάλη πόλις, ἔνθα τε Μίνως</l><l>
-          <milestone unit="line" ed="Burnet" n="319b7"/>ἐννέωρος βασίλευε Διὸς μεγάλου ὀαριστής.</l></quote> <bibl n="Hom. Od. 19.179">Hom. Od. 19.179</bibl> <milestone unit="section" resp="Stephanus" n="319c"/>
+          <milestone unit="line" ed="Burnet" n="319b3"/>γὰρ περὶ Κρήτης λέγων ὅτι πολλοὶ ἄνθρωποι ἐν αὐτῇ εἰσιν
+          <milestone unit="line" ed="Burnet" n="319b4"/>καὶ ἐνενήκοντα πόληες, τῇσι δέ, φησίν—<quote type="verse"><l met="dactylic">
+          <milestone unit="line" ed="Burnet" n="319b5"/>ἔνι Κνωσὸς μεγάλη πόλις, ἔνθα τε Μίνως</l><l>
+          <milestone unit="line" ed="Burnet" n="319b6"/>ἐννέωρος βασίλευε Διὸς μεγάλου ὀαριστής.</l></quote> <bibl n="Hom. Od. 19.179">Hom. Od. 19.179</bibl> <milestone unit="section" resp="Stephanus" n="319c"/>
           <milestone unit="line" ed="Burnet" n="319c1"/>ἔστιν οὖν τοῦτο Ὁμήρου ἐγκώμιον εἰς Μίνων διὰ βραχέων
           <milestone unit="line" ed="Burnet" n="319c2"/>εἰρημένον, οἷον οὐδʼ εἰς ἕνα τῶν ἡρώων ἐποίησεν Ὅμηρος.
           <milestone unit="line" ed="Burnet" n="319c3"/>ὅτι μὲν γὰρ ὁ Ζεὺς σοφιστής ἐστιν καὶ ἡ τέχνη αὕτη

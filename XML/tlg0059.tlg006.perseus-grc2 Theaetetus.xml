@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader xml:lang="eng">
     <fileDesc>
@@ -83,7 +83,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
+      <change who="Byung-hwak Kim" when="2026-12-18">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
       <change who="Byung-hwak Kim" when="2026-12-16">Corrected ᾁ → ᾄ in 144a8 (ᾁττοντες → ᾄττοντες) and 164c5 (ᾁδειν → ᾄδειν), and removed stray '&gt;' in 161c8.</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-03-30" who="Lisa Cerrato">EpiDoc and CTS conversion; fixing quotes and other items</change>
@@ -2492,8 +2492,8 @@
           <milestone unit="line" ed="Burnet" n="183b1"/>γὰρ ἂν ἔτι κινοῖτο <add>τὸ</add> <q>οὕτω</q> —οὐδʼ αὖ <q>μὴ οὕτω</q> —
           <milestone unit="line" ed="Burnet" n="183b2"/>οὐδὲ γὰρ τοῦτο κίνησις—ἀλλά τινʼ ἄλλην φωνὴν θετέον τοῖς
           <milestone unit="line" ed="Burnet" n="183b3"/>τὸν λόγον τοῦτον λέγουσιν, ὡς νῦν γε πρὸς τὴν αὑτῶν ὑπόθεσιν
-          <milestone unit="line" ed="Burnet" n="183b4"/>οὐκ ἔχουσι ῥήματα, εἰ μὴ ἄρα τὸ <q>οὐδʼ οὕτως</q> μάλιστα <del>δʼ οὕτως</del>
-          <milestone unit="line" ed="Burnet" n="183b5"/>ἂν αὐτοῖς ἁρμόττοι, ἄπειρον λεγόμενον.</said></p>
+          <milestone unit="line" ed="Burnet" n="183b4"/>οὐκ ἔχουσι ῥήματα, εἰ μὴ ἄρα τὸ <q>οὐδʼ οὕτως</q> μάλιστα
+          <milestone unit="line" ed="Burnet" n="183b5"/><del>δʼ οὕτως</del> ἂν αὐτοῖς ἁρμόττοι, ἄπειρον λεγόμενον.</said></p>
           <p><said who="#Θεόδωρος"><label>ΘΕΟ.</label>
           <milestone unit="line" ed="Burnet" n="183b6"/>οἰκειοτάτη γοῦν διάλεκτος αὕτη αὐτοῖς.</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>

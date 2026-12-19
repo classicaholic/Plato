@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader xml:lang="eng">
     <fileDesc>
@@ -88,7 +88,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
+      <change who="Byung-hwak Kim" when="2026-12-18">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-06-06" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
@@ -419,7 +419,7 @@
           <milestone unit="line" ed="Burnet" n="185b8"/>πῶς λέγεις;</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="185b9"/>ὧδε ἴσως μᾶλλον κατάδηλον ἔσται. οὔ μοι δοκεῖ
-          <milestone unit="line" ed="Burnet" n="185b10"/>ἐξ ἀρχῆς ἡμῖν ὡμολογῆσθαι τί ποτʼ ἔστιν περὶ οὗ βουλευόμεθα 
+          <milestone unit="line" ed="Burnet" n="185b10"/>ἐξ ἀρχῆς ἡμῖν ὡμολογῆσθαι τί ποτʼ ἔστιν περὶ οὗ βουλευόμεθα
           <milestone unit="line" ed="Burnet" n="185b11"/><del>καὶ σκεπτόμεθα</del>, ὅστις ἡμῶν τεχνικὸς καὶ τούτου <milestone unit="section" resp="Stephanus" n="185c"/>
           <milestone unit="line" ed="Burnet" n="185c1"/>ἕνεκα διδασκάλους ἐκτήσατο, καὶ ὅστις μή.</said></p>
           <p><said who="#Νικίας"><label>ΝΙ.</label>
@@ -574,19 +574,17 @@
           <milestone unit="line" ed="Burnet" n="188b3"/>τὸ τοῦ Σόλωνος καὶ ἀξιοῦντα μανθάνειν ἕωσπερ ἂν ζῇ, καὶ
           <milestone unit="line" ed="Burnet" n="188b4"/>μὴ οἰόμενον αὐτῷ τὸ γῆρας νοῦν ἔχον προσιέναι. ἐμοὶ μὲν
           <milestone unit="line" ed="Burnet" n="188b5"/>οὖν οὐδὲν ἄηθες οὐδʼ αὖ ἀηδὲς ὑπὸ Σωκράτους βασανίζεσθαι,
-          <milestone unit="line" ed="Burnet" n="188b6"/>ἀλλὰ
-          <milestone unit="line" ed="Burnet" n="188b7"/>καὶ πάλαι σχεδόν τι ἠπιστάμην ὅτι οὐ περὶ τῶν μειρακίων
-          <milestone unit="line" ed="Burnet" n="188b8"/>ἡμῖν ὁ λόγος ἔσοιτο Σωκράτους παρόντος, ἀλλὰ περὶ <milestone unit="section" resp="Stephanus" n="188c"/>
+          <milestone unit="line" ed="Burnet" n="188b6"/>ἀλλὰ καὶ πάλαι σχεδόν τι ἠπιστάμην ὅτι οὐ περὶ τῶν μειρακίων
+          <milestone unit="line" ed="Burnet" n="188b7"/>ἡμῖν ὁ λόγος ἔσοιτο Σωκράτους παρόντος, ἀλλὰ περὶ <milestone unit="section" resp="Stephanus" n="188c"/>
           <milestone unit="line" ed="Burnet" n="188c1"/>ἡμῶν αὐτῶν. ὅπερ οὖν λέγω, τὸ μὲν ἐμὸν οὐδὲν κωλύει
           <milestone unit="line" ed="Burnet" n="188c2"/>Σωκράτει συνδιατρίβειν ὅπως οὗτος βούλεται· Λάχητα δὲ
           <milestone unit="line" ed="Burnet" n="188c3"/>τόνδε ὅρα ὅπως ἔχει περὶ τοῦ τοιούτου.</said></p>
           <p><said who="#Λάχης"><label>ΛΑ.</label>
           <milestone unit="line" ed="Burnet" n="188c4"/>ἁπλοῦν τό γʼ ἐμόν, ὦ Νικία, περὶ λόγων ἐστίν, εἰ δὲ
           <milestone unit="line" ed="Burnet" n="188c5"/>βούλει, οὐχ ἁπλοῦν ἀλλὰ διπλοῦν· καὶ γὰρ ἂν δόξαιμί
-          <milestone unit="line" ed="Burnet" n="188c6"/>τῳ φιλόλογος εἶναι καὶ αὖ μισόλογος. ὅταν
-          <milestone unit="line" ed="Burnet" n="188c7"/>μὲν γὰρ
-          <milestone unit="line" ed="Burnet" n="188c8"/>ἀκούω ἀνδρὸς περὶ ἀρετῆς διαλεγομένου ἢ περί τινος σοφίας
-          <milestone unit="line" ed="Burnet" n="188c9"/>ὡς ἀληθῶς ὄντος ἀνδρὸς καὶ ἀξίου τῶν λόγων ὧν λέγει, <milestone unit="section" resp="Stephanus" n="188d"/>
+          <milestone unit="line" ed="Burnet" n="188c6"/>τῳ φιλόλογος εἶναι καὶ αὖ μισόλογος. ὅταν μὲν γὰρ
+          <milestone unit="line" ed="Burnet" n="188c7"/>ἀκούω ἀνδρὸς περὶ ἀρετῆς διαλεγομένου ἢ περί τινος σοφίας
+          <milestone unit="line" ed="Burnet" n="188c8"/>ὡς ἀληθῶς ὄντος ἀνδρὸς καὶ ἀξίου τῶν λόγων ὧν λέγει, <milestone unit="section" resp="Stephanus" n="188d"/>
           <milestone unit="line" ed="Burnet" n="188d1"/>χαίρω ὑπερφυῶς, θεώμενος ἅμα τόν τε λέγοντα καὶ τὰ
           <milestone unit="line" ed="Burnet" n="188d2"/>λεγόμενα ὅτι πρέποντα ἀλλήλοις καὶ ἁρμόττοντά ἐστι. καὶ
           <milestone unit="line" ed="Burnet" n="188d3"/>κομιδῇ μοι δοκεῖ μουσικὸς ὁ τοιοῦτος εἶναι, ἁρμονίαν καλλίστην
@@ -736,8 +734,8 @@
           <p><said who="#Λάχης"><label>ΛΑ.</label>
           <milestone unit="line" ed="Burnet" n="191b4"/>καὶ καλῶς γε, ὦ Σώκρατες· περὶ ἁρμάτων γὰρ
           <milestone unit="line" ed="Burnet" n="191b5"/>ἔλεγε. καὶ σὺ τὸ τῶν Σκυθῶν ἱππέων πέρι λέγεις· τὸ μὲν
-          <milestone unit="line" ed="Burnet" n="191b6"/>γὰρ ἱππικὸν <del>τὸ ἐκείνων</del> οὕτω μάχεται, τὸ δὲ ὁπλιτικὸν <del>τό γε τῶν Ἑλλήνων</del>,
-          <milestone unit="line" ed="Burnet" n="191b7"/>ὡς ἐγὼ λέγω.</said></p>
+          <milestone unit="line" ed="Burnet" n="191b6"/>γὰρ ἱππικὸν <del>τὸ ἐκείνων</del> οὕτω μάχεται, τὸ δὲ ὁπλιτικὸν <del>τό
+          <milestone unit="line" ed="Burnet" n="191b7"/>γε τῶν Ἑλλήνων</del>, ὡς ἐγὼ λέγω.</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="191b8"/>πλήν γʼ ἴσως, ὦ Λάχης, τὸ Λακεδαιμονίων. Λακεδαιμονίους <milestone unit="section" resp="Stephanus" n="191c"/>
           <milestone unit="line" ed="Burnet" n="191c1"/>γάρ φασιν ἐν Πλαταιαῖς, ἐπειδὴ πρὸς τοῖς

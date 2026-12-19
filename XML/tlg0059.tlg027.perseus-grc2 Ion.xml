@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader xml:lang="eng">
     <fileDesc>
@@ -76,7 +76,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
+      <change who="Byung-hwak Kim" when="2026-12-18">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
       <change who="Byung-hwak Kim" when="2026-12-16">Corrected ᾁ → ᾄ in 532d8, 534d7, 535b4, and 536b6.</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-07-17" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
@@ -255,13 +255,12 @@
           <milestone unit="line" ed="Burnet" n="532c4"/>λέγω;</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="532c5"/>οὐ χαλεπὸν τοῦτό γε εἰκάσαι, ὦ ἑταῖρε, ἀλλὰ παντὶ
-          <milestone unit="line" ed="Burnet" n="532c6"/>δῆλον
-          <milestone unit="line" ed="Burnet" n="532c7"/>ὅτι τέχνῃ καὶ ἐπιστήμῃ περὶ Ὁμήρου λέγειν ἀδύνατος
-          <milestone unit="line" ed="Burnet" n="532c8"/>εἶ· εἰ γὰρ τέχνῃ οἷός τε ἦσθα, καὶ περὶ τῶν ἄλλων ποιητῶν
-          <milestone unit="line" ed="Burnet" n="532c9"/>ἁπάντων λέγειν οἷός τʼ ἂν ἦσθα· ποιητικὴ γάρ πού ἐστιν
-          <milestone unit="line" ed="Burnet" n="532c10"/>τὸ ὅλον. ἢ οὔ;</said></p>
+          <milestone unit="line" ed="Burnet" n="532c6"/>δῆλον ὅτι τέχνῃ καὶ ἐπιστήμῃ περὶ Ὁμήρου λέγειν ἀδύνατος
+          <milestone unit="line" ed="Burnet" n="532c7"/>εἶ· εἰ γὰρ τέχνῃ οἷός τε ἦσθα, καὶ περὶ τῶν ἄλλων ποιητῶν
+          <milestone unit="line" ed="Burnet" n="532c8"/>ἁπάντων λέγειν οἷός τʼ ἂν ἦσθα· ποιητικὴ γάρ πού ἐστιν
+          <milestone unit="line" ed="Burnet" n="532c9"/>τὸ ὅλον. ἢ οὔ;</said></p>
           <p><said who="#Ἴων"><label>ΙΩΝ.</label>
-          <milestone unit="line" ed="Burnet" n="532c11"/>ναί.</said></p>
+          <milestone unit="line" ed="Burnet" n="532c10"/>ναί.</said></p>
           <p><said who="#Σωκράτης"><milestone unit="section" resp="Stephanus" n="532d"/><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="532d1"/>οὐκοῦν ἐπειδὰν λάβῃ τις καὶ ἄλλην τέχνην ἡντινοῦν
           <milestone unit="line" ed="Burnet" n="532d2"/>ὅλην, ὁ αὐτὸς τρόπος τῆς σκέψεως ἔσται περὶ ἁπασῶν
@@ -452,13 +451,12 @@
           <milestone unit="line" ed="Burnet" n="536b7"/>λέγῃς, ἐπειδὰν δὲ τούτου τοῦ ποιητοῦ φθέγξηταί τις μέλος,
           <milestone unit="line" ed="Burnet" n="536b8"/>εὐθὺς ἐγρήγορας καὶ ὀρχεῖταί σου ἡ ψυχὴ καὶ εὐπορεῖς ὅτι <milestone unit="section" resp="Stephanus" n="536c"/>
           <milestone unit="line" ed="Burnet" n="536c1"/>λέγῃς· οὐ γὰρ τέχνῃ οὐδʼ ἐπιστήμῃ περὶ Ὁμήρου λέγεις
-          <milestone unit="line" ed="Burnet" n="536c2"/>ἃ λέγεις,
-          <milestone unit="line" ed="Burnet" n="536c3"/>ἀλλὰ θείᾳ μοίρᾳ καὶ κατοκωχῇ, ὥσπερ οἱ κορυβαντιῶντες
-          <milestone unit="line" ed="Burnet" n="536c4"/>ἐκείνου μόνου αἰσθάνονται τοῦ μέλους ὀξέως
-          <milestone unit="line" ed="Burnet" n="536c5"/>ὃ ἂν ᾖ τοῦ θεοῦ ἐξ ὅτου ἂν κατέχωνται, καὶ εἰς ἐκεῖνο τὸ
-          <milestone unit="line" ed="Burnet" n="536c6"/>μέλος καὶ σχημάτων καὶ ῥημάτων εὐποροῦσι, τῶν δὲ ἄλλων οὐ
-          <milestone unit="line" ed="Burnet" n="536c7"/>φροντίζουσιν· οὕτω καὶ σύ, ὦ Ἴων, περὶ μὲν Ὁμήρου
-          <milestone unit="line" ed="Burnet" n="536c8"/>ὅταν τις μνησθῇ, εὐπορεῖς, περὶ δὲ τῶν ἄλλων ἀπορεῖς· <milestone unit="section" resp="Stephanus" n="536d"/>
+          <milestone unit="line" ed="Burnet" n="536c2"/>ἃ λέγεις, ἀλλὰ θείᾳ μοίρᾳ καὶ κατοκωχῇ, ὥσπερ οἱ κορυβαντιῶντες
+          <milestone unit="line" ed="Burnet" n="536c3"/>ἐκείνου μόνου αἰσθάνονται τοῦ μέλους ὀξέως
+          <milestone unit="line" ed="Burnet" n="536c4"/>ὃ ἂν ᾖ τοῦ θεοῦ ἐξ ὅτου ἂν κατέχωνται, καὶ εἰς ἐκεῖνο τὸ
+          <milestone unit="line" ed="Burnet" n="536c5"/>μέλος καὶ σχημάτων καὶ ῥημάτων εὐποροῦσι, τῶν δὲ ἄλλων οὐ
+          <milestone unit="line" ed="Burnet" n="536c6"/>φροντίζουσιν· οὕτω καὶ σύ, ὦ Ἴων, περὶ μὲν Ὁμήρου
+          <milestone unit="line" ed="Burnet" n="536c7"/>ὅταν τις μνησθῇ, εὐπορεῖς, περὶ δὲ τῶν ἄλλων ἀπορεῖς· <milestone unit="section" resp="Stephanus" n="536d"/>
           <milestone unit="line" ed="Burnet" n="536d1"/>τούτου δʼ ἐστὶ τὸ αἴτιον, ὅ μʼ ἐρωτᾷς, διʼ ὅτι σὺ περὶ μὲν
           <milestone unit="line" ed="Burnet" n="536d2"/>Ὁμήρου εὐπορεῖς, περὶ δὲ τῶν ἄλλων οὔ, ὅτι οὐ τέχνῃ ἀλλὰ
           <milestone unit="line" ed="Burnet" n="536d3"/>θείᾳ μοίρᾳ Ὁμήρου δεινὸς εἶ ἐπαινέτης.</said></p>

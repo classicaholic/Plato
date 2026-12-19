@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader xml:lang="eng">
     <fileDesc>
@@ -82,7 +82,8 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
+      <change who="Byung-hwak Kim" when="2026-12-18">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
+      <change who="Byung-hwak Kim" when="2026-12-19">Moved Stephanus section milestone 88a before 'οὐχί;' (from 'ταὐτὰ') to match Burnet OCT.</change>
       <change who="Byung-hwak Kim" when="2026-12-16">Corrected -ΜΕΝ → -μεν in 87d8, 90e7, 91b1, 93b1, and 96c5, and restored missing circumflex in 96a3 (αὑτῳ → αὑτῷ).</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-07-10" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
@@ -157,10 +158,9 @@
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="71d4"/>ἐκεῖνον μὲν τοίνυν ἐῶμεν, ἐπειδὴ καὶ ἄπεστιν· σὺ
           <milestone unit="line" ed="Burnet" n="71d5"/>δὲ αὐτός, ὦ πρὸς θεῶν, Μένων, τί φῂς ἀρετὴν εἶναι; εἶπον καὶ
-          <milestone unit="line" ed="Burnet" n="71d6"/>μὴ φθονήσῃς, ἵνα εὐτυχέστατον ψεῦσμα ἐψευσμένος
-          <milestone unit="line" ed="Burnet" n="71d7"/>ὦ,
-          <milestone unit="line" ed="Burnet" n="71d8"/>ἂν φανῇς σὺ μὲν εἰδὼς καὶ Γοργίας, ἐγὼ δὲ εἰρηκὼς μηδενὶ
-          <milestone unit="line" ed="Burnet" n="71d9"/>πώποτε εἰδότι ἐντετυχηκέναι.</said></p>
+          <milestone unit="line" ed="Burnet" n="71d6"/>μὴ φθονήσῃς, ἵνα εὐτυχέστατον ψεῦσμα ἐψευσμένος ὦ,
+          <milestone unit="line" ed="Burnet" n="71d7"/>ἂν φανῇς σὺ μὲν εἰδὼς καὶ Γοργίας, ἐγὼ δὲ εἰρηκὼς μηδενὶ
+          <milestone unit="line" ed="Burnet" n="71d8"/>πώποτε εἰδότι ἐντετυχηκέναι.</said></p>
           <p><said who="#Μένων"><milestone unit="section" resp="Stephanus" n="71e"/><label>ΜΕΝ.</label>
           <milestone unit="line" ed="Burnet" n="71e1"/>ἀλλʼ οὐ χαλεπόν, ὦ Σώκρατες, εἰπεῖν. πρῶτον
           <milestone unit="line" ed="Burnet" n="71e2"/>μέν, εἰ βούλει ἀνδρὸς ἀρετήν, ῥᾴδιον, ὅτι αὕτη ἐστὶν ἀνδρὸς
@@ -687,10 +687,9 @@
           <milestone unit="line" ed="Burnet" n="79c6"/>ἐστιν λέγειν, ὅταν λέγῃ τις, ὅτι πᾶσα ἡ μετὰ δικαιοσύνης
           <milestone unit="line" ed="Burnet" n="79c7"/>πρᾶξις ἀρετή ἐστιν. ἢ οὐ δοκεῖ σοι πάλιν δεῖσθαι τῆς
           <milestone unit="line" ed="Burnet" n="79c8"/>αὐτῆς ἐρωτήσεως, ἀλλʼ οἴει τινὰ εἰδέναι μόριον ἀρετῆς ὅτι
-          <milestone unit="line" ed="Burnet" n="79c9"/>ἐστίν,
-          <milestone unit="line" ed="Burnet" n="79c10"/>αὐτὴν μὴ εἰδότα;</said></p>
+          <milestone unit="line" ed="Burnet" n="79c9"/>ἐστίν, αὐτὴν μὴ εἰδότα;</said></p>
           <p><said who="#Μένων"><label>ΜΕΝ.</label>
-          <milestone unit="line" ed="Burnet" n="79c11"/>οὐκ ἔμοιγε δοκεῖ.</said></p>
+          <milestone unit="line" ed="Burnet" n="79c10"/>οὐκ ἔμοιγε δοκεῖ.</said></p>
           <p><said who="#Σωκράτης"><milestone unit="section" resp="Stephanus" n="79d"/><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="79d1"/>εἰ γὰρ καὶ μέμνησαι, ὅτʼ ἐγώ σοι ἄρτι ἀπεκρινάμην
           <milestone unit="line" ed="Burnet" n="79d2"/>περὶ τοῦ σχήματος, ἀπεβάλλομέν που τὴν τοιαύτην ἀπόκρισιν
@@ -1065,7 +1064,7 @@
 
         <div type="textpart" subtype="section" resp="perseus" n="85">
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
-          <milestone unit="line" ed="Burnet" n="84e4"/>οὐκοῦν ἐστιν αὕτη γραμμὴ ἐκ γωνίας εἰς γωνίαν <milestone n="85" unit="page"/><milestone unit="section" resp="Stephanus" n="85a"/> 
+          <milestone unit="line" ed="Burnet" n="84e4"/>οὐκοῦν ἐστιν αὕτη γραμμὴ ἐκ γωνίας εἰς γωνίαν <milestone n="85" unit="page"/><milestone unit="section" resp="Stephanus" n="85a"/>
           <milestone unit="line" ed="Burnet" n="85a1"/><del>τινὰ</del> τέμνουσα δίχα ἕκαστον τούτων τῶν χωρίων;</said></p>
           <p><said who="#Παῖς"><label>ΠΑΙ.</label> ναί.</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
@@ -1181,8 +1180,8 @@
           <p><said who="#Σωκράτης"><milestone unit="section" resp="Stephanus" n="86b"/><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="86b1"/>οὐκοῦν εἰ ἀεὶ ἡ ἀλήθεια ἡμῖν τῶν ὄντων ἐστὶν ἐν
           <milestone unit="line" ed="Burnet" n="86b2"/>τῇ ψυχῇ, ἀθάνατος ἂν ἡ ψυχὴ εἴη, ὥστε θαρροῦντα χρὴ ὃ
-          <milestone unit="line" ed="Burnet" n="86b3"/>μὴ τυγχάνεις ἐπιστάμενος νῦν—τοῦτο δʼ ἐστὶν ὃ μὴ μεμνημένος—ἐπιχειρεῖν
-          <milestone unit="line" ed="Burnet" n="86b4"/>ζητεῖν καὶ ἀναμιμνῄσκεσθαι;</said></p>
+          <milestone unit="line" ed="Burnet" n="86b3"/>μὴ τυγχάνεις ἐπιστάμενος νῦν—τοῦτο δʼ ἐστὶν ὃ μὴ μεμνημένος
+          <milestone unit="line" ed="Burnet" n="86b4"/>—ἐπιχειρεῖν ζητεῖν καὶ ἀναμιμνῄσκεσθαι;</said></p>
           <p><said who="#Μένων"><label>ΜΕΝ.</label>
           <milestone unit="line" ed="Burnet" n="86b5"/>εὖ μοι δοκεῖς λέγειν, ὦ Σώκρατες, οὐκ οἶδʼ ὅπως.</said></p>
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
@@ -1280,14 +1279,13 @@
           <p><said who="#Σωκράτης"><label>ΣΩ.</label>
           <milestone unit="line" ed="Burnet" n="87e5"/>σκεψώμεθα δὴ καθʼ ἕκαστον ἀναλαμβάνοντες ποῖά
           <milestone unit="line" ed="Burnet" n="87e6"/>ἐστιν ἃ ἡμᾶς ὠφελεῖ. ὑγίεια, φαμέν, καὶ ἰσχὺς καὶ κάλλος
-          <milestone unit="line" ed="Burnet" n="87e7"/>καὶ πλοῦτος δή· ταῦτα λέγομεν καὶ τὰ τοιαῦτα ὠφέλιμα.
-          <milestone unit="line" ed="Burnet" n="87e8"/>οὐχί;</said></p>
+          <milestone unit="line" ed="Burnet" n="87e7"/>καὶ πλοῦτος δή· ταῦτα λέγομεν καὶ τὰ τοιαῦτα ὠφέλιμα.<milestone unit="section" resp="Stephanus" n="88a"/>
+          <milestone unit="line" ed="Burnet" n="88a1"/>οὐχί;</said></p>
           <p><said who="#Μένων"><label>ΜΕΝ.</label> ναί.</said></p>
         </div>
 
         <div type="textpart" subtype="section" resp="perseus" n="88">
-          <p><said who="#Σωκράτης"><milestone n="88" unit="page"/><milestone unit="section" resp="Stephanus" n="88a"/><label>ΣΩ.</label>
-          <milestone unit="line" ed="Burnet" n="88a1"/>ταὐτὰ δὲ ταῦτά φαμεν ἐνίοτε
+          <p><said who="#Σωκράτης"><milestone n="88" unit="page"/><label>ΣΩ.</label>ταὐτὰ δὲ ταῦτά φαμεν ἐνίοτε
           <milestone unit="line" ed="Burnet" n="88a2"/>καὶ βλάπτειν· ἢ σὺ ἄλλως φῂς ἢ οὕτως;</said></p>
           <p><said who="#Μένων"><label>ΜΕΝ.</label> οὐκ, ἀλλʼ
           <milestone unit="line" ed="Burnet" n="88a3"/>οὕτως.</said></p>

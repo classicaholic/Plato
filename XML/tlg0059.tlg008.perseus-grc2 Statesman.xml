@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader xml:lang="eng">
     <fileDesc>
@@ -82,7 +82,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
+      <change who="Byung-hwak Kim" when="2026-12-18">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-04-11" who="Lisa Cerrato">EpiDoc and CTS conversion; speaker to said tags, quotes and language conversion</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
@@ -3651,8 +3651,8 @@
           <milestone unit="line" ed="Burnet" n="311b8"/>γίγνεσθαι φῶμεν πολιτικῆς πράξεως τὸ τῶν ἀνδρείων καὶ
           <milestone unit="line" ed="Burnet" n="311b9"/>σωφρόνων ἀνθρώπων ἦθος, ὁπόταν ὁμονοίᾳ καὶ φιλίᾳ κοινὸν <milestone unit="section" resp="Stephanus" n="311c"/>
           <milestone unit="line" ed="Burnet" n="311c1"/>συναγαγοῦσα αὐτῶν τὸν βίον ἡ βασιλικὴ τέχνη, πάντων
-          <milestone unit="line" ed="Burnet" n="311c2"/>μεγαλοπρεπέστατον ὑφασμάτων καὶ ἄριστον ἀποτελέσασα <del>ὥστʼ εἶναι κοινόν</del>
-          <milestone unit="line" ed="Burnet" n="311c3"/>τούς τʼ ἄλλους ἐν ταῖς πόλεσι πάντας
+          <milestone unit="line" ed="Burnet" n="311c2"/>μεγαλοπρεπέστατον ὑφασμάτων καὶ ἄριστον ἀποτελέσασα
+          <milestone unit="line" ed="Burnet" n="311c3"/><del>ὥστʼ εἶναι κοινόν</del> τούς τʼ ἄλλους ἐν ταῖς πόλεσι πάντας
           <milestone unit="line" ed="Burnet" n="311c4"/>δούλους καὶ ἐλευθέρους ἀμπίσχουσα, συνέχῃ τούτῳ τῷ πλέγματι,
           <milestone unit="line" ed="Burnet" n="311c5"/>καὶ καθʼ ὅσον εὐδαίμονι προσήκει γίγνεσθαι πόλει
           <milestone unit="line" ed="Burnet" n="311c6"/>τούτου μηδαμῇ μηδὲν ἐλλείπουσα ἄρχῃ τε καὶ ἐπιστατῇ.</said></p>

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader xml:lang="eng">
     <fileDesc>
@@ -76,7 +76,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
+      <change who="Byung-hwak Kim" when="2026-12-18">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-03-16" who="Lisa Cerrato">EpiDoc and CTS file conversion; further refinements</change>
       <change when="2014-05-01" who="Bridget Almas">Converted speaker to said and section milestones to divs.</change>
@@ -346,7 +346,7 @@
           <milestone unit="line" ed="Burnet" n="47c11"/>ὧν νῦν ἡ βουλὴ ἡμῖν ἐστιν, πότερον τῇ τῶν πολλῶν δόξῃ <milestone unit="section" resp="Stephanus" n="47d"/>
           <milestone unit="line" ed="Burnet" n="47d1"/>δεῖ ἡμᾶς ἕπεσθαι καὶ φοβεῖσθαι αὐτὴν ἢ τῇ τοῦ ἑνός, εἴ τίς
           <milestone unit="line" ed="Burnet" n="47d2"/>ἐστιν ἐπαΐων, ὃν δεῖ καὶ αἰσχύνεσθαι καὶ φοβεῖσθαι μᾶλλον
-          <milestone unit="line" ed="Burnet" n="47d3"/>ἢ σύμπαντας τοὺς ἄλλους; ᾧ εἰ μὴ ἀκολουθήσομεν, διαφθεροῦμεν 
+          <milestone unit="line" ed="Burnet" n="47d3"/>ἢ σύμπαντας τοὺς ἄλλους; ᾧ εἰ μὴ ἀκολουθήσομεν, διαφθεροῦμεν
           <milestone unit="line" ed="Burnet" n="47d4"/>ἐκεῖνο καὶ λωβησόμεθα, ὃ τῷ μὲν δικαίῳ βέλτιον ἐγίγνετο
           <milestone unit="line" ed="Burnet" n="47d5"/>τῷ δὲ ἀδίκῳ ἀπώλλυτο. ἢ οὐδέν ἐστι τοῦτο;</said></p>
           <p><said who="#Κρίτων"><label>ΚΡ.</label>

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader xml:lang="eng">
     <fileDesc>
@@ -79,7 +79,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
+      <change who="Byung-hwak Kim" when="2026-12-18">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-07-14" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
@@ -702,8 +702,8 @@
           <milestone unit="line" ed="Burnet" n="374b3"/>πονηρότερος ἄκων;</said></p>
           <p><said who="#Ἱππίας"><label>ΙΠ.</label> ἔοικεν καὶ τὰ κατὰ τὴν ἰσχὺν οὕτως
           <milestone unit="line" ed="Burnet" n="374b4"/>ἔχειν.</said></p>
-          <p><said who="#Σωκράτης"><label>ΣΩ.</label> τί
-          <milestone unit="line" ed="Burnet" n="374b5"/>δὲ κατʼ εὐσχημοσύνην, ὦ Ἱππία; οὐ τοῦ βελτίονος
+          <p><said who="#Σωκράτης"><label>ΣΩ.</label> 
+          <milestone unit="line" ed="Burnet" n="374b5"/>τί δὲ κατʼ εὐσχημοσύνην, ὦ Ἱππία; οὐ τοῦ βελτίονος
           <milestone unit="line" ed="Burnet" n="374b6"/>σώματός ἐστιν ἑκόντος τὰ αἰσχρὰ καὶ πονηρὰ σχήματα σχηματίζειν,
           <milestone unit="line" ed="Burnet" n="374b7"/>τοῦ δὲ πονηροτέρου ἄκοντος; ἢ πῶς σοι δοκεῖ;</said></p>
           <p><said who="#Ἱππίας"><label>ΙΠ.</label>

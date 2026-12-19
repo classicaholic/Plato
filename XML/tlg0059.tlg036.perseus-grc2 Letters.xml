@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader xml:lang="eng">
     <fileDesc>
@@ -77,7 +77,7 @@
       </langUsage>
     </profileDesc>
     <revisionDesc>
-      <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
+      <change who="Byung-hwak Kim" when="2026-12-18">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
       <change who="Byung-hwak Kim" when="2026-12-16">Corrected double breathing and stray opening mark in 359e3 (ʽἁ̓ντιλέγεται → ἀντιλέγεται).</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-10-16" who="Lisa Cerrato">EpiDoc and CTS conversion</change>
@@ -412,13 +412,12 @@
             <milestone unit="line" ed="Burnet" n="316e5"/>οὐκ ἀνῆκα πώποτε· καὶ μόγις μέν, ὅμως δʼ, ὡμολογήθη νῷν <milestone unit="page" resp="Stephanus" n="317"/> <milestone unit="section" resp="Stephanus" n="317a"/>
             <milestone unit="line" ed="Burnet" n="317a1"/>πλεῦσαι μὲν οἴκαδε ἐμέ, ἐπειδὴ πόλεμος ὑμᾶς κατεῖχεν,
             <milestone unit="line" ed="Burnet" n="317a2"/>εἰρήνης δʼ αὖ γενομένης ἐλθεῖν ἐμέ τε καὶ Δίωνα εἰς Συρακούσας,
-            <milestone unit="line" ed="Burnet" n="317a3"/>σὲ δὲ
-            <milestone unit="line" ed="Burnet" n="317a4"/>καλεῖν ἡμᾶς. καὶ ταῦτα μὲν οὕτως ἐγένετο
-            <milestone unit="line" ed="Burnet" n="317a5"/>τῆς ἐμῆς εἰς Συρακούσας ἀποδημίας πέρι τῆς πρώτης καὶ τῆς
-            <milestone unit="line" ed="Burnet" n="317a6"/>πάλιν οἴκαδε σωτηρίας· τὸ δὲ δεύτερον εἰρήνης γενομένης
-            <milestone unit="line" ed="Burnet" n="317a7"/>ἐκάλεις με οὐ κατὰ τὰς ὁμολογίας, ἀλλὰ μόνον ἥκειν ἐπέστειλας,
-            <milestone unit="line" ed="Burnet" n="317a8"/>Δίωνα δʼ εἰς αὖθις ἔφησθα μεταπέμψεσθαι. διὰ
-            <milestone unit="line" ed="Burnet" n="317a9"/>ταῦτα οὐκ ἦλθον, ἀλλὰ καὶ Δίωνι τότʼ ἀπηχθόμην· ᾤετο γὰρ <milestone unit="section" resp="Stephanus" n="317b"/>
+            <milestone unit="line" ed="Burnet" n="317a3"/>σὲ δὲ καλεῖν ἡμᾶς. καὶ ταῦτα μὲν οὕτως ἐγένετο
+            <milestone unit="line" ed="Burnet" n="317a4"/>τῆς ἐμῆς εἰς Συρακούσας ἀποδημίας πέρι τῆς πρώτης καὶ τῆς
+            <milestone unit="line" ed="Burnet" n="317a5"/>πάλιν οἴκαδε σωτηρίας· τὸ δὲ δεύτερον εἰρήνης γενομένης
+            <milestone unit="line" ed="Burnet" n="317a6"/>ἐκάλεις με οὐ κατὰ τὰς ὁμολογίας, ἀλλὰ μόνον ἥκειν ἐπέστειλας,
+            <milestone unit="line" ed="Burnet" n="317a7"/>Δίωνα δʼ εἰς αὖθις ἔφησθα μεταπέμψεσθαι. διὰ
+            <milestone unit="line" ed="Burnet" n="317a8"/>ταῦτα οὐκ ἦλθον, ἀλλὰ καὶ Δίωνι τότʼ ἀπηχθόμην· ᾤετο γὰρ <milestone unit="section" resp="Stephanus" n="317b"/>
             <milestone unit="line" ed="Burnet" n="317b1"/>εἶναι βέλτιον ἐλθεῖν ἐμὲ καὶ ὑπακοῦσαί σοι. τὸ δὲ μετὰ
             <milestone unit="line" ed="Burnet" n="317b2"/>ταῦτα ὕστερον ἐνιαυτῷ τριήρης ἀφίκετο καὶ ἐπιστολαὶ παρὰ
             <milestone unit="line" ed="Burnet" n="317b3"/>σοῦ, τῶν δʼ ἐν ταῖς ἐπιστολαῖς γραμμάτων ἦρχεν ὡς, ἂν
@@ -1463,7 +1462,7 @@
             <milestone unit="line" ed="Burnet" n="343d7"/>ἐνίοτε ὡς οὐχ ἡ ψυχὴ τοῦ γράψαντος ἢ λέξαντος
             <milestone unit="line" ed="Burnet" n="343d8"/>ἐλέγχεται, ἀλλʼ ἡ τῶν τεττάρων φύσις ἑκάστου, πεφυκυῖα <milestone unit="section" resp="Stephanus" n="343e"/>
             <milestone unit="line" ed="Burnet" n="343e1"/>φαύλως. ἡ δὲ διὰ πάντων αὐτῶν διαγωγή, ἄνω καὶ κάτω
-            <milestone unit="line" ed="Burnet" n="343e2"/>μεταβαίνουσα ἐφʼ ἕκαστον, μόγις ἐπιστήμην ἐνέτεκεν εὖ 
+            <milestone unit="line" ed="Burnet" n="343e2"/>μεταβαίνουσα ἐφʼ ἕκαστον, μόγις ἐπιστήμην ἐνέτεκεν εὖ
             <milestone unit="line" ed="Burnet" n="343e3"/>πεφυκότος εὖ πεφυκότι·</p>
           </div>
 
@@ -1737,8 +1736,8 @@
             <milestone unit="line" ed="Burnet" n="350c1"/>οἰκείοις καὶ φίλοις παρασκευάζεσθαι τιμωρεῖσθαι Διονύσιον,
             <milestone unit="line" ed="Burnet" n="350c2"/>ἡμᾶς μὲν ξεναπατίας χάριν—οὕτω γὰρ ἔλεγέν τε καὶ ἐνόει—
             <milestone unit="line" ed="Burnet" n="350c3"/>αὐτὸν δʼ ἐκβολῆς ἀδίκου καὶ φυγῆς. ἀκούσας δʼ ἐγὼ τοὺς
-            <milestone unit="line" ed="Burnet" n="350c4"/>μὲν φίλους παρακαλεῖν αὐτὸν ἐκέλευον, εἰ βούλοιντο· <q>ἐμὲ δʼ</q> εἶπον ὅτι <q>
-            <milestone unit="line" ed="Burnet" n="350c5"/>σὺ μετὰ τῶν ἄλλων βίᾳ τινὰ τρόπον σύσσιτον
+            <milestone unit="line" ed="Burnet" n="350c4"/>μὲν φίλους παρακαλεῖν αὐτὸν ἐκέλευον, εἰ βούλοιντο· <q>ἐμὲ 
+            <milestone unit="line" ed="Burnet" n="350c5"/>δʼ</q> εἶπον ὅτι <q> σὺ μετὰ τῶν ἄλλων βίᾳ τινὰ τρόπον σύσσιτον
             <milestone unit="line" ed="Burnet" n="350c6"/>καὶ συνέστιον καὶ κοινωνὸν ἱερῶν Διονυσίῳ ἐποίησας,
             <milestone unit="line" ed="Burnet" n="350c7"/>ὃς ἴσως ἡγεῖτο διαβαλλόντων πολλῶν ἐπιβουλεύειν ἐμὲ
             <milestone unit="line" ed="Burnet" n="350c8"/>μετὰ σοῦ ἑαυτῷ καὶ τῇ τυραννίδι, καὶ ὅμως οὐκ ἀπέκτεινεν, <milestone unit="section" resp="Stephanus" n="350d"/>
@@ -2257,15 +2256,14 @@
 
           <div type="textpart" subtype="section" resp="perseus" n="363">
             <p><milestone unit="page" resp="Stephanus" n="363"/> <milestone unit="section" resp="Stephanus" n="363a"/> <milestone ed="P" unit="para"/>
-            <milestone unit="line" ed="Burnet" n="363a1"/>Κρατίνῳ τῷ Τιμοθέου μὲν ἀδελφῷ, ἐμῷ δʼ
-            <milestone unit="line" ed="Burnet" n="363a2"/>ἑταίρῳ, θώρακα
-            <milestone unit="line" ed="Burnet" n="363a3"/>δωρησώμεθα ὁπλιτικὸν τῶν μαλακῶν τῶν πεζῶν, καὶ ταῖς
-            <milestone unit="line" ed="Burnet" n="363a4"/>κέβητος θυγατράσι χιτώνια τρία ἑπταπήχη, μὴ τῶν πολυτελῶν
-            <milestone unit="line" ed="Burnet" n="363a5"/>τῶν Ἀμοργίνων, ἀλλὰ τῶν Σικελικῶν τῶν λινῶν.
-            <milestone unit="line" ed="Burnet" n="363a6"/>ἐπιεικῶς δὲ γιγνώσκεις τοὔνομα κέβητος· γεγραμμένος γάρ
-            <milestone unit="line" ed="Burnet" n="363a7"/>ἐστιν ἐν τοῖς Σωκρατείοις λόγοις μετὰ Σιμμίου Σωκράτει
-            <milestone unit="line" ed="Burnet" n="363a8"/>διαλεγόμενος ἐν τῷ περὶ ψυχῆς λόγῳ, ἀνὴρ πᾶσιν ἡμῖν
-            <milestone unit="line" ed="Burnet" n="363a9"/>οἰκεῖός τε καὶ εὔνους. <milestone unit="section" resp="Stephanus" n="363b"/> <milestone ed="P" unit="para"/>
+            <milestone unit="line" ed="Burnet" n="363a1"/>Κρατίνῳ τῷ Τιμοθέου μὲν ἀδελφῷ, ἐμῷ δʼ ἑταίρῳ, θώρακα
+            <milestone unit="line" ed="Burnet" n="363a2"/>δωρησώμεθα ὁπλιτικὸν τῶν μαλακῶν τῶν πεζῶν, καὶ ταῖς
+            <milestone unit="line" ed="Burnet" n="363a3"/>κέβητος θυγατράσι χιτώνια τρία ἑπταπήχη, μὴ τῶν πολυτελῶν
+            <milestone unit="line" ed="Burnet" n="363a4"/>τῶν Ἀμοργίνων, ἀλλὰ τῶν Σικελικῶν τῶν λινῶν.
+            <milestone unit="line" ed="Burnet" n="363a5"/>ἐπιεικῶς δὲ γιγνώσκεις τοὔνομα κέβητος· γεγραμμένος γάρ
+            <milestone unit="line" ed="Burnet" n="363a6"/>ἐστιν ἐν τοῖς Σωκρατείοις λόγοις μετὰ Σιμμίου Σωκράτει
+            <milestone unit="line" ed="Burnet" n="363a7"/>διαλεγόμενος ἐν τῷ περὶ ψυχῆς λόγῳ, ἀνὴρ πᾶσιν ἡμῖν
+            <milestone unit="line" ed="Burnet" n="363a8"/>οἰκεῖός τε καὶ εὔνους. <milestone unit="section" resp="Stephanus" n="363b"/> <milestone ed="P" unit="para"/>
             <milestone unit="line" ed="Burnet" n="363b1"/>περὶ δὲ δὴ τοῦ συμβόλου τοῦ περὶ τὰς ἐπιστολάς, ὅσας
             <milestone unit="line" ed="Burnet" n="363b2"/>τε ἂν ἐπιστέλλω σπουδῇ καὶ ὅσας ἂν μή, οἶμαι μέν σε
             <milestone unit="line" ed="Burnet" n="363b3"/>μεμνῆσθαι, ὅμως δʼ ἐννόει καὶ πάνυ πρόσεχε τὸν νοῦν·

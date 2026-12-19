@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader xml:lang="eng">
     <fileDesc>
@@ -74,7 +74,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
-      <change who="Byung-hwak Kim" when="2026-12-17">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
+      <change who="Byung-hwak Kim" when="2026-12-18">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet").</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-05-12" who="Lisa Cerrato">EpiDoc and CTS conversion.</change>
       <change when="2014-05-01" who="Bridget Almas">Converted speaker to said and section milestones to divs.</change>
@@ -761,8 +761,8 @@
           <milestone unit="line" ed="Burnet" n="148c7"/>αὐτοῖς ὥστε μὴ πάντα εὐτυχεῖν, ἀλλʼ οὖν <add>οὐ</add> διὰ <milestone unit="section" resp="Stephanus" n="148d"/>
           <milestone unit="line" ed="Burnet" n="148d1"/>τὴν ἐκείνων εὐχήν, ἐπὶ τοῖς θεοῖς δʼ ἐστὶν ὥστε οἶμαι καὶ
           <milestone unit="line" ed="Burnet" n="148d2"/>διδόναι ἅττʼ ἄν τις εὐχόμενος τυγχάνῃ καὶ τἀναντία τούτων.
-          <milestone unit="line" ed="Burnet" n="148d3"/>βούλομαι δέ σοι καὶ ἕτερόν τι διηγήσασθαι, ὅ ποτε ἤκουσα <del>τῶν πρεσβυτέρων</del>
-          <milestone unit="line" ed="Burnet" n="148d4"/>τινῶν, ὡς Ἀθηναίοις καὶ Λακεδαιμονίοις
+          <milestone unit="line" ed="Burnet" n="148d3"/>βούλομαι δέ σοι καὶ ἕτερόν τι διηγήσασθαι, ὅ ποτε ἤκουσα
+          <milestone unit="line" ed="Burnet" n="148d4"/><del>τῶν πρεσβυτέρων</del> τινῶν, ὡς Ἀθηναίοις καὶ Λακεδαιμονίοις
           <milestone unit="line" ed="Burnet" n="148d5"/>διαφορᾶς γενομένης συνέβαινεν ἀεὶ τῇ πόλει ἡμῶν ὥστε
           <milestone unit="line" ed="Burnet" n="148d6"/>καὶ κατὰ γῆν καὶ κατὰ θάλατταν ὁπότε μάχη γένοιτο
           <milestone unit="line" ed="Burnet" n="148d7"/>δυστυχεῖν καὶ μηδέποτε δύνασθαι κρατῆσαι· τοὺς οὖν Ἀθηναίους
