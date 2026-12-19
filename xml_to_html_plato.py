@@ -32,13 +32,16 @@ EDITION_SINCE = "2026"
 EDITION_HISTORY_NOTE = f"{EDITION_PUBLISHER} · Since {EDITION_SINCE}"
 PERSEUS_SITE_URL = "https://www.perseus.tufts.edu/"
 PERSEUS_REPO_BASE = "https://github.com/PerseusDL/canonical-greekLit"
-PERSEUS_COMMIT_SHA = "cc8a039fd0cecbf2d03738b8bf013f0335595303"
+PERSEUS_COMMIT_SHA = "a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0"
 PERSEUS_COMMIT_SHORT = PERSEUS_COMMIT_SHA[:7]
 PERSEUS_TLG_DIR = "data/tlg0059"
 PERSEUS_FOLDER_PERMALINK = (
-    "https://github.com/classicaholic/Plato-Dialogues/tree/main/tlg0059"
+    "https://github.com/PerseusDL/canonical-greekLit/tree/a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0/data/tlg0059"
 )
-THIS_REPO_URL = "https://github.com/classicaholic/Plato-Dialogues/"
+THIS_REPO_URL = "https://github.com/classicaholic/Plato/"
+OCT_PAGE_FILENAME = "oct.html"
+OCT_PDF_DIR = "pdf"  # PDF 파일 위치 (루트에 두려면 "" 로 설정 또는 --pdf-dir "")
+OCT_XML_DIR = "xml"  # oct.html에서 연결할 XML 파일 위치 (루트에 두려면 "" 로 설정 또는 --xml-dir "")
 PERSEUS_FILE_ID_RE = re.compile(r"^(tlg0059\.(tlg\d+)\.perseus-grc\d+)")
 
 # Apology (tlg002) 3개 변론 구분점 (스테파누스 절 번호 -> (anchor_id, 버튼 라벨, 본문 범위 표기))
@@ -916,6 +919,7 @@ class _SearchTextExtractor(HTMLParser):
         "speech-anchor-head",
         "line-num",
         "crit-br",
+        "burnet-line-ms",
     }
 
     def __init__(self) -> None:
@@ -947,7 +951,7 @@ class _SearchTextExtractor(HTMLParser):
         attr_map = dict(attrs)
         cls_tokens = set((attr_map.get("class") or "").split())
 
-        if tag == "span" and "milestone" in cls_tokens:
+        if tag == "span" and "milestone" in cls_tokens and "burnet-line-ms" not in cls_tokens:
             self._flush()
             self._cur_sec = ""
             self._cur_anchor = (attr_map.get("id") or "").strip()
@@ -2158,7 +2162,7 @@ class TEIHTMLConverter:
         # 1) [줄표] + [선택적 마일스톤] + [turn-break] + [중첩 화자] -> 줄표 제거
         html_str = re.sub(
             r"\s*<span class='orig-dash'>[^<]+</span>\s*"
-            r"((?:<span class='milestone'[^>]*>[^<]+</span>\s*)*)"
+            r"((?:<span class='milestone(?:\s+[^']*)?'[^>]*>[^<]+</span>\s*)*)"
             r"<span class='turn-break'></span>\s*"
             + nested_spk_lookahead,
             r"<span class='turn-break'></span>\1",
@@ -2174,7 +2178,7 @@ class TEIHTMLConverter:
 
         # 3) 일반 turn-break 앞의 마일스톤·본문 줄표는 새 줄 맨 앞으로 정렬
         html_str = re.sub(
-            r"((?:<span class='orig-dash'>[^<]+</span>\s*)?(?:<span class='milestone'[^>]*>[^<]+</span>\s*)+)<span class='turn-break'></span>",
+            r"((?:<span class='orig-dash'>[^<]+</span>\s*)?(?:<span class='milestone(?:\s+[^']*)?'[^>]*>[^<]+</span>\s*)+)<span class='turn-break'></span>",
             r"<span class='turn-break'></span>\1",
             html_str,
         )
@@ -2219,7 +2223,7 @@ class TEIHTMLConverter:
         line_start_prefix = (
             r"(?:\s*(?:"
             r"<span class='said-(?:l1|l2|l2-inferred|deep)'>"
-            r"|<span class='milestone'[^>]*>[^<]+</span>"
+            r"|<span class='milestone(?:\s+[^']*)?'[^>]*>[^<]+</span>"
             r"|<span class='speaker-(?:top|nested|deep|self-inferred)'[^>]*>[^<]+</span>"
             r"))*\s*"
         )
@@ -2718,7 +2722,7 @@ class TEIHTMLConverter:
             # 2) 다단락 연설이면 열린 추정 발화를 끊지 않고 유지
             if is_para_milestone(child):
                 has_content_before = any(
-                    has_letters(re.sub(r"<span class='milestone'[^>]*>[^<]*</span>|<[^>]+>", "", p))
+                    has_letters(re.sub(r"<span class='milestone(?:\s+[^']*)?'[^>]*>[^<]*</span>|<[^>]+>", "", p))
                     for p in parts
                 )
                 if not has_content_before:
@@ -3377,7 +3381,7 @@ class TEIHTMLConverter:
     def get_perseus_source_info(self) -> tuple[str, str, str]:
         return parse_perseus_file_info(self.xml_path.name)
 
-    def build_perseus_citation_html(self) -> str:
+    def build_perseus_citation_html(self, oct_href: str = OCT_PAGE_FILENAME) -> str:
         """Perseus 재사용 지침에 맞는 표준 서지 표기 + 공식 홈페이지 링크 생성."""
         header = self._find_first(self.root, ["teiHeader"])
         author = self.doc_author or "Plato"
@@ -3435,8 +3439,9 @@ class TEIHTMLConverter:
             editor = "John Burnet"
 
         pub_info = ", ".join(x for x in [f"{pub_place}: {publisher}" if pub_place and publisher else (pub_place or publisher), pub_date] if x)
+        oct_link = quote_href(oct_href) if oct_href else OCT_PAGE_FILENAME
         return (
-            f"{esc(author)}, {esc(monogr_title)}, ed. {esc(editor)} ({esc(pub_info)}). "
+            f"<a href=\"{esc(oct_link)}\">{esc(author)}, {esc(monogr_title)}, ed. {esc(editor)} ({esc(pub_info)})</a>. "
             f"Perseus Digital Library "
             f"(<a href=\"{esc(PERSEUS_SITE_URL)}\" target=\"_blank\" rel=\"noopener noreferrer\">{esc(PERSEUS_SITE_URL)}</a>)."
         )
@@ -3464,7 +3469,7 @@ class TEIHTMLConverter:
         extractor.close()
         return extractor.finalize()
 
-    def convert(self, index_href: str = "index.html") -> str:
+    def convert(self, index_href: str = "index.html", oct_href: str = OCT_PAGE_FILENAME) -> str:
         doc_title, header_html = self.extract_header()
         body_el = self._find_first(self.root, ["text", "body"])
         if body_el is None:
@@ -3496,7 +3501,7 @@ class TEIHTMLConverter:
         section_nav_html = self.build_section_nav_html()
 
         tlg_id, canonical_xml, perseus_url = self.get_perseus_source_info()
-        citation_html = self.build_perseus_citation_html()
+        citation_html = self.build_perseus_citation_html(oct_href=oct_href)
         encoded_index = quote_href(index_href)
         perseus_label = f"PerseusDL ({tlg_id or 'tlg0059'} @ {PERSEUS_COMMIT_SHORT})"
 
@@ -4549,9 +4554,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   body.marker-burnet .document-body .milestone[data-tip*='ed=Burnet'] {
     display: inline;
     font-family: ui-monospace, "Consolas", monospace;
-    font-size: 0.66em;
+    font-size: 0.68em;
     font-weight: 600;
-    color: #857966;
+    color: #366590;
     background: transparent;
     padding: 0 2px 0 1px;
     border-radius: 0;
@@ -5778,7 +5783,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
 
         if (isStephanusQuery && !targetMilestone) {
-          const allMilestones = Array.from(document.querySelectorAll(".document-body .milestone"));
+          const allMilestones = Array.from(document.querySelectorAll(".document-body .milestone:not(.burnet-line-ms)"));
           const exactMs = allMilestones.find(
             (el) => el.textContent.replace(/[{}]/g, "").trim().toLowerCase() === normQuery.toLowerCase()
           );
@@ -5797,7 +5802,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         function countHitSections(marks) {
           if (!docBody || !marks.length) return 0;
-          const nodes = docBody.querySelectorAll(".milestone, mark.search-hit");
+          const nodes = docBody.querySelectorAll(".milestone:not(.burnet-line-ms), mark.search-hit");
           let curSecKey = "__pre__";
           const hitSecs = new Set();
           for (const el of nodes) {
@@ -8881,7 +8886,7 @@ def build_index_html(entries: list[dict[str, object]], folder_name: str = "") ->
       </section>""")
 
     index_citation_html = (
-        f"Plato, Platonis Opera, ed. John Burnet (Oxford: Clarendon Press, 1900–1907). "
+        f"<a href=\"{esc(OCT_PAGE_FILENAME)}\">Plato, Platonis Opera, ed. John Burnet (Oxford: Clarendon Press, 1900–1907)</a>. "
         f"Perseus Digital Library "
         f"(<a href=\"{esc(PERSEUS_SITE_URL)}\" target=\"_blank\" rel=\"noopener noreferrer\">{esc(PERSEUS_SITE_URL)}</a>)."
     )
@@ -8948,10 +8953,702 @@ def build_index_html(entries: list[dict[str, object]], folder_name: str = "") ->
     )
 
 
-def convert_directory(input_dir: Path, out_dir: Path, audit: bool = False) -> None:
+
+# ----------------------------------------------------------------------
+# Burnet OCT PDF 다운로드 및 6권(3x2) 목차 페이지 (oct.html)
+# ----------------------------------------------------------------------
+OCT_VOLUMES_SPEC: list[dict[str, object]] = [
+    {
+        "id": "vol-1",
+        "title": "Tomus I",
+        "subtitle": "Tetralogiae I–II (1900; ed. 2, 1905)",
+        "pdf": "platonisopera01platuoft.pdf",
+        "ia_url": "https://archive.org/details/platonisopera01platuoft",
+        "groups": [
+            (
+                "Tetralogia I",
+                [
+                    ("tlg001", "Euthyphro", None, "2a–16a", "tlg0059.tlg001.perseus-grc1 Euthyphro.xml"),
+                    ("tlg002", "Apology", None, "17a–42a", "tlg0059.tlg002.perseus-grc2 Apology.xml"),
+                    ("tlg003", "Crito", None, "43a–54e", "tlg0059.tlg003.perseus-grc2 Crito.xml"),
+                    ("tlg004", "Phaedo", None, "57a–118a", "tlg0059.tlg004.perseus-grc2 Phaedo.xml"),
+                ],
+            ),
+            (
+                "Tetralogia II",
+                [
+                    ("tlg005", "Cratylus", None, "383a–440e", "tlg0059.tlg005.perseus-grc2 Cratylus.xml"),
+                    ("tlg006", "Theaetetus", None, "142a–210d", "tlg0059.tlg006.perseus-grc2 Theaetetus.xml"),
+                    ("tlg007", "Sophist", None, "216a–268d", "tlg0059.tlg007.perseus-grc2 Sophist.xml"),
+                    ("tlg008", "Statesman", None, "257a–311c", "tlg0059.tlg008.perseus-grc2 Statesman.xml"),
+                ],
+            ),
+        ],
+    },
+    {
+        "id": "vol-2",
+        "title": "Tomus II",
+        "subtitle": "Tetralogiae III–IV (1901; ed. 2, 1910)",
+        "pdf": "platonisopera02platuoft.pdf",
+        "ia_url": "https://archive.org/details/platonisopera02platuoft",
+        "groups": [
+            (
+                "Tetralogia III",
+                [
+                    ("tlg009", "Parmenides", None, "126a–166c", "tlg0059.tlg009.perseus-grc2 Parmenides.xml"),
+                    ("tlg010", "Philebus", None, "11a–67b", "tlg0059.tlg010.perseus-grc2 Philebus.xml"),
+                    ("tlg011", "Symposium", None, "172a–223d", "tlg0059.tlg011.perseus-grc2 Symposium.xml"),
+                    ("tlg012", "Phaedrus", None, "227a–279c", "tlg0059.tlg012.perseus-grc2 Phaedrus.xml"),
+                ],
+            ),
+            (
+                "Tetralogia IV",
+                [
+                    ("tlg013", "Alcibiades 1", None, "103a–135e", "tlg0059.tlg013.perseus-grc2 Alcibiades 1.xml"),
+                    ("tlg014", "Alcibiades 2", None, "138a–151c", "tlg0059.tlg014.perseus-grc2 Alcibiades 2.xml"),
+                    ("tlg015", "Hipparchus", None, "225a–232c", "tlg0059.tlg015.perseus-grc2 Hipparchus.xml"),
+                    ("tlg016", "Lovers", None, "132a–139a", "tlg0059.tlg016.perseus-grc2 Lovers.xml"),
+                ],
+            ),
+        ],
+    },
+    {
+        "id": "vol-3",
+        "title": "Tomus III",
+        "subtitle": "Tetralogiae V–VII (1903)",
+        "pdf": "platonisopera03platuoft.pdf",
+        "ia_url": "https://archive.org/details/platonisopera03platuoft",
+        "groups": [
+            (
+                "Tetralogia V",
+                [
+                    ("tlg017", "Theages", None, "121a–131a", "tlg0059.tlg017.perseus-grc2 Theages.xml"),
+                    ("tlg018", "Charmides", None, "153a–176d", "tlg0059.tlg018.perseus-grc2 Charmides.xml"),
+                    ("tlg019", "Laches", None, "178a–201c", "tlg0059.tlg019.perseus-grc2 Laches.xml"),
+                    ("tlg020", "Lysis", None, "203a–223b", "tlg0059.tlg020.perseus-grc2 Lysis.xml"),
+                ],
+            ),
+            (
+                "Tetralogia VI",
+                [
+                    ("tlg021", "Euthydemus", None, "271a–307c", "tlg0059.tlg021.perseus-grc2 Euthydemus.xml"),
+                    ("tlg022", "Protagoras", None, "309a–362a", "tlg0059.tlg022.perseus-grc2 Protagoras.xml"),
+                    ("tlg023", "Gorgias", None, "447a–527e", "tlg0059.tlg023.perseus-grc2 Gorgias.xml"),
+                    ("tlg024", "Meno", None, "70a–100c", "tlg0059.tlg024.perseus-grc2 Meno.xml"),
+                ],
+            ),
+            (
+                "Tetralogia VII",
+                [
+                    ("tlg025", "Hippias Major", "Greater Hippias", "281a–304e", "tlg0059.tlg025.perseus-grc2 Greater Hippias.xml"),
+                    ("tlg026", "Hippias Minor", "Lesser Hippias", "363a–376c", "tlg0059.tlg026.perseus-grc2 Lesser Hippias.xml"),
+                    ("tlg027", "Ion", None, "530a–542b", "tlg0059.tlg027.perseus-grc2 Ion.xml"),
+                    ("tlg028", "Menexenus", None, "234a–249e", "tlg0059.tlg028.perseus-grc2 Menexenus.xml"),
+                ],
+            ),
+        ],
+    },
+    {
+        "id": "vol-4",
+        "title": "Tomus IV",
+        "subtitle": "Tetralogia VIII (1902 / 1905)",
+        "pdf": "platonisopera04platuoft.pdf",
+        "ia_url": "https://archive.org/details/platonisopera04platuoft",
+        "groups": [
+            (
+                "Tetralogia VIII",
+                [
+                    ("tlg029", "Cleitophon", None, "406a–410e", "tlg0059.tlg029.perseus-grc2 Cleitophon.xml"),
+                    ("tlg030", "Republic I–X", None, "327a–621d", "tlg0059.tlg030.perseus-grc2 Republic.xml"),
+                    ("tlg031", "Timaeus", None, "17a–92c", "tlg0059.tlg031.perseus-grc2 Timaeus.xml"),
+                    ("tlg032", "Critias", None, "106a–121c", "tlg0059.tlg032.perseus-grc2 Critias.xml"),
+                ],
+            ),
+        ],
+    },
+    {
+        "id": "vol-5-1",
+        "title": "Tomus V, Pars I",
+        "subtitle": "Tetralogia IX (Pars I): Minos, Laws I–VIII (1907)",
+        "pdf": "p1platonisopera05platuoft.pdf",
+        "ia_url": "https://archive.org/details/p1platonisopera05platuoft",
+        "groups": [
+            (
+                "Tetralogia IX (Part I)",
+                [
+                    ("tlg033", "Minos", None, "313a–321d", "tlg0059.tlg033.perseus-grc2 Minos.xml"),
+                    ("tlg034", "Laws I–VIII", None, "624a–850d", "tlg0059.tlg034.perseus-grc2 Laws.xml"),
+                ],
+            ),
+        ],
+    },
+    {
+        "id": "vol-5-2",
+        "title": "Tomus V, Pars II",
+        "subtitle": "Tetralogia IX (Pars II), Definitions & Spuria (1907)",
+        "pdf": "p2platonisopera05platuoft.pdf",
+        "ia_url": "https://archive.org/details/p2platonisopera05platuoft",
+        "groups": [
+            (
+                "Tetralogia IX (Part II)",
+                [
+                    ("tlg034", "Laws IX–XII", None, "853a–969d", "tlg0059.tlg034.perseus-grc2 Laws.xml"),
+                    ("tlg035", "Epinomis", None, "973a–992e", "tlg0059.tlg035.perseus-grc2 Epinomis.xml"),
+                    ("tlg036", "Letters", None, "309a–363e", "tlg0059.tlg036.perseus-grc2 Letters.xml"),
+                ],
+            ),
+            (
+                "Appendix (PDF only)",
+                [
+                    ("", "Definitions", None, "411a–416a", ""),
+                    ("", "Spuria (De Iusto, De Virtute, Demodocus, Sisyphus, Eryxias, Axiochus)", None, "364a–406a", ""),
+                ],
+            ),
+        ],
+    },
+]
+
+OCT_HTML_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platonis Opera (Burnet OCT) — __SITE_TITLE__</title>
+  <meta name="generator" content="ALEXANDREIA Press TEI-to-HTML Converter (Since __EDITION_SINCE__)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3ede0;
+      --surface: #faf6ec;
+      --border: #d5cab4;
+      --border-hover: #204468;
+      --text: #252019;
+      --text-muted: #625849;
+      --accent: #204468;
+      --accent-soft: #e6ecf0;
+      --steph: #366590;
+      --shadow: 0 1px 3px rgba(37, 32, 25, 0.06);
+      --shadow-hover: 0 4px 12px rgba(32, 68, 104, 0.12);
+      --ui-font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--ui-font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3.5rem;
+    }
+
+    /* index.html / 대화편 문서와 동일한 헤더 (제목 클릭 시 홈으로 이동) */
+    .header-top {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin: 0 -1.25rem;
+      padding: 1.25rem 1.25rem 0.9rem;
+      background-color: var(--bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .header-top.is-scrolled {
+      border-bottom-color: #c5b89e;
+      box-shadow: 0 4px 14px rgba(37, 32, 25, 0.10);
+    }
+
+    .header-top h1 {
+      margin: 0;
+      font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .header-top h1 a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.14s ease;
+    }
+
+    .header-top h1 a:hover {
+      color: var(--accent);
+    }
+
+    .header-top .subtitle {
+      margin: 0.25rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      font-family: "Noto Serif", "Noto Sans KR", Georgia, serif;
+    }
+
+    .header-top .subtitle a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .header-top .subtitle a:hover {
+      text-decoration: underline;
+    }
+
+    .header-top .subtitle .crumb-sep {
+      margin: 0 0.35rem;
+      color: #968a77;
+    }
+
+    .header-top .subtitle .crumb-current {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .site-meta-header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sources {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .source-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .source-label {
+      font-weight: 600;
+      color: var(--text);
+      min-width: 128px;
+    }
+
+    .source-val {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .sources a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .sources a:hover {
+      text-decoration: underline;
+    }
+
+    /* 3 x 2 Tomus 카드 그리드 */
+    .volumes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+      align-items: stretch;
+    }
+
+    .volume-card {
+      background: rgba(250, 246, 236, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.05rem 1.1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .volume-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .volume-title {
+      margin: 0;
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 1.14rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+
+    .volume-sub {
+      margin: 0.16rem 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.34rem 0.72rem;
+      border-radius: 7px;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #faf6ec;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-pdf:hover {
+      background: #173350;
+      border-color: #173350;
+    }
+
+    .pdf-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 0.7rem;
+      margin: 0 0 0.7rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .pdf-meta a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: var(--ui-font);
+      font-size: 0.74rem;
+    }
+
+    .pdf-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .tetralogy-block + .tetralogy-block {
+      margin-top: 0.75rem;
+    }
+
+    .tetralogy-label {
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #efe8d8;
+      border-radius: 5px;
+      padding: 0.2rem 0.55rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .toc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .toc-table tr {
+      border-bottom: 1px solid #e7decb;
+    }
+
+    .toc-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .toc-table td {
+      padding: 0.3rem 0.32rem;
+      vertical-align: baseline;
+    }
+
+    .toc-en {
+      font-family: "Noto Serif", Georgia, serif;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .toc-en a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .toc-en a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .alt-name {
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .toc-en.is-appendix {
+      font-weight: 400;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .toc-steph {
+      text-align: right;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--steph);
+    }
+
+    footer {
+      margin-top: 2.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .footer-left,
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .footer-links {
+      margin-left: auto;
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 1080px) {
+      .volumes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 0.95rem 2.5rem;
+      }
+      .header-top {
+        margin: 0 -0.95rem;
+        padding: 0.7rem 0.95rem;
+      }
+      .header-top h1 {
+        font-size: 1.35rem;
+        line-height: 1.25;
+      }
+      .header-top .subtitle {
+        font-size: 0.82rem;
+      }
+      .site-meta-header {
+        padding-bottom: 0.85rem;
+        margin-bottom: 1.1rem;
+      }
+      .volumes-grid {
+        grid-template-columns: 1fr;
+      }
+      .source-label {
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-top" id="headerTop">
+      <div>
+        <h1><a href="index.html">__SITE_TITLE__</a></h1>
+        <p class="subtitle">
+          <a href="index.html">__SITE_SUBTITLE_PREFIX__</a>
+          <span class="crumb-sep">&gt;</span>
+          <span class="crumb-current">Platonis Opera (Burnet OCT)</span>
+        </p>
+      </div>
+    </div>
+
+    <header class="site-meta-header">
+      <div class="sources">
+        <div class="source-row">
+          <span class="source-label">Credit</span>
+          <span class="source-val">Plato, Platonis Opera, ed. John Burnet (Oxford: Clarendon Press, 1900–1907). Perseus Digital Library (<a href="__PERSEUS_SITE_URL__" target="_blank" rel="noopener noreferrer">__PERSEUS_SITE_URL__</a>).</span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">Original Source</span>
+          <span class="source-val">University of Toronto Robarts Library via <a href="https://archive.org/search?query=platonisopera+platuoft" target="_blank" rel="noopener noreferrer">Internet Archive</a> (Public Domain, 6 PDF volumes).</span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">This Repository</span>
+          <span class="source-val"><a href="https://classicaholic.synology.me/Plato/" target="_blank" rel="noopener noreferrer">https://classicaholic.synology.me/Plato/</a> · <a href="__THIS_REPO_URL__" target="_blank" rel="noopener noreferrer">__THIS_REPO_URL__</a></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="volumes-grid">
+__VOLUMES_HTML__
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-left">
+        <span><b>Related Sites :</b></span>
+        <a href="https://classicaholic.synology.me/" target="_blank" rel="noopener noreferrer">ALEXANDREIA</a>
+        <span>·</span>
+        <a href="https://classicaholic.synology.me/Homer/" target="_blank" rel="noopener noreferrer">Homer’s Epics</a>
+        <span>·</span>
+        <a href="https://classicaholic.synology.me/Lexicon/" target="_blank" rel="noopener noreferrer">Ancient Greek Lexicon</a>
+      </div>
+      <div class="footer-links">
+        <span>ALEXANDREIA Press</span>
+        <span>·</span>
+        <span>Est. 2022</span>
+        <span>·</span>
+        <a href="mailto:alexandreia.press@gmail.com">alexandreia.press@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const headerTop = document.getElementById("headerTop");
+      if (!headerTop) return;
+      function onScroll() {
+        headerTop.classList.toggle("is-scrolled", window.scrollY > 4);
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+  <!-- GoatCounter 트래킹 스크립트 -->
+  <script data-goatcounter="https://classicaholic.synology.me/count"
+          async src="//classicaholic.synology.me/count.js"></script>
+</body>
+</html>"""
+
+
+def build_oct_html(
+    entries: list[dict[str, object]] | None = None,
+    pdf_dir: str = OCT_PDF_DIR,
+    xml_dir: str = OCT_XML_DIR,
+) -> str:
+    """Burnet OCT 6책 PDF 다운로드 및 영어 목차(3x2 그리드, XML 파일 링크) oct.html 생성."""
+    xml_by_tlg: dict[str, str] = {}
+    if entries:
+        for e in entries:
+            tid = str(e.get("tlg_id", ""))
+            src_xml = str(e.get("src", ""))
+            if tid and src_xml:
+                xml_by_tlg[tid] = src_xml
+
+    pdf_prefix = pdf_dir.strip().strip("/")
+    pdf_prefix = f"{pdf_prefix}/" if pdf_prefix else ""
+
+    xml_prefix = xml_dir.strip().strip("/")
+    xml_prefix = f"{xml_prefix}/" if xml_prefix else ""
+
+    vol_cards: list[str] = []
+    for vol in OCT_VOLUMES_SPEC:
+        pdf_name = str(vol["pdf"])
+        pdf_href = quote_href(f"{pdf_prefix}{pdf_name}")
+        ia_url = str(vol["ia_url"])
+
+        group_blocks: list[str] = []
+        for g_label, items in vol["groups"]:
+            rows: list[str] = []
+            for tlg_id, en_title, alt_en, steph, fallback_xml in items:
+                target_xml = xml_by_tlg.get(tlg_id, fallback_xml) if tlg_id else ""
+                alt_span = f' <span class="alt-name">/ {esc(alt_en)}</span>' if alt_en else ""
+                if target_xml:
+                    link_href = quote_href(f"{xml_prefix}{target_xml}")
+                    title_cell = (
+                        f'<td class="toc-en"><a href="{esc(link_href)}" '
+                        f'target="_blank" rel="noopener noreferrer" '
+                        f'title="{esc(target_xml)}">{esc(en_title)}{alt_span}</a></td>'
+                    )
+                else:
+                    title_cell = f'<td class="toc-en is-appendix">{esc(en_title)}{alt_span}</td>'
+                rows.append(
+                    f'            <tr>{title_cell}<td class="toc-steph">{esc(steph)}</td></tr>'
+                )
+            group_blocks.append(f"""        <div class="tetralogy-block">
+          <div class="tetralogy-label">{esc(g_label)}</div>
+          <table class="toc-table">
+{chr(10).join(rows)}
+          </table>
+        </div>""")
+
+        vol_cards.append(f"""      <section class="volume-card" id="{esc(str(vol['id']))}">
+        <div class="volume-head">
+          <div>
+            <h2 class="volume-title">{esc(str(vol['title']))}</h2>
+            <p class="volume-sub">{esc(str(vol['subtitle']))}</p>
+          </div>
+          <a class="btn-pdf" href="{esc(pdf_href)}" download>Download PDF</a>
+        </div>
+        <div class="pdf-meta">
+          <span>{esc(pdf_name)}</span>
+          <a href="{esc(ia_url)}" target="_blank" rel="noopener noreferrer">Archive.org ↗</a>
+        </div>
+{chr(10).join(group_blocks)}
+      </section>""")
+
+    return (
+        OCT_HTML_TEMPLATE
+        .replace("__SITE_TITLE__", esc(SITE_TITLE))
+        .replace("__SITE_SUBTITLE_PREFIX__", esc(SITE_SUBTITLE_PREFIX))
+        .replace("__EDITION_SINCE__", esc(EDITION_SINCE))
+        .replace("__PERSEUS_SITE_URL__", esc(PERSEUS_SITE_URL))
+        .replace("__THIS_REPO_URL__", esc(THIS_REPO_URL))
+        .replace("__VOLUMES_HTML__", "\n".join(vol_cards))
+    )
+
+
+def convert_directory(input_dir: Path, out_dir: Path, audit: bool = False, pdf_dir: str = OCT_PDF_DIR, xml_dir: str = OCT_XML_DIR) -> None:
     xml_files = sorted(input_dir.rglob("*.xml"))
     out_dir.mkdir(parents=True, exist_ok=True)
     index_path = out_dir / "index.html"
+    oct_path = out_dir / OCT_PAGE_FILENAME
 
     converted: list[dict[str, object]] = []
     audit_blocks: list[str] = []
@@ -8966,10 +9663,11 @@ def convert_directory(input_dir: Path, out_dir: Path, audit: bool = False) -> No
         rel_path = xml_file.relative_to(input_dir)
         target_html = (out_dir / rel_path).with_suffix(".html")
         rel_to_index = Path(os.path.relpath(index_path, start=target_html.parent)).as_posix()
+        rel_to_oct = Path(os.path.relpath(oct_path, start=target_html.parent)).as_posix()
 
         try:
             converter = TEIHTMLConverter(xml_file)
-            html_output = converter.convert(index_href=rel_to_index)
+            html_output = converter.convert(index_href=rel_to_index, oct_href=rel_to_oct)
             target_html.parent.mkdir(parents=True, exist_ok=True)
             target_html.write_text(html_output, encoding="utf-8")
             tlg_id, canonical_xml, perseus_url = converter.get_perseus_source_info()
@@ -9001,6 +9699,11 @@ def convert_directory(input_dir: Path, out_dir: Path, audit: bool = False) -> No
         )
         print(f"\n목차 생성 완료: {index_path}")
 
+        oct_path.write_text(
+            build_oct_html(converted, pdf_dir=pdf_dir, xml_dir=xml_dir), encoding="utf-8"
+        )
+        print(f"OCT PDF 안내 페이지 생성 완료: {oct_path}")
+
         search_js, total_secs = build_search_index_js(converted)
         search_path = out_dir / "search_index.js"
         search_path.write_text(search_js, encoding="utf-8")
@@ -9029,6 +9732,14 @@ def main() -> None:
         "--audit", action="store_true",
         help="대화편 유형 판별 결과, 규칙별 추정 건수, 경계 서술 문장 리포트를 출력합니다."
     )
+    parser.add_argument(
+        "--pdf-dir", default=OCT_PDF_DIR,
+        help=f"oct.html 내 Burnet OCT PDF 파일 상대 경로 접두사 (기본값: {OCT_PDF_DIR!r}, 루트는 '')"
+    )
+    parser.add_argument(
+        "--xml-dir", default=OCT_XML_DIR,
+        help=f"oct.html 내 XML 파일 상대 경로 접두사 (기본값: {OCT_XML_DIR!r}, 루트는 '')"
+    )
     args = parser.parse_args()
 
     if not args.input_path.exists():
@@ -9036,7 +9747,7 @@ def main() -> None:
 
     if args.input_path.is_dir():
         out_dir = args.output or (args.input_path / "html_output")
-        convert_directory(args.input_path, out_dir, audit=args.audit)
+        convert_directory(args.input_path, out_dir, audit=args.audit, pdf_dir=args.pdf_dir, xml_dir=args.xml_dir)
     else:
         out_path = args.output or args.input_path.with_suffix(".html")
         converter = TEIHTMLConverter(args.input_path)
