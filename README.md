@@ -17,7 +17,7 @@ A corrected TEI P5 XML corpus of all 36 works attributed to Plato (`TLG 0059`), 
 - **Web Reading Pages:** `index.html`, 36 per-work pages (`tlg0059.tlg*.perseus-grc*.html`), Burnet OCT scan archive (`oct.html`), and bilingual editorial notes (`about.html` / `about_kor.html`).
 - **Reading & Analytical Features:** Stephanus/Burnet lineation toggles, critical-apparatus visualization (`<del>`, `<add>`, `<gap>`, `<cit>`, `<l>`), sticky navigation bars for multi-part works, automated page-boundary merging (1,051 merges), and frame-narrative / nested-speech visualization (2,383 nested speeches).
 - **Search & Input:** Full-text search across 8,559 Stephanus sections (`search_index.js`), classical citation filtering (178 citations across 39 sources), real-time Greek Beta Code input, and Exact / Lemma search (`/morpheus/lookup` + `diorisis_lemmas.js`, with standalone table fallback on static hosts).
-- **Build & Indexing Pipeline:** `inject_burnet_lines_to_xml.py`, `manual_pdf_overrides.json`, `xml_to_html_plato.py`, and `search_index.js` for reproducing the line-numbered XML and HTML outputs.
+- **Build & Indexing Pipeline:** `inject_burnet_lines_to_xml.py`, `manual_pdf_overrides.json`, `xml_to_html_plato.py`, `build_diorisis_lemmas.py`, `diorisis_lemmas.js`, and `search_index.js` for reproducing the line-numbered XML, HTML pages, and full-text/lemma search indexes.
 
 ## Sources & Credits
 - **Base Print Edition:** John Burnet (ed.), *Platonis Opera*, Tomi I–V (Oxford: Clarendon Press, 1900–1907); PDF scans via Internet Archive (indexed in `oct.html`).
