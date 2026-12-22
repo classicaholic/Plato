@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+type: dataset
+title: "Plato’s Dialogues - Complete Works: Burnet OCT Line-Numbered TEI P5 XML & Digital Reading Edition"
+message: "If you use this XML corpus, Burnet OCT lineation, or digital reading edition, please cite it as below."
+authors:
+  - family-names: "Kim"
+    given-names: "Byung-hwak"
+    affiliation: "ALEXANDREIA Press"
+    email: "alexandreia.press@gmail.com"
+version: "2026.12.22"
+date-released: 2026-12-22
+license: "CC-BY-SA-4.0"
+repository-code: "https://github.com/classicaholic/Plato"
+url: "https://www.alexandreia.info/Plato/"
+abstract: "A corrected TEI P5 XML corpus and interactive digital reading edition of all 36 works of Plato (TLG 0059), based on Perseus Digital Library and enriched with 71,652 John Burnet Oxford Classical Texts (OCT) line milestones, 783 manually audited sections, and automated frame-narrative visualization."
+keywords:
+  - "Ancient Greek"
+  - "Plato"
+  - "TLG 0059"
+  - "TEI XML"
+  - "Perseus Digital Library"
+  - "Burnet OCT"
+  - "Digital Classics"

@@ -1,0 +1,3308 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Μίνως — Plato’s Dialogues - Complete Works</title>
+<meta name="generator" content="ALEXANDREIA Press TEI-to-HTML Converter (Since 2026)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3ede0;
+    --surface: #faf6ec;
+    --paper: #faf6ec;
+    --ink: #252019;
+    --text: #252019;
+    --muted: #625849;
+    --border: #d5cab4;
+    --accent: #204468;
+    --accent-soft: #e6ecf0;
+    --nested-speaker: #736858;
+    --nested-text: #827664;
+    --reader-max: 1320px;
+    --greek-font: "Gentium Plus", "New Athena Unicode", "Noto Serif", "Palatino Linotype", Georgia, serif;
+    --ui-font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  body.narrow-mode {
+    --reader-max: 1060px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Gentium Plus", "New Athena Unicode", "Palatino Linotype", "Noto Serif", "Times New Roman", serif;
+    line-height: 1.9;
+    font-size: 18px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* index.html / oct.html / about.html과 100% 통일된 상단 사이트 헤더 (1360px -> 내부 유효폭 1320px) */
+  .site-header-wrap {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    font-family: var(--ui-font);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .site-header-wrap .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin: 0 -1.25rem;
+    padding: 1.25rem 1.25rem 0.9rem;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .site-header-wrap .header-top h1 {
+    margin: 0;
+    font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .site-header-wrap .header-top h1 a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.14s ease;
+  }
+  .site-header-wrap .header-top h1 a:hover {
+    color: var(--accent);
+  }
+  .site-header-wrap .header-top .subtitle {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+    font-family: "Noto Serif", "Noto Sans KR", Georgia, serif;
+  }
+  .site-header-wrap .header-top .subtitle a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .site-header-wrap .header-top .subtitle a:hover {
+    text-decoration: underline;
+  }
+  .site-header-wrap .header-top .subtitle .crumb-sep {
+    margin: 0 0.35rem;
+    color: #968a77;
+  }
+  .site-header-wrap .header-top .subtitle .crumb-current {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .site-meta-header {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 1.15rem;
+  }
+  .sources {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .source-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+  .source-label {
+    font-weight: 600;
+    color: var(--text);
+    min-width: 128px;
+  }
+  .source-val {
+    flex: 1;
+    min-width: 200px;
+  }
+  .sources a {
+    color: var(--accent);
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .sources a:hover {
+    text-decoration: underline;
+  }
+
+  /* 스크롤 시 상단 고정 툴바 + 검색창 (기본 Wide 1320px / Narrow 1060px 가변) */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 150;
+    margin-top: 1rem;
+    background: var(--bg);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0.48rem 0;
+    font-family: var(--ui-font);
+    font-size: 13px;
+    transition: box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .toolbar.is-scrolled {
+    border-bottom-color: #c5b89e;
+    box-shadow: 0 4px 14px rgba(37, 32, 25, 0.10);
+  }
+  .toolbar.has-stuck-subbar {
+    border-bottom-color: var(--border);
+    box-shadow: none;
+  }
+  .toolbar-inner {
+    width: calc(100% - 2.5rem);
+    max-width: var(--reader-max);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem 0.65rem;
+    align-items: center;
+    transition: max-width 0.2s ease;
+  }
+  .toolbar-title-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: auto;
+    min-width: 0;
+  }
+  .toolbar-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 4px;
+    border-radius: 6px;
+    transition: background-color 0.14s ease, color 0.14s ease;
+    flex-shrink: 0;
+  }
+  .toolbar-home:hover {
+    background: var(--accent-soft);
+    color: #173350;
+  }
+  .toolbar-crumb-sep {
+    color: #968a77;
+    font-size: 0.95rem;
+    font-weight: 500;
+    user-select: none;
+    flex-shrink: 0;
+  }
+  .toolbar .title-mini {
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toolbar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .toolbar-actions button {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 500;
+    font-family: inherit;
+    line-height: 1.35;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .toolbar-actions button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .toolbar-actions button.active {
+    background: var(--accent);
+    color: #faf6ec;
+    border-color: var(--accent);
+  }
+  .marker-mode-seg {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .marker-mode-seg button {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .marker-mode-seg button + button {
+    border-left: 1px solid var(--border);
+  }
+  .marker-mode-seg button:hover:not(.active) {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .marker-mode-seg button.active {
+    background: var(--accent);
+    color: #faf6ec;
+    font-weight: 600;
+  }
+
+  /* 검색창 + [Exact Match | Lemma Search] + [αβγ] + [Search] */
+  .search-box {
+    width: 590px;
+    max-width: 100%;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .search-input-wrap {
+    display: flex;
+    align-items: stretch;
+    gap: 0.32rem;
+  }
+  .search-field {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+  }
+  .search-icon {
+    position: absolute;
+    left: 0.65rem;
+    width: 14px;
+    height: 14px;
+    color: var(--muted);
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+  .search-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.42rem 0.65rem 0.42rem 1.95rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: var(--greek-font);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search-box input::placeholder {
+    font-family: var(--ui-font);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .search-box input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(32, 68, 104, 0.14);
+  }
+  .greek-mode-btn {
+    flex-shrink: 0;
+    padding: 0 0.56rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--muted);
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    user-select: none;
+  }
+  .greek-mode-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .greek-mode-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #faf6ec;
+  }
+  .search-mode-seg {
+    flex-shrink: 0;
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+    transition: opacity 0.14s ease;
+  }
+  .search-mode-seg.is-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .search-mode-seg .seg-btn {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 0 0.52rem;
+    font-family: var(--ui-font);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+    user-select: none;
+  }
+  .search-mode-seg .seg-btn + .seg-btn {
+    border-left: 1px solid var(--border);
+  }
+  .search-mode-seg .seg-btn:hover:not(.active) {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .search-mode-seg .seg-btn.active {
+    background: var(--accent);
+    color: #faf6ec;
+    font-weight: 600;
+  }
+  .search-submit-btn {
+    flex-shrink: 0;
+    padding: 0 0.74rem;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent);
+    color: #faf6ec;
+    font-family: var(--ui-font);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+    user-select: none;
+  }
+  .search-submit-btn:hover {
+    background: #173350;
+    border-color: #173350;
+  }
+  .greek-keymap-hint {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    right: 0;
+    z-index: 95;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.55rem;
+    padding: 0.4rem 0.65rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(37, 32, 25, 0.10);
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .greek-keymap-hint::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -0.45rem;
+    height: 0.45rem;
+  }
+  .search-box.greek-on.hint-open .greek-keymap-hint,
+  .search-box.greek-on:has(.greek-mode-btn:hover) .greek-keymap-hint,
+  .search-box.greek-on .greek-keymap-hint:hover {
+    display: flex;
+  }
+  .greek-keymap-hint b {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .greek-keymap-hint .hint-sep { color: #b9ac95; }
+
+  /* 본문 독서 카드: 기본 Wide(1320px)로 상단 헤더와 일치, Narrow 토글 시 1060px로 축소 */
+  .container {
+    width: calc(100% - 2.5rem);
+    max-width: var(--reader-max);
+    margin: 22px auto 64px;
+    padding: 34px 44px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(37, 32, 25, 0.06);
+    transition: max-width 0.2s ease;
+  }
+  .header-card, .legend-card {
+    font-family: var(--ui-font);
+    font-size: 13.5px;
+    line-height: 1.6;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    background: #f5efe2;
+  }
+  .header-card summary, .legend-card summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  .meta-table th, .meta-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 6px 8px;
+    border-top: 1px solid #e0d7c5;
+  }
+  .meta-table th { width: 150px; color: #594f41; font-weight: 600; }
+  .meta-table a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  .meta-table a:hover { text-decoration: underline; }
+  .meta-line { margin-bottom: 3px; }
+  .meta-line:last-child { margin-bottom: 0; }
+  .meta-tag { color: #6e6352; font-size: 0.88em; }
+  .rev-details { margin-top: 10px; }
+  .rev-details ul { margin: 6px 0 0 18px; padding: 0; }
+
+  /* 이중 언어 범례 */
+  .legend-lang-block {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e0d7c5;
+  }
+  .legend-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 14px;
+  }
+  .legend-cit {
+    border-left: 3px solid #a89c87;
+    padding-left: 6px;
+  }
+
+  /* 범례 아래 통합 Sticky 바 (검색 결과·Lemma 어형 선택 + Book/Speech/Letter 이동 바) */
+  .doc-sticky-subbar {
+    position: sticky;
+    top: calc(var(--toolbar-h, 54px) - 1px);
+    z-index: 60;
+    margin: 0 -44px 20px;
+    background: rgba(250, 246, 236, 0.98);
+    backdrop-filter: blur(6px);
+    transition: box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .doc-sticky-subbar.is-empty {
+    display: none;
+    margin: 0;
+  }
+  .doc-sticky-subbar.is-stuck {
+    box-shadow: 0 5px 14px rgba(37, 32, 25, 0.11);
+  }
+
+  .doc-search-panel {
+    display: none;
+    padding: 10px 44px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--ui-font);
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+  .doc-search-panel.active {
+    display: block;
+  }
+  .doc-search-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem 0.9rem;
+  }
+  .doc-search-status {
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    line-height: 1.5;
+  }
+  .status-prefix {
+    color: var(--muted);
+    font-weight: 500;
+    margin-right: 0.32em;
+  }
+  .status-query {
+    font-family: var(--greek-font);
+    font-weight: 700;
+    color: var(--text);
+    font-size: 1.04em;
+  }
+  .status-lemma-note {
+    color: var(--muted);
+    font-weight: 500;
+    margin-left: 0.28em;
+  }
+  .status-lemma-grc {
+    font-family: var(--greek-font);
+    font-weight: 600;
+    color: var(--text);
+  }
+  .status-sep {
+    color: #a89c87;
+    font-weight: 400;
+    margin: 0 0.34em;
+  }
+  .status-stats {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .status-empty {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .doc-search-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .doc-hit-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 2px;
+  }
+  .doc-hit-nav.is-hidden {
+    display: none;
+  }
+  .doc-hit-counter {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    min-width: 54px;
+    text-align: center;
+  }
+  .doc-search-controls button {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 0.24rem 0.62rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: inherit;
+    user-select: none;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .doc-search-controls button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .doc-search-controls .filter-toggle-btn {
+    color: var(--muted);
+  }
+  .doc-search-controls .filter-toggle-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #faf6ec;
+    font-weight: 500;
+  }
+  .doc-search-controls .filter-toggle-btn.is-hidden {
+    display: none;
+  }
+
+  .lemma-matches-strip {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.55rem 0.85rem;
+    background: #f5ebd2;
+    border: 1px solid #d9c8a0;
+    border-left: 3px solid #b8924a;
+    border-radius: 8px;
+    margin-top: 0;
+    margin-bottom: 0.58rem;
+    font-size: 0.82rem;
+  }
+  .lemma-matches-strip.visible {
+    display: flex;
+  }
+  .lemma-matches-label {
+    font-weight: 600;
+    color: #593e10;
+    margin-right: 0.2rem;
+  }
+  .lemma-chip-btn {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.32rem;
+    padding: 0.18rem 0.6rem;
+    background: var(--surface);
+    border: 1px solid #d2c198;
+    border-radius: 999px;
+    color: var(--text);
+    font-family: var(--ui-font);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .lemma-chip-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .lemma-chip-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #faf6ec;
+  }
+  .lemma-chip-btn .chip-grc {
+    font-family: var(--greek-font);
+    font-weight: 600;
+    font-size: 0.94rem;
+  }
+  .lemma-chip-btn .chip-meta {
+    font-size: 0.74rem;
+    opacity: 0.82;
+  }
+
+  /* 범례와 본문 사이의 섹션(Book / Speech / Letter) 빠른 이동 바 */
+  .section-nav-bar {
+    padding: 9px 44px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    font-family: var(--ui-font);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .doc-search-panel.active + .section-nav-bar {
+    border-top: none;
+  }
+  .sec-nav-btn {
+    display: inline-block;
+    padding: 3px 8.5px;
+    border: 1px solid #cec2ab;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .sec-nav-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .sec-nav-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #faf6ec;
+  }
+
+  /* 본문 내 Book / Letter / Speech 구분 제목 */
+  .tei-book-div {
+    scroll-margin-top: calc(var(--sticky-offset, 96px) + 14px);
+  }
+  .section-anchor-head,
+  .speech-anchor-head {
+    display: block;
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: 1.28em;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--accent);
+    margin: 1.8em 0 0.75em;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid var(--border);
+    scroll-margin-top: calc(var(--sticky-offset, 96px) + 14px);
+  }
+  .tei-book-div:first-of-type > .section-anchor-head,
+  .speech-anchor-head.is-first {
+    margin-top: 0.35em;
+  }
+  .speech-range {
+    font-family: var(--ui-font);
+    font-size: 0.72em;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 0.45em;
+  }
+
+  /* 본문 기본 요소 */
+  .tei-head {
+    font-size: 1.35em;
+    margin: 1.4em 0 0.6em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+  }
+  .tei-p { margin: 0 0 1.15em; text-align: left; }
+
+  .turn-break {
+    display: block;
+    height: 0.35em;
+  }
+  .para-break {
+    display: block;
+    height: 0.9em;
+  }
+  .tei-p > .turn-break:first-child,
+  .tei-div > .turn-break:first-child,
+  .tei-p > .para-break:first-child {
+    display: none;
+  }
+
+  /* 스테파누스 절 번호: 연한 파랑 */
+  .milestone {
+    font-family: ui-monospace, "Consolas", monospace;
+    font-size: 0.78em;
+    font-weight: 700;
+    color: #366590;
+    background: #e6ecf0;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-right: 3px;
+    vertical-align: 1px;
+    scroll-margin-top: calc(var(--sticky-offset, 96px) + 18px);
+  }
+  .milestone.milestone-target {
+    background: #d5e2ee;
+    color: #1c3f63;
+    box-shadow: 0 0 0 2px #8da8c2;
+  }
+
+  /* 본문 검색 하이라이트 & 미니 탐색 바 */
+  mark.search-hit {
+    background: #f3de8a;
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 3px;
+    scroll-margin-top: calc(var(--sticky-offset, 96px) + 28px);
+  }
+  mark.search-hit.current-hit {
+    background: #e8c448;
+    box-shadow: 0 0 0 2px rgba(184, 146, 74, 0.50);
+  }
+  .search-jump-bar {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    background: rgba(37, 32, 25, 0.94);
+    color: #faf6ec;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    font-family: var(--ui-font);
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+  .search-jump-bar select {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #faf6ec;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 12px;
+    font-family: var(--greek-font);
+  }
+  .search-jump-bar select option {
+    color: #252019;
+    background: #faf6ec;
+  }
+  .search-jump-bar button {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    color: #faf6ec;
+    border-radius: 5px;
+    padding: 2px 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: inherit;
+  }
+  .search-jump-bar button:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+  .search-jump-bar button.active {
+    background: #f3de8a;
+    color: #252019;
+    border-color: #f3de8a;
+    font-weight: 600;
+  }
+
+  /* 1차 발화·서술: 검정 / 중첩 화자 (): #767676 / 중첩 발화 본문: 밝은 회색(#858585) */
+  .said-l1 {
+    color: var(--ink);
+  }
+  .said-l2, .said-l2-inferred, .said-deep {
+    color: var(--nested-text);
+  }
+  /* 중첩 발화 내부의 서술자 삽입구 (ἦν δʼ ἐγώ, ἦ δʼ ὅς, ὁ Χαρμίδης, ἔφη ὁ Χαρμίδης 등) */
+  .inquit-l1 {
+    color: var(--ink);
+  }
+  .speaker-top {
+    font-weight: 700;
+    color: #1c1813;
+  }
+  .speaker-nested, .speaker-deep {
+    font-weight: 700;
+    color: var(--nested-speaker);
+  }
+  .speaker-self-inferred {
+    font-weight: 700;
+    color: var(--nested-speaker);
+    border-bottom: 1.5px dotted #9c907b;
+  }
+
+  /* 인용(1차·중첩 발화 공통): 배경 없이 들여쓰기 + 왼쪽 세로선, 출처(bibl)는 끝 같은 줄 */
+  .tei-cit,
+  .tei-quote.standalone {
+    display: block;
+    margin: 0.65em 0 0.65em 1.4em;
+    padding: 0.15em 0 0.15em 0.9em;
+    background: transparent;
+    border-left: 3px solid #a89c87;
+    text-align: left;
+  }
+  .tei-bibl {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.82em;
+    color: #6e6352;
+    white-space: nowrap;
+  }
+  .verse-line {
+    display: inline;
+  }
+  .line-num {
+    font-size: 0.75em;
+    color: #857966;
+    margin-right: 4px;
+  }
+
+  /* 비평·편집 태그 시각화 */
+  .tei-subst {
+    border: 1px dashed #94a3b8;
+    border-radius: 4px;
+    padding: 0 3px;
+    background: #f3ede0;
+  }
+  .tei-del {
+    color: #991b1b;
+    background: #f9eae7;
+    text-decoration: line-through;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-surplus {
+    color: #9a3412;
+    background: #f8eee1;
+    text-decoration: line-through wavy #ea580c;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-add {
+    color: #166534;
+    background: #ebf3e8;
+    border-bottom: 1.5px solid #22c55e;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-supplied {
+    color: #1d4ed8;
+    background: #e8eff5;
+    border-bottom: 1.5px dotted #3b82f6;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-restore {
+    background: #e6f2f2;
+    border-bottom: 3px double #0891b2;
+    padding: 0 2px;
+  }
+  .tei-retrace {
+    background: #f6efd6;
+    border-bottom: 1.5px solid #ca8a04;
+  }
+  .tei-choice {
+    border-bottom: 2px dotted #0d9488;
+    background: #e8f2ee;
+    cursor: pointer;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-choice .choice-orig { display: none; color: #b45309; background: #f6edd6; }
+  .tei-choice.flipped .choice-corr { display: none; }
+  .tei-choice.flipped .choice-orig { display: inline; }
+
+  .tei-gap, .tei-space, .tei-span-mark, .tei-metamark {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    font-size: 0.78em;
+    color: #554c3f;
+    background: #efe8d8;
+    border: 1px solid #cec2ab;
+    border-radius: 4px;
+    padding: 0 4px;
+    margin: 0 2px;
+  }
+  .tei-damage {
+    background: #f4e8bf;
+    text-decoration: underline wavy #d97706;
+  }
+  .tei-unclear {
+    color: #594f41;
+    border-bottom: 2px dotted #9c907b;
+  }
+  .tei-app {
+    border-bottom: 2px dotted #9333ea;
+    background: #f3ebf5;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .tei-note-ref {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    font-size: 0.72em;
+    vertical-align: super;
+    color: #b91c1c;
+    text-decoration: none;
+    margin-left: 1px;
+  }
+  .tei-pb, .tei-lb {
+    display: none;
+    font-size: 0.75em;
+    color: #968a77;
+    margin: 0 3px;
+  }
+
+  /* 순수 읽기 모드 (툴바 버튼 내 [del] 표시는 유지) */
+  body.clean-mode .document-body .tei-del,
+  body.clean-mode .document-body .tei-surplus,
+  body.clean-mode .document-body .tei-note-ref,
+  body.clean-mode .document-body .tei-span-mark,
+  body.clean-mode .document-body .crit-br { display: none; }
+
+  body.clean-mode .document-body .tei-add,
+  body.clean-mode .document-body .tei-supplied,
+  body.clean-mode .document-body .tei-subst,
+  body.clean-mode .document-body .tei-choice,
+  body.clean-mode .document-body .tei-app,
+  body.clean-mode .document-body .tei-damage,
+  body.clean-mode .document-body .tei-unclear,
+  body.clean-mode .document-body .tei-restore,
+  body.clean-mode .document-body .tei-retrace {
+    background: transparent;
+    border: none;
+    text-decoration: none;
+    color: inherit;
+    padding: 0;
+  }
+
+  body.hide-del .document-body .tei-del,
+  body.hide-del .document-body .tei-surplus { display: none; }
+  body:not(.marker-burnet) .document-body .burnet-line-ms,
+  body:not(.marker-burnet) .document-body .milestone[data-tip*='ed=Burnet'] { display: none; }
+  body.marker-burnet .document-body .burnet-line-ms,
+  body.marker-burnet .document-body .milestone[data-tip*='ed=Burnet'] {
+    display: inline;
+    font-family: ui-monospace, "Consolas", monospace;
+    font-size: 0.68em;
+    font-weight: 600;
+    color: #366590;
+    background: transparent;
+    padding: 0 2px 0 1px;
+    border-radius: 0;
+    margin-right: 2px;
+    vertical-align: 1px;
+    letter-spacing: -0.02em;
+  }
+  body.marker-burnet .document-body .burnet-line-ms.milestone-target {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 3px;
+    box-shadow: none;
+  }
+
+  #floating-tip {
+    position: fixed;
+    z-index: 9999;
+    max-width: 360px;
+    background: #252019;
+    color: #faf6ec;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-family: var(--ui-font);
+    font-size: 12.5px;
+    line-height: 1.45;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+    box-shadow: 0 4px 14px rgba(37, 32, 25, 0.24);
+  }
+  #floating-tip.visible { opacity: 1; }
+
+  .footnotes {
+    margin-top: 42px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.86em;
+    color: #463d31;
+  }
+  .fn-meta { color: #6e6352; font-size: 0.9em; }
+  .fn-back { text-decoration: none; color: var(--accent); margin-left: 4px; }
+
+  .doc-footer {
+    width: calc(100% - 2.5rem);
+    max-width: var(--reader-max);
+    margin: 0 auto 3.5rem;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--border);
+    font-family: var(--ui-font);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+    transition: max-width 0.2s ease;
+  }
+  .doc-footer .footer-left,
+  .doc-footer .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+  .doc-footer .footer-left {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .doc-footer .footer-links {
+    margin-left: auto;
+    justify-content: flex-end;
+    text-align: right;
+  }
+  .doc-footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .doc-footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 960px) {
+    .search-box {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .site-header-wrap { padding: 0 0.95rem; }
+    .site-header-wrap .header-top { margin: 0 -0.95rem; padding: 0.52rem 0.95rem; gap: 0.4rem; }
+    .site-header-wrap .header-top h1 { font-size: 1.24rem; line-height: 1.2; }
+    .site-header-wrap .header-top .subtitle { margin-top: 0.08rem; font-size: 0.78rem; }
+    .site-meta-header { padding-bottom: 0.85rem; }
+    .toolbar {
+      padding: 0.44rem 0;
+    }
+    .toolbar-inner {
+      width: calc(100% - 1.9rem);
+    }
+    .toolbar .title-mini { font-size: 1.04rem; }
+    .toolbar-actions button {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+    #widthToggleBtn { display: none; }
+    .search-input-wrap { flex-wrap: wrap; gap: 0.28rem; }
+    .search-field { flex: 1 1 150px; }
+    .search-icon {
+      left: 0.55rem;
+      width: 13px;
+      height: 13px;
+    }
+    .search-box input {
+      padding: 0.36rem 0.55rem 0.36rem 1.75rem;
+      font-size: 0.86rem;
+      border-radius: 7px;
+    }
+    .search-box input::placeholder { font-size: 0.76rem; }
+    .greek-mode-btn {
+      padding: 0 0.48rem;
+      font-size: 0.78rem;
+      border-radius: 7px;
+    }
+    .search-mode-seg { border-radius: 7px; }
+    .search-mode-seg .seg-btn {
+      padding: 0 0.44rem;
+      font-size: 0.74rem;
+    }
+    .search-submit-btn {
+      padding: 0 0.62rem;
+      font-size: 0.75rem;
+      border-radius: 7px;
+    }
+    .container {
+      width: calc(100% - 1.9rem);
+      margin: 14px auto 44px;
+      padding: 20px 18px;
+    }
+    .doc-sticky-subbar { margin: 0 -18px 16px; }
+    .doc-search-panel { padding: 8px 18px; }
+    .section-nav-bar { padding: 8px 18px; }
+    .doc-footer {
+      width: calc(100% - 1.9rem);
+    }
+    .source-label { min-width: auto; }
+  }
+
+  @media print {
+    .toolbar, .doc-sticky-subbar, .section-nav-bar, .search-jump-bar, #floating-tip { display: none !important; }
+    .container { box-shadow: none; border: none; padding: 0; margin: 12px 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="site-header-wrap" lang="en">
+    <div class="header-top" lang="en">
+      <div>
+        <h1><a href="index.html">Plato’s Dialogues - Complete Works</a></h1>
+        <p class="subtitle">
+          <a href="index.html">TLG 0059 · Πλάτωνος Ἅπαντα</a>
+          <span class="crumb-sep">&gt;</span>
+          <span class="crumb-current">Μίνως</span>
+        </p>
+      </div>
+    </div>
+
+    <header class="site-meta-header" lang="en">
+      <div class="sources">
+        <div class="source-row">
+          <span class="source-label">Credit</span>
+          <span class="source-val"><a href="oct.html">Plato, Platonis Opera, ed. John Burnet (Oxford: Clarendon Press, 1900–1907)</a>. Perseus Digital Library (<a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener noreferrer">https://www.perseus.tufts.edu/</a>).</span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">Original Source</span>
+          <span class="source-val"><a href="https://github.com/PerseusDL/canonical-greekLit/tree/a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0/data/tlg0059" target="_blank" rel="noopener noreferrer">PerseusDL/canonical-greekLit (tlg0059 @ a0ba24d)</a> · <a href="https://archive.org/search?query=platonisopera+platuoft" target="_blank" rel="noopener noreferrer">Internet Archive Burnet OCT Scans</a></span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">This Repository</span>
+          <span class="source-val"><a href="https://www.alexandreia.info/Plato/" target="_blank" rel="noopener noreferrer">https://www.alexandreia.info/Plato/</a> · <a href="https://github.com/classicaholic/Plato/" target="_blank" rel="noopener noreferrer">https://github.com/classicaholic/Plato/</a> · <a href="about.html">Editorial Notes</a></span>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="toolbar" id="docToolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-title-group">
+        <a class="toolbar-home" href="index.html" title="Index (목록으로)" aria-label="목록으로 돌아가기">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+        </a>
+        <span class="toolbar-crumb-sep" aria-hidden="true">&gt;</span>
+        <span class="title-mini">Μίνως</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" onclick="toggleMode('clean-mode', this)">Clean</button>
+        <button type="button" onclick="toggleMode('hide-del', this)">Hide [del]</button>
+        <div class="marker-mode-seg" id="markerModeSeg" role="group" aria-label="Reference marker mode"><button type="button" id="markerStephanusBtn" class="active" aria-pressed="true" onclick="setMarkerMode('stephanus')" title="Stephanus section markers (default)">Stephanus</button><button type="button" id="markerBurnetBtn" aria-pressed="false" onclick="setMarkerMode('burnet')" title="Add Burnet OCT line numbers alongside Stephanus sections">Burnet</button></div>
+        <button type="button" id="widthToggleBtn" onclick="toggleReaderWidth(this)" title="Toggle reading column width (Wide 1320px / Narrow 1060px)">Narrow</button>
+      </div>
+
+      <div class="search-box greek-on" id="searchBox">
+        <form class="search-input-wrap" id="searchForm">
+          <div class="search-mode-seg" id="searchModeSeg" role="group" aria-label="Search mode">
+            <button type="button" class="seg-btn" data-mode="exact" aria-pressed="false" title="Exact spelling match">Exact Match</button>
+            <button type="button" class="seg-btn active" data-mode="lemma" aria-pressed="true" title="Search all inflected forms of the same lemma via Parser API">Lemma Search</button>
+          </div>
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
+            </svg>
+            <input
+              type="search"
+              id="docSearchInput"
+              placeholder="Search by lemma..."
+              aria-label="Search in this dialogue"
+              autocomplete="off"
+              spellcheck="false"
+            >
+          </div>
+          <button
+            type="button"
+            id="greekModeBtn"
+            class="greek-mode-btn active"
+            aria-pressed="true"
+            title="Greek Beta Code ON (hover for keymap, click for Latin/Stephanus)"
+          >αβγ</button>
+          <button type="submit" id="docSearchSubmitBtn" class="search-submit-btn">Search</button>
+        </form>
+        <div class="greek-keymap-hint" id="greekKeymapHint" aria-hidden="true" onmousedown="event.preventDefault()">
+          <span><b>h</b>=η</span>
+          <span><b>q</b>=θ</span>
+          <span><b>c</b>=ξ</span>
+          <span><b>u</b>=υ</span>
+          <span><b>f</b>=φ</span>
+          <span><b>x</b>=χ</span>
+          <span><b>y</b>=ψ</span>
+          <span><b>w</b>=ω</span>
+          <span class="hint-sep">|</span>
+          <span><b>)</b> ʼ</span>
+          <span><b>(</b> ʻ</span>
+          <span><b>/</b> ´</span>
+          <span><b>\</b> `</span>
+          <span><b>=</b> ˜</span>
+          <span><b>|</b> ͺ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <details class='header-card' open><summary>Header Metadata (teiHeader)</summary><table class='meta-table'><tr><th>Title</th><td>Μίνως</td></tr><tr><th>Author</th><td>Plato</td></tr><tr><th>Editor</th><td>John Burnet</td></tr><tr><th>Sponsor</th><td>Perseus Project, Tufts University</td></tr><tr><th>Principal</th><td>Gregory Crane</td></tr><tr><th>Funder</th><td>The Annenberg CPB/Project</td></tr><tr><th>Responsibility</th><td><div class='meta-line'><strong>Prepared under the supervision of:</strong> Lisa Cerrato, William Merrill, Elli Mylonas, David Smith</div></td></tr><tr><th>Publication</th><td><div class='meta-line'><strong>Publisher:</strong> Trustees of Tufts University</div><div class='meta-line'><strong>Authority:</strong> Perseus Project</div><div class='meta-line'><strong>Place:</strong> Medford, MA</div><div class='meta-line'><strong>Date:</strong> 1996</div><div class='meta-line'><strong>Availability:</strong> Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license. Reuse must credit the Perseus Digital Library in a standard bibliographic format, including a link to https://www.perseus.tufts.edu/. Each text reused should be individually identified and linked to its source GitHub repository whenever possible, either in its citation or in an accompanying source list. All corrections must be offered to the Perseus Digital Library.</div></td></tr><tr><th>Source</th><td><div class='meta-line'>Plato Platonis Opera, John Burnet, Oxford, Clarendon Press (1915) Volume 5.1</div></td></tr><tr><th>Language</th><td>Greek</td></tr><tr><th>Participants</th><td>Σωκράτης, Ἑταῖρος</td></tr><tr><th>File</th><td><a class='meta-file-link' href='tlg0059.tlg033.perseus-grc2.xml' target='_blank' rel='noopener noreferrer'>tlg0059.tlg033.perseus-grc2.xml</a></td></tr></table><details class='rev-details'><summary>Revision History (6)</summary><ul><li><strong>2026-12-22 (ALEXANDREIA Press)</strong> Edited and converted TEI XML to HTML.</li><li><strong>2026-12-22 (Byung-hwak Kim)</strong> Added Burnet OCT Stephanus line milestones (unit=&quot;line&quot; ed=&quot;Burnet&quot;); manual Burnet OCT PDF audit (314b).</li><li><strong>2026-08-26 (Charles Pletcher)</strong> Add citeStructure refsDecl</li><li><strong>2017-08-23 (Lisa Cerrato)</strong> EpiDoc and CTS conversion.</li><li><strong>2014-07-01 (Stella Dee)</strong> split composite text and converted to unicode</li><li><strong>1992-07-01 (WPM)</strong> Tagged in conformance with Prose.e dtd.</li></ul></details></details>
+
+    <details class="legend-card">
+      <summary>Legend / 범례 (Hover for TEI attributes / 마우스를 올리면 상세 속성이 표시됩니다)</summary>
+
+      <div class="legend-lang-block">
+        <div class="legend-grid">
+          <span><span class="milestone">{312a}</span> Stephanus section</span>
+          <span><span class="speaker-top">[Speaker]</span> Primary speech / narration</span>
+          <span><span class="said-l2"><span class="speaker-nested">(Speaker)</span> Nested speech</span></span>
+          <span><span class="said-l2-inferred"><span class="speaker-self-inferred">(Speaker)</span> Inferred nested speech (untagged)</span></span>
+          <span><span class="said-l2"><span class="inquit-l1">ἦν δʼ ἐγώ / ἔφη</span> Narrator interjection (inquit)</span></span>
+          <span><span class="said-l2-inferred">«...»</span> Inline quotation / term mention</span>
+          <span><span class="legend-cit">「Citation <span class="tei-bibl">(bibl)</span>」</span></span>
+          <span><span class="tei-del">[del]</span> Deletion</span>
+          <span><span class="tei-surplus">{surplus}</span> Surplus</span>
+          <span><span class="tei-add">⟨add⟩</span> Addition</span>
+          <span><span class="tei-supplied">⟨supplied⟩</span> Editorial supply</span>
+          <span><span class="tei-choice"><span class="choice-corr">choice</span></span> Original / correction (click)</span>
+          <span><span class="tei-app">app</span> Apparatus variants</span>
+          <span><span class="tei-gap">[…gap]</span> Lacuna</span>
+          <span><span class="tei-damage">damage</span> Physical damage</span>
+          <span><span class="tei-unclear">unclear</span> Unclear reading</span>
+        </div>
+      </div>
+
+      <div class="legend-lang-block">
+        <div class="legend-grid">
+          <span><span class="milestone">{312a}</span> 스테파누스 절</span>
+          <span><span class="speaker-top">[화자]</span> 1차 발화·서술</span>
+          <span><span class="said-l2"><span class="speaker-nested">(화자)</span> 중첩 발화</span></span>
+          <span><span class="said-l2-inferred"><span class="speaker-self-inferred">(화자)</span> 추정 중첩 발화 (태그 없음)</span></span>
+          <span><span class="said-l2"><span class="inquit-l1">ἦν δʼ ἐγώ / ἔφη</span> 서술자 삽입구 (inquit)</span></span>
+          <span><span class="said-l2-inferred">«...»</span> 문장 내 인용·용어 강조</span>
+          <span><span class="legend-cit">「인용문 <span class="tei-bibl">(출처)</span>」</span></span>
+          <span><span class="tei-del">[del]</span> 삭제</span>
+          <span><span class="tei-surplus">{surplus}</span> 잉여</span>
+          <span><span class="tei-add">⟨add⟩</span> 추가</span>
+          <span><span class="tei-supplied">⟨supplied⟩</span> 편집자 보충</span>
+          <span><span class="tei-choice"><span class="choice-corr">choice</span></span> 원문·교정 전환 (클릭)</span>
+          <span><span class="tei-app">app</span> 사본 이독</span>
+          <span><span class="tei-gap">[…gap]</span> 결손</span>
+          <span><span class="tei-damage">damage</span> 훼손</span>
+          <span><span class="tei-unclear">unclear</span> 판독 불확실</span>
+        </div>
+      </div>
+    </details>
+
+    <div class="doc-sticky-subbar" id="docStickySubbar">
+      <section class="doc-search-panel" id="docSearchPanel" aria-live="polite">
+        <div class="lemma-matches-strip" id="docLemmaStrip"></div>
+        <div class="doc-search-meta">
+          <div class="doc-search-status" id="docSearchStatus"></div>
+          <div class="doc-search-controls">
+            <span class="doc-hit-nav is-hidden" id="docHitNav">
+              <button type="button" id="docPrevHitBtn" title="Previous match">▲</button>
+              <span class="doc-hit-counter" id="docHitCounter">0 / 0</span>
+              <button type="button" id="docNextHitBtn" title="Next match">▼</button>
+            </span>
+            <button type="button" id="docOptExact" class="filter-toggle-btn" aria-pressed="false">Exact Diacritics</button>
+            <button type="button" id="docOptWord" class="filter-toggle-btn" aria-pressed="false">Whole Word</button>
+            <button type="button" id="docResetSearchBtn">Reset</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <article class="document-body">
+      
+      <section class='tei-div'>
+        <section class='tei-div'>
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone stephanus-sec-ms' id='sec-313a' data-tip='milestone (unit=section, resp=Stephanus, n=313a)'>{313a}</span> 
+          <span class='milestone burnet-line-ms' id='line-313a1' data-tip='milestone (unit=line, ed=Burnet, n=313a1)'>{1}</span> ὁ νόμος ἡμῖν τί ἐστιν;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-313a2' data-tip='milestone (unit=line, ed=Burnet, n=313a2)'>{2}</span> ὁποῖον καὶ ἐρωτᾷς τῶν νόμων;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-313a3' data-tip='milestone (unit=line, ed=Burnet, n=313a3)'>{3}</span> τί δʼ; ἔστιν ὅτι διαφέρει νόμος νόμου κατʼ αὐτὸ
+          <span class='milestone burnet-line-ms' id='line-313a4' data-tip='milestone (unit=line, ed=Burnet, n=313a4)'>{4}</span> τοῦτο, κατὰ τὸ νόμος εἶναι; σκόπει γὰρ δὴ ὃ τυγχάνω
+          <span class='milestone burnet-line-ms' id='line-313a5' data-tip='milestone (unit=line, ed=Burnet, n=313a5)'>{5}</span> ἐρωτῶν σε. ἐρωτῶ γάρ, ὥσπερ εἰ ἀνηρόμην τί ἐστιν χρυσός,
+          <span class='milestone burnet-line-ms' id='line-313a6' data-tip='milestone (unit=line, ed=Burnet, n=313a6)'>{6}</span> εἴ με ὡσαύτως ἀνήρου ὁποῖον καὶ λέγω χρυσόν, οἴομαί σε
+          <span class='milestone burnet-line-ms' id='line-313a7' data-tip='milestone (unit=line, ed=Burnet, n=313a7)'>{7}</span> οὐκ ἂν ὀρθῶς ἐρέσθαι. οὐδὲν γάρ που διαφέρει οὔτε χρυσὸς <span class='milestone stephanus-sec-ms' id='sec-313b' data-tip='milestone (unit=section, resp=Stephanus, n=313b)'>{313b}</span> 
+          <span class='milestone burnet-line-ms' id='line-313b1' data-tip='milestone (unit=line, ed=Burnet, n=313b1)'>{1}</span> χρυσοῦ οὔτε λίθος λίθου κατά γε τὸ λίθος εἶναι καὶ κατὰ
+          <span class='milestone burnet-line-ms' id='line-313b2' data-tip='milestone (unit=line, ed=Burnet, n=313b2)'>{2}</span> τὸ χρυσός· οὕτω δὲ οὐδὲ νόμος που νόμου οὐδὲν διαφέρει,
+          <span class='milestone burnet-line-ms' id='line-313b3' data-tip='milestone (unit=line, ed=Burnet, n=313b3)'>{3}</span> ἀλλὰ πάντες εἰσὶν ταὐτόν. νόμος γὰρ ἕκαστος αὐτῶν ἐστιν
+          <span class='milestone burnet-line-ms' id='line-313b4' data-tip='milestone (unit=line, ed=Burnet, n=313b4)'>{4}</span> ὁμοίως, οὐχ ὁ μὲν μᾶλλον, ὁ δʼ ἧττον· τοῦτο δὴ αὐτὸ ἐρωτῶ,
+          <span class='milestone burnet-line-ms' id='line-313b5' data-tip='milestone (unit=line, ed=Burnet, n=313b5)'>{5}</span> τὸ πᾶν τί ἐστιν νόμος. εἰ οὖν σοι πρόχειρον, εἰπέ.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-313b6' data-tip='milestone (unit=line, ed=Burnet, n=313b6)'>{6}</span> τί οὖν ἄλλο νόμος εἴη ἄν, ὦ Σώκρατες, ἀλλʼ ἢ τὰ
+          <span class='milestone burnet-line-ms' id='line-313b7' data-tip='milestone (unit=line, ed=Burnet, n=313b7)'>{7}</span> νομιζόμενα;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-313b8' data-tip='milestone (unit=line, ed=Burnet, n=313b8)'>{8}</span> ἦ καὶ λόγος σοι δοκεῖ εἶναι τὰ λεγόμενα, ἢ ὄψις
+          <span class='milestone burnet-line-ms' id='line-313b9' data-tip='milestone (unit=line, ed=Burnet, n=313b9)'>{9}</span> τὰ ὁρώμενα, ἢ ἀκοὴ τὰ ἀκουόμενα; ἢ ἄλλο μὲν λόγος, ἄλλο <span class='milestone stephanus-sec-ms' id='sec-313c' data-tip='milestone (unit=section, resp=Stephanus, n=313c)'>{313c}</span> 
+          <span class='milestone burnet-line-ms' id='line-313c1' data-tip='milestone (unit=line, ed=Burnet, n=313c1)'>{1}</span> δὲ τὰ λεγόμενα· καὶ ἄλλο μὲν ὄψις, ἄλλο δὲ τὰ ὁρώμενα·
+          <span class='milestone burnet-line-ms' id='line-313c2' data-tip='milestone (unit=line, ed=Burnet, n=313c2)'>{2}</span> καὶ ἄλλο μὲν ἀκοή, ἄλλο δὲ τὰ ἀκουόμενα, καὶ ἄλλο δὴ
+          <span class='milestone burnet-line-ms' id='line-313c3' data-tip='milestone (unit=line, ed=Burnet, n=313c3)'>{3}</span> νόμος, ἄλλο δὲ τὰ νομιζόμενα; οὕτως ἢ πῶς σοι δοκεῖ;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-313c4' data-tip='milestone (unit=line, ed=Burnet, n=313c4)'>{4}</span> ἄλλο μοι νῦν ἐφάνη.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-313c5' data-tip='milestone (unit=line, ed=Burnet, n=313c5)'>{5}</span> οὐκ ἄρα νόμος ἐστὶν τὰ νομιζόμενα.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-313c6' data-tip='milestone (unit=line, ed=Burnet, n=313c6)'>{6}</span> οὔ μοι δοκεῖ.</span></p>
+
+        </section>
+
+
+        <section class='tei-div'>
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-313c7' data-tip='milestone (unit=line, ed=Burnet, n=313c7)'>{7}</span> τί δῆτʼ ἂν εἴη νόμος; ἐπισκεψώμεθʼ αὐτὸ ὧδε. εἴ
+          <span class='milestone burnet-line-ms' id='line-313c8' data-tip='milestone (unit=line, ed=Burnet, n=313c8)'>{8}</span> τις ἡμᾶς τὰ νυνδὴ λεγόμενα ἀνήρετο, <span class='tei-q'>«ἐπειδὴ ὄψει φατὲ <span class='milestone stephanus-sec-ms' id='sec-314a' data-tip='milestone (unit=section, resp=Stephanus, n=314a)'>{314a}</span> 
+          <span class='milestone burnet-line-ms' id='line-314a1' data-tip='milestone (unit=line, ed=Burnet, n=314a1)'>{1}</span> τὰ ὁρώμενα ὁρᾶσθαι, τίνι ὄντι τῇ ὄψει ὁρᾶται;»</span> ἀπεκρινάμεθʼ
+          <span class='milestone burnet-line-ms' id='line-314a2' data-tip='milestone (unit=line, ed=Burnet, n=314a2)'>{2}</span> ἂν αὐτῷ ὅτι αἰσθήσει ταύτῃ τῇ διὰ τῶν ὀφθαλμῶν δηλούσῃ
+          <span class='milestone burnet-line-ms' id='line-314a3' data-tip='milestone (unit=line, ed=Burnet, n=314a3)'>{3}</span> τὰ πράγματα· εἰ δʼ αὖ ἤρετο ἡμᾶς, <span class='tei-q'>«τί δέ; ἐπειδὴ ἀκοῇ τὰ
+          <span class='milestone burnet-line-ms' id='line-314a4' data-tip='milestone (unit=line, ed=Burnet, n=314a4)'>{4}</span> ἀκουόμενα ἀκούεται, τίνι ὄντι τῇ ἀκοῇ;»</span> ἀπεκρινάμεθʼ ἂν
+          <span class='milestone burnet-line-ms' id='line-314a5' data-tip='milestone (unit=line, ed=Burnet, n=314a5)'>{5}</span> αὐτῷ ὅτι αἰσθήσει ταύτῃ τῇ διὰ τῶν ὤτων δηλούσῃ ἡμῖν τὰς
+          <span class='milestone burnet-line-ms' id='line-314a6' data-tip='milestone (unit=line, ed=Burnet, n=314a6)'>{6}</span> φωνάς. οὕτω τοίνυν καὶ εἰ ἀνέροιτο ἡμᾶς, <span class='tei-q'>«ἐπειδὴ νόμῳ
+          <span class='milestone burnet-line-ms' id='line-314a7' data-tip='milestone (unit=line, ed=Burnet, n=314a7)'>{7}</span> τὰ νομιζόμενα νομίζεται, τίνι ὄντι τῷ νόμῳ νομίζεται; <span class='milestone stephanus-sec-ms' id='sec-314b' data-tip='milestone (unit=section, resp=Stephanus, n=314b)'>{314b}</span> 
+          <span class='milestone burnet-line-ms' id='line-314b1' data-tip='milestone (unit=line, ed=Burnet, n=314b1)'>{1}</span> πότερον αἰσθήσει τινὶ ἢ δηλώσει, ὥσπερ τὰ μανθανόμενα
+          <span class='milestone burnet-line-ms' id='line-314b2' data-tip='milestone (unit=line, ed=Burnet, n=314b2)'>{2}</span> μανθάνεται δηλούσῃ τῇ ἐπιστήμῃ, ἢ εὑρέσει τινί, ὥσπερ τὰ
+          <span class='milestone burnet-line-ms' id='line-314b3' data-tip='milestone (unit=line, ed=Burnet, n=314b3)'>{3}</span> εὑρισκόμενα εὑρίσκεται, οἷον τὰ μὲν ὑγιεινὰ καὶ νοσώδη
+          <span class='milestone burnet-line-ms' id='line-314b4' data-tip='milestone (unit=line, ed=Burnet, n=314b4)'>{4}</span> ἰατρικῇ, ἃ δὲ οἱ θεοὶ διανοοῦνται, ὥς φασιν οἱ μάντεις, μαντικῇ; 
+          <span class='milestone burnet-line-ms' id='line-314b5' data-tip='milestone (unit=line, ed=Burnet, n=314b5)'>{5}</span> ἡ γάρ που τέχνη ἡμῖν εὕρεσίς ἐστιν τῶν πραγμάτων·
+          <span class='milestone burnet-line-ms' id='line-314b6' data-tip='milestone (unit=line, ed=Burnet, n=314b6)'>{6}</span> ἦ γάρ;»</span></span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-314b7' data-tip='milestone (unit=line, ed=Burnet, n=314b7)'>{7}</span> πάνυ γε.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-314b8' data-tip='milestone (unit=line, ed=Burnet, n=314b8)'>{8}</span> τί οὖν ἂν τούτων ὑπολάβοιμεν μάλιστα τὸν νόμον
+          <span class='milestone burnet-line-ms' id='line-314b9' data-tip='milestone (unit=line, ed=Burnet, n=314b9)'>{9}</span> εἶναι;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-314b10' data-tip='milestone (unit=line, ed=Burnet, n=314b10)'>{10}</span> τὰ δόγματα ταῦτα καὶ ψηφίσματα, ἔμοιγε δοκεῖ.
+          <span class='milestone burnet-line-ms' id='line-314b11' data-tip='milestone (unit=line, ed=Burnet, n=314b11)'>{11}</span> τί γὰρ ἂν ἄλλο τις φαίη νόμον εἶναι; ὥστε κινδυνεύει, ὃ <span class='milestone stephanus-sec-ms' id='sec-314c' data-tip='milestone (unit=section, resp=Stephanus, n=314c)'>{314c}</span> 
+          <span class='milestone burnet-line-ms' id='line-314c1' data-tip='milestone (unit=line, ed=Burnet, n=314c1)'>{1}</span> σὺ ἐρωτᾷς, τὸ ὅλον τοῦτο, νόμος, δόγμα πόλεως εἶναι.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-314c2' data-tip='milestone (unit=line, ed=Burnet, n=314c2)'>{2}</span> δόξαν, ὡς ἔοικε, λέγεις πολιτικὴν τὸν νόμον.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-314c3' data-tip='milestone (unit=line, ed=Burnet, n=314c3)'>{3}</span> ἔγωγε.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-314c4' data-tip='milestone (unit=line, ed=Burnet, n=314c4)'>{4}</span> καὶ ἴσως καλῶς λέγεις· τάχα δὲ ὧδε ἄμεινον εἰσόμεθα.
+          <span class='milestone burnet-line-ms' id='line-314c5' data-tip='milestone (unit=line, ed=Burnet, n=314c5)'>{5}</span> λέγεις τινὰς σοφούς;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἔγωγε.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν
+          <span class='milestone burnet-line-ms' id='line-314c6' data-tip='milestone (unit=line, ed=Burnet, n=314c6)'>{6}</span> οἱ σοφοί εἰσιν σοφίᾳ σοφοί;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τί δέ; οἱ
+          <span class='milestone burnet-line-ms' id='line-314c7' data-tip='milestone (unit=line, ed=Burnet, n=314c7)'>{7}</span> δίκαιοι δικαιοσύνῃ δίκαιοι;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> πάνυ γε.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν
+          <span class='milestone burnet-line-ms' id='line-314c8' data-tip='milestone (unit=line, ed=Burnet, n=314c8)'>{8}</span> καὶ οἱ νόμιμοι νόμῳ νόμιμοι;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οἱ δὲ <span class='milestone stephanus-sec-ms' id='sec-314d' data-tip='milestone (unit=section, resp=Stephanus, n=314d)'>{314d}</span> 
+          <span class='milestone burnet-line-ms' id='line-314d1' data-tip='milestone (unit=line, ed=Burnet, n=314d1)'>{1}</span> ἄνομοι ἀνομίᾳ ἄνομοι;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-314d2' data-tip='milestone (unit=line, ed=Burnet, n=314d2)'>{2}</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οἱ δὲ νόμιμοι δίκαιοι;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οἱ δὲ ἄνομοι ἄδικοι;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἄδικοι.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-314d3' data-tip='milestone (unit=line, ed=Burnet, n=314d3)'>{3}</span> οὐκοῦν κάλλιστον ἡ δικαιοσύνη τε καὶ ὁ νόμος;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-314d4' data-tip='milestone (unit=line, ed=Burnet, n=314d4)'>{4}</span> οὕτως.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> αἴσχιστον δὲ ἡ ἀδικία τε καὶ ἡ ἀνομία;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-314d5' data-tip='milestone (unit=line, ed=Burnet, n=314d5)'>{5}</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> καὶ τὸ μὲν σῴζει τὰς πόλεις καὶ τἆλλα
+          <span class='milestone burnet-line-ms' id='line-314d6' data-tip='milestone (unit=line, ed=Burnet, n=314d6)'>{6}</span> πάντα, τὸ δὲ ἀπόλλυσι καὶ ἀνατρέπει;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ὡς
+          <span class='milestone burnet-line-ms' id='line-314d7' data-tip='milestone (unit=line, ed=Burnet, n=314d7)'>{7}</span> περὶ καλοῦ ἄρα τινὸς ὄντος δεῖ τοῦ νόμου διανοεῖσθαι, καὶ
+          <span class='milestone burnet-line-ms' id='line-314d8' data-tip='milestone (unit=line, ed=Burnet, n=314d8)'>{8}</span> ὡς ἀγαθὸν αὐτὸ ζητεῖν.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> πῶς δʼ οὔ;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-314d9' data-tip='milestone (unit=line, ed=Burnet, n=314d9)'>{9}</span> οὐκοῦν δόγμα ἔφαμεν εἶναι πόλεως τὸν νόμον; <span class='milestone stephanus-sec-ms' id='sec-314e' data-tip='milestone (unit=section, resp=Stephanus, n=314e)'>{314e}</span></span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-314e1' data-tip='milestone (unit=line, ed=Burnet, n=314e1)'>{1}</span> ἔφαμεν γάρ.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τί οὖν; οὐκ ἔστιν τὰ μὲν χρηστὰ
+          <span class='milestone burnet-line-ms' id='line-314e2' data-tip='milestone (unit=line, ed=Burnet, n=314e2)'>{2}</span> δόγματα, τὰ δὲ πονηρά;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἔστιν μὲν οὖν.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> καὶ
+          <span class='milestone burnet-line-ms' id='line-314e3' data-tip='milestone (unit=line, ed=Burnet, n=314e3)'>{3}</span> μὴν νόμος γε οὐκ ἦν πονηρός.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οὐ γάρ.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκ
+          <span class='milestone burnet-line-ms' id='line-314e4' data-tip='milestone (unit=line, ed=Burnet, n=314e4)'>{4}</span> ἄρα ὀρθῶς ἔχει ἀποκρίνεσθαι οὕτως ἁπλῶς ὅτι νόμος ἐστὶ
+          <span class='milestone burnet-line-ms' id='line-314e5' data-tip='milestone (unit=line, ed=Burnet, n=314e5)'>{5}</span> δόγμα πόλεως.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οὐκ ἔμοιγε δοκεῖ.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκ ἄρα
+          <span class='milestone burnet-line-ms' id='line-314e6' data-tip='milestone (unit=line, ed=Burnet, n=314e6)'>{6}</span> ἁρμόττοι ἂν τὸ πονηρὸν δόγμα νόμος εἶναι.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οὐ δῆτα.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-314e7' data-tip='milestone (unit=line, ed=Burnet, n=314e7)'>{7}</span> ἀλλὰ μὴν δόξα γέ τις καὶ αὐτῷ μοι καταφαίνεται
+          <span class='milestone burnet-line-ms' id='line-314e8' data-tip='milestone (unit=line, ed=Burnet, n=314e8)'>{8}</span> ὁ νόμος εἶναι· ἐπειδὴ δὲ οὐχ ἡ πονηρὰ δόξα, ἆρα οὐκ ἤδη
+          <span class='milestone burnet-line-ms' id='line-314e9' data-tip='milestone (unit=line, ed=Burnet, n=314e9)'>{9}</span> τοῦτο κατάδηλον, ὡς ἡ χρηστή, εἴπερ δόξα νόμος ἐστί;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-314e10' data-tip='milestone (unit=line, ed=Burnet, n=314e10)'>{10}</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> δόξα δὲ χρηστὴ τίς ἐστιν; οὐχ ἡ ἀληθής;</span></p>
+
+        </section>
+
+
+        <section class='tei-div'>
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone stephanus-sec-ms' id='sec-315a' data-tip='milestone (unit=section, resp=Stephanus, n=315a)'>{315a}</span> 
+          <span class='milestone burnet-line-ms' id='line-315a1' data-tip='milestone (unit=line, ed=Burnet, n=315a1)'>{1}</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν ἡ ἀληθὴς δόξα τοῦ ὄντος ἐστὶν
+          <span class='milestone burnet-line-ms' id='line-315a2' data-tip='milestone (unit=line, ed=Burnet, n=315a2)'>{2}</span> ἐξεύρεσις;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἔστιν γάρ.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ὁ νόμος ἄρα βούλεται
+          <span class='milestone burnet-line-ms' id='line-315a3' data-tip='milestone (unit=line, ed=Burnet, n=315a3)'>{3}</span> τοῦ ὄντος εἶναι ἐξεύρεσις.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-315a4' data-tip='milestone (unit=line, ed=Burnet, n=315a4)'>{4}</span> πῶς οὖν, ὦ Σώκρατες, εἰ ὁ νόμος ἐστὶν τοῦ ὄντος
+          <span class='milestone burnet-line-ms' id='line-315a5' data-tip='milestone (unit=line, ed=Burnet, n=315a5)'>{5}</span> ἐξεύρεσις, οὐκ ἀεὶ τοῖς αὐτοῖς νόμοις χρώμεθα περὶ τῶν
+          <span class='milestone burnet-line-ms' id='line-315a6' data-tip='milestone (unit=line, ed=Burnet, n=315a6)'>{6}</span> αὐτῶν, εἰ τὰ ὄντα γε ἡμῖν ἐξηύρηται;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-315a7' data-tip='milestone (unit=line, ed=Burnet, n=315a7)'>{7}</span> βούλεται μὲν οὐδὲν ἧττον ὁ νόμος εἶναι τοῦ ὄντος
+          <span class='milestone burnet-line-ms' id='line-315a8' data-tip='milestone (unit=line, ed=Burnet, n=315a8)'>{8}</span> ἐξεύρεσις· οἱ δʼ ἄρα μὴ τοῖς αὐτοῖς ἀεὶ νόμοις χρώμενοι <span class='milestone stephanus-sec-ms' id='sec-315b' data-tip='milestone (unit=section, resp=Stephanus, n=315b)'>{315b}</span> 
+          <span class='milestone burnet-line-ms' id='line-315b1' data-tip='milestone (unit=line, ed=Burnet, n=315b1)'>{1}</span> ἄνθρωποι, ὡς δοκοῦμεν, οὐκ ἀεὶ δύνανται ἐξευρίσκειν ὃ
+          <span class='milestone burnet-line-ms' id='line-315b2' data-tip='milestone (unit=line, ed=Burnet, n=315b2)'>{2}</span> βούλεται ὁ νόμος, τὸ ὄν. ἐπεὶ φέρε ἴδωμεν ἐὰν ἄρα ἡμῖν
+          <span class='milestone burnet-line-ms' id='line-315b3' data-tip='milestone (unit=line, ed=Burnet, n=315b3)'>{3}</span> ἐνθένδε κατάδηλον γένηται εἴτε τοῖς αὐτοῖς ἀεὶ νόμοις χρώμεθα
+          <span class='milestone burnet-line-ms' id='line-315b4' data-tip='milestone (unit=line, ed=Burnet, n=315b4)'>{4}</span> ἢ ἄλλοτε ἄλλοις, καὶ εἰ ἅπαντες τοῖς αὐτοῖς ἢ ἄλλοι
+          <span class='milestone burnet-line-ms' id='line-315b5' data-tip='milestone (unit=line, ed=Burnet, n=315b5)'>{5}</span> ἄλλοις.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-315b6' data-tip='milestone (unit=line, ed=Burnet, n=315b6)'>{6}</span> ἀλλὰ τοῦτό γε, ὦ Σώκρατες, οὐ χαλεπὸν γνῶναι,
+          <span class='milestone burnet-line-ms' id='line-315b7' data-tip='milestone (unit=line, ed=Burnet, n=315b7)'>{7}</span> ὅτι οὔτε οἱ αὐτοὶ ἀεὶ τοῖς αὐτοῖς νόμοις χρῶνται ἄλλοι τε
+          <span class='milestone burnet-line-ms' id='line-315b8' data-tip='milestone (unit=line, ed=Burnet, n=315b8)'>{8}</span> ἄλλοις. ἐπεὶ αὐτίκα ἡμῖν μὲν οὐ νόμος ἐστὶν ἀνθρώπους
+          <span class='milestone burnet-line-ms' id='line-315b9' data-tip='milestone (unit=line, ed=Burnet, n=315b9)'>{9}</span> θύειν ἀλλʼ ἀνόσιον, Καρχηδόνιοι δὲ θύουσιν ὡς ὅσιον ὂν <span class='milestone stephanus-sec-ms' id='sec-315c' data-tip='milestone (unit=section, resp=Stephanus, n=315c)'>{315c}</span> 
+          <span class='milestone burnet-line-ms' id='line-315c1' data-tip='milestone (unit=line, ed=Burnet, n=315c1)'>{1}</span> καὶ νόμιμον αὐτοῖς, καὶ ταῦτα ἔνιοι αὐτῶν καὶ τοὺς αὑτῶν
+          <span class='milestone burnet-line-ms' id='line-315c2' data-tip='milestone (unit=line, ed=Burnet, n=315c2)'>{2}</span> ὑεῖς τῷ Κρόνῳ, ὡς ἴσως καὶ σὺ ἀκήκοας. καὶ μὴ ὅτι βάρβαροι
+          <span class='milestone burnet-line-ms' id='line-315c3' data-tip='milestone (unit=line, ed=Burnet, n=315c3)'>{3}</span> ἄνθρωποι ἡμῶν ἄλλοις νόμοις χρῶνται, ἀλλὰ καὶ οἱ
+          <span class='milestone burnet-line-ms' id='line-315c4' data-tip='milestone (unit=line, ed=Burnet, n=315c4)'>{4}</span> ἐν τῇ Λυκαίᾳ οὗτοι καὶ οἱ τοῦ Ἀθάμαντος ἔκγονοι οἵας
+          <span class='milestone burnet-line-ms' id='line-315c5' data-tip='milestone (unit=line, ed=Burnet, n=315c5)'>{5}</span> θυσίας θύουσιν Ἕλληνες ὄντες. ὥσπερ καὶ ἡμᾶς αὐτοὺς
+          <span class='milestone burnet-line-ms' id='line-315c6' data-tip='milestone (unit=line, ed=Burnet, n=315c6)'>{6}</span> οἶσθά που καὶ αὐτὸς ἀκούων οἵοις νόμοις ἐχρώμεθα πρὸ τοῦ
+          <span class='milestone burnet-line-ms' id='line-315c7' data-tip='milestone (unit=line, ed=Burnet, n=315c7)'>{7}</span> περὶ τοὺς ἀποθανόντας, ἱερεῖά τε προσφάττοντες πρὸ τῆς
+          <span class='milestone burnet-line-ms' id='line-315c8' data-tip='milestone (unit=line, ed=Burnet, n=315c8)'>{8}</span> ἐκφορᾶς τοῦ νεκροῦ καὶ ἐγχυτιστρίας μεταπεμπόμενοι· οἱ <span class='milestone stephanus-sec-ms' id='sec-315d' data-tip='milestone (unit=section, resp=Stephanus, n=315d)'>{315d}</span> 
+          <span class='milestone burnet-line-ms' id='line-315d1' data-tip='milestone (unit=line, ed=Burnet, n=315d1)'>{1}</span> δʼ αὖ ἐκείνων ἔτι πρότεροι αὐτοῦ καὶ ἔθαπτον ἐν τῇ οἰκίᾳ
+          <span class='milestone burnet-line-ms' id='line-315d2' data-tip='milestone (unit=line, ed=Burnet, n=315d2)'>{2}</span> τοὺς ἀποθανόντας· ἡμεῖς δὲ τούτων οὐδὲν ποιοῦμεν. μυρία
+          <span class='milestone burnet-line-ms' id='line-315d3' data-tip='milestone (unit=line, ed=Burnet, n=315d3)'>{3}</span> δʼ ἄν τις ἔχοι τοιαῦτα εἰπεῖν· πολλὴ γὰρ εὐρυχωρία τῆς
+          <span class='milestone burnet-line-ms' id='line-315d4' data-tip='milestone (unit=line, ed=Burnet, n=315d4)'>{4}</span> ἀποδείξεως ὡς οὔτε ἡμεῖς ἡμῖν αὐτοῖς ἀεὶ κατὰ ταὐτὰ νομίζομεν
+          <span class='milestone burnet-line-ms' id='line-315d5' data-tip='milestone (unit=line, ed=Burnet, n=315d5)'>{5}</span> οὔτε ἀλλήλοις οἱ ἄνθρωποι.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-315d6' data-tip='milestone (unit=line, ed=Burnet, n=315d6)'>{6}</span> οὐδέν τοι θαυμαστόν ἐστιν, ὦ βέλτιστε, εἰ σὺ μὲν
+          <span class='milestone burnet-line-ms' id='line-315d7' data-tip='milestone (unit=line, ed=Burnet, n=315d7)'>{7}</span> ὀρθῶς λέγεις, ἐμὲ δὲ τοῦτο λέληθεν. ἀλλʼ ἕως ἂν σύ τε
+          <span class='milestone burnet-line-ms' id='line-315d8' data-tip='milestone (unit=line, ed=Burnet, n=315d8)'>{8}</span> κατὰ σαυτὸν λέγῃς ἅ σοι δοκεῖ μακρῷ λόγῳ καὶ πάλιν ἐγώ, <span class='milestone stephanus-sec-ms' id='sec-315e' data-tip='milestone (unit=section, resp=Stephanus, n=315e)'>{315e}</span> 
+          <span class='milestone burnet-line-ms' id='line-315e1' data-tip='milestone (unit=line, ed=Burnet, n=315e1)'>{1}</span> οὐδὲν μή ποτε συμβῶμεν, ὡς ἐγὼ οἶμαι· ἐὰν δὲ κοινὸν τεθῇ
+          <span class='milestone burnet-line-ms' id='line-315e2' data-tip='milestone (unit=line, ed=Burnet, n=315e2)'>{2}</span> τὸ σκέμμα, τάχʼ ἂν ὁμολογήσαιμεν. εἰ μὲν οὖν βούλει,
+          <span class='milestone burnet-line-ms' id='line-315e3' data-tip='milestone (unit=line, ed=Burnet, n=315e3)'>{3}</span> πυνθανόμενός τι παρʼ ἐμοῦ κοινῇ μετʼ ἐμοῦ σκόπει· εἰ δʼ αὖ
+          <span class='milestone burnet-line-ms' id='line-315e4' data-tip='milestone (unit=line, ed=Burnet, n=315e4)'>{4}</span> βούλει, ἀποκρινόμενος.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-315e5' data-tip='milestone (unit=line, ed=Burnet, n=315e5)'>{5}</span> ἀλλʼ ἐθέλω, ὦ Σώκρατες, ἀποκρίνεσθαι ὅτι ἂν
+          <span class='milestone burnet-line-ms' id='line-315e6' data-tip='milestone (unit=line, ed=Burnet, n=315e6)'>{6}</span> βούλῃ.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-315e7' data-tip='milestone (unit=line, ed=Burnet, n=315e7)'>{7}</span> φέρε δὴ σύ, πότερα νομίζεις τὰ δίκαια ἄδικα εἶναι
+          <span class='milestone burnet-line-ms' id='line-315e8' data-tip='milestone (unit=line, ed=Burnet, n=315e8)'>{8}</span> καὶ τὰ ἄδικα δίκαια, ἢ τὰ μὲν δίκαια δίκαια, τὰ δὲ ἄδικα
+          <span class='milestone burnet-line-ms' id='line-315e9' data-tip='milestone (unit=line, ed=Burnet, n=315e9)'>{9}</span> ἄδικα;</span></p>
+
+        </section>
+
+
+        <section class='tei-div'>
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἐγὼ μὲν τά τε δίκαια δίκαια καὶ τὰ ἄδικα <span class='milestone stephanus-sec-ms' id='sec-316a' data-tip='milestone (unit=section, resp=Stephanus, n=316a)'>{316a}</span> 
+          <span class='milestone burnet-line-ms' id='line-316a1' data-tip='milestone (unit=line, ed=Burnet, n=316a1)'>{1}</span> ἄδικα.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν καὶ παρὰ πᾶσιν οὕτως ὡς ἐνθάδε νομίζεται;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-316a2' data-tip='milestone (unit=line, ed=Burnet, n=316a2)'>{2}</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν καὶ ἐν Πέρσαις;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='tei-add' data-tip='add (추가/보충)'><span class='crit-br'>⟨</span>
+          <span class='milestone burnet-line-ms' id='line-316a3' data-tip='milestone (unit=line, ed=Burnet, n=316a3)'>{3}</span> καὶ ἐν Πέρσαις<span class='crit-br'>⟩</span></span>.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἀλλὰ ἀεὶ δήπου;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἀεί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-316a4' data-tip='milestone (unit=line, ed=Burnet, n=316a4)'>{4}</span> πότερον δὲ τὰ πλεῖον ἕλκοντα βαρύτερα νομίζεται
+          <span class='milestone burnet-line-ms' id='line-316a5' data-tip='milestone (unit=line, ed=Burnet, n=316a5)'>{5}</span> ἐνθάδε, τὰ δὲ ἔλαττον κουφότερα, ἢ τοὐναντίον;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οὔκ,
+          <span class='milestone burnet-line-ms' id='line-316a6' data-tip='milestone (unit=line, ed=Burnet, n=316a6)'>{6}</span> ἀλλὰ τὰ πλεῖον ἕλκοντα βαρύτερα, τὰ δὲ ἔλαττον κουφότερα.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-316a7' data-tip='milestone (unit=line, ed=Burnet, n=316a7)'>{7}</span> οὐκοῦν καὶ ἐν Καρχηδόνι καὶ ἐν Λυκαίᾳ;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-316a8' data-tip='milestone (unit=line, ed=Burnet, n=316a8)'>{8}</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τὰ μὲν καλά, ὡς ἔοικε, πανταχοῦ νομίζεται <span class='milestone stephanus-sec-ms' id='sec-316b' data-tip='milestone (unit=section, resp=Stephanus, n=316b)'>{316b}</span> 
+          <span class='milestone burnet-line-ms' id='line-316b1' data-tip='milestone (unit=line, ed=Burnet, n=316b1)'>{1}</span> καλὰ καὶ τὰ αἰσχρὰ αἰσχρά, ἀλλʼ οὐ τὰ αἰσχρὰ καλὰ οὐδὲ
+          <span class='milestone burnet-line-ms' id='line-316b2' data-tip='milestone (unit=line, ed=Burnet, n=316b2)'>{2}</span> τὰ καλὰ αἰσχρά.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οὕτως.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν, ὡς κατὰ πάντων
+          <span class='milestone burnet-line-ms' id='line-316b3' data-tip='milestone (unit=line, ed=Burnet, n=316b3)'>{3}</span> εἰπεῖν, τὰ ὄντα νομίζεται εἶναι, οὐ τὰ μὴ ὄντα, καὶ παρʼ
+          <span class='milestone burnet-line-ms' id='line-316b4' data-tip='milestone (unit=line, ed=Burnet, n=316b4)'>{4}</span> ἡμῖν καὶ παρὰ τοῖς ἄλλοις ἅπασιν.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἔμοιγε δοκεῖ.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-316b5' data-tip='milestone (unit=line, ed=Burnet, n=316b5)'>{5}</span> ὃς ἂν ἄρα τοῦ ὄντος ἁμαρτάνῃ, τοῦ νομίμου ἁμαρτάνει.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-316b6' data-tip='milestone (unit=line, ed=Burnet, n=316b6)'>{6}</span> οὕτω μέν, ὦ Σώκρατες, ὡς σὺ λέγεις, καὶ φαίνεται
+          <span class='milestone burnet-line-ms' id='line-316b7' data-tip='milestone (unit=line, ed=Burnet, n=316b7)'>{7}</span> ταῦτα νόμιμα καὶ ἡμῖν ἀεὶ καὶ τοῖς ἄλλοις· ἐπειδὰν δʼ ἐννοήσω <span class='milestone stephanus-sec-ms' id='sec-316c' data-tip='milestone (unit=section, resp=Stephanus, n=316c)'>{316c}</span> 
+          <span class='milestone burnet-line-ms' id='line-316c1' data-tip='milestone (unit=line, ed=Burnet, n=316c1)'>{1}</span> ὅτι οὐδὲν παυόμεθα ἄνω κάτω μετατιθέμενοι τοὺς
+          <span class='milestone burnet-line-ms' id='line-316c2' data-tip='milestone (unit=line, ed=Burnet, n=316c2)'>{2}</span> νόμους, οὐ δύναμαι πεισθῆναι.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-316c3' data-tip='milestone (unit=line, ed=Burnet, n=316c3)'>{3}</span> ἴσως γὰρ οὐκ ἐννοεῖς ταῦτα μεταπεττευόμενα ὅτι
+          <span class='milestone burnet-line-ms' id='line-316c4' data-tip='milestone (unit=line, ed=Burnet, n=316c4)'>{4}</span> ταὐτά ἐστιν. ἀλλʼ ὧδε μετʼ ἐμοῦ αὐτὰ ἄθρει. ἤδη ποτὲ
+          <span class='milestone burnet-line-ms' id='line-316c5' data-tip='milestone (unit=line, ed=Burnet, n=316c5)'>{5}</span> ἐνέτυχες συγγράμματι περὶ ὑγιείας τῶν καμνόντων;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-316c6' data-tip='milestone (unit=line, ed=Burnet, n=316c6)'>{6}</span> ἔγωγε.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οἶσθα οὖν τίνος τέχνης τοῦτʼ ἐστὶ τὸ σύγγραμμα;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-316c7' data-tip='milestone (unit=line, ed=Burnet, n=316c7)'>{7}</span> οἶδα, ὅτι ἰατρικῆς.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν ἰατροὺς
+          <span class='milestone burnet-line-ms' id='line-316c8' data-tip='milestone (unit=line, ed=Burnet, n=316c8)'>{8}</span> καλεῖς τοὺς ἐπιστήμονας περὶ τούτων;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> φημί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone stephanus-sec-ms' id='sec-316d' data-tip='milestone (unit=section, resp=Stephanus, n=316d)'>{316d}</span> 
+          <span class='milestone burnet-line-ms' id='line-316d1' data-tip='milestone (unit=line, ed=Burnet, n=316d1)'>{1}</span> πότερον οὖν οἱ ἐπιστήμονες ταὐτὰ περὶ τῶν αὐτῶν νομίζουσιν
+          <span class='milestone burnet-line-ms' id='line-316d2' data-tip='milestone (unit=line, ed=Burnet, n=316d2)'>{2}</span> ἢ ἄλλοι ἄλλα;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ταὐτὰ ἔμοιγε δοκοῦσι.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-316d3' data-tip='milestone (unit=line, ed=Burnet, n=316d3)'>{3}</span> πότερον οἱ Ἕλληνες μόνοι τοῖς Ἕλλησιν ἢ καὶ οἱ βάρβαροι
+          <span class='milestone burnet-line-ms' id='line-316d4' data-tip='milestone (unit=line, ed=Burnet, n=316d4)'>{4}</span> αὑτοῖς τε καὶ τοῖς Ἕλλησι, περὶ ὧν ἂν εἰδῶσι, ταὐτὰ νομίζουσι;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-316d5' data-tip='milestone (unit=line, ed=Burnet, n=316d5)'>{5}</span> ταὐτὰ δήπου πολλὴ ἀνάγκη ἐστὶν τοὺς εἰδότας
+          <span class='milestone burnet-line-ms' id='line-316d6' data-tip='milestone (unit=line, ed=Burnet, n=316d6)'>{6}</span> αὐτοὺς αὑτοῖς συννομίζειν καὶ Ἕλληνας καὶ βαρβάρους.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-316d7' data-tip='milestone (unit=line, ed=Burnet, n=316d7)'>{7}</span> καλῶς γε ἀπεκρίνω. οὐκοῦν καὶ ἀεί;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί,
+          <span class='milestone burnet-line-ms' id='line-316d8' data-tip='milestone (unit=line, ed=Burnet, n=316d8)'>{8}</span> καὶ ἀεί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-316d9' data-tip='milestone (unit=line, ed=Burnet, n=316d9)'>{9}</span> οὐκοῦν καὶ οἱ ἰατροὶ συγγράφουσι περὶ ὑγιείας ἅπερ <span class='milestone stephanus-sec-ms' id='sec-316e' data-tip='milestone (unit=section, resp=Stephanus, n=316e)'>{316e}</span> 
+          <span class='milestone burnet-line-ms' id='line-316e1' data-tip='milestone (unit=line, ed=Burnet, n=316e1)'>{1}</span> καὶ νομίζουσιν εἶναι;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἰατρικὰ ἄρα καὶ
+          <span class='milestone burnet-line-ms' id='line-316e2' data-tip='milestone (unit=line, ed=Burnet, n=316e2)'>{2}</span> ἰατρικοὶ νόμοι ταῦτα τὰ συγγράμματα ἐστὶν τὰ τῶν ἰατρῶν.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-316e3' data-tip='milestone (unit=line, ed=Burnet, n=316e3)'>{3}</span> ἰατρικὰ μέντοι.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἆρʼ οὖν καὶ τὰ γεωργικὰ συγγράμματα
+          <span class='milestone burnet-line-ms' id='line-316e4' data-tip='milestone (unit=line, ed=Burnet, n=316e4)'>{4}</span> γεωργικοὶ νόμοι εἰσίν;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τίνων
+          <span class='milestone burnet-line-ms' id='line-316e5' data-tip='milestone (unit=line, ed=Burnet, n=316e5)'>{5}</span> οὖν ἐστιν τὰ περὶ κήπων ἐργασίας συγγράμματα καὶ νόμιμα;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-316e6' data-tip='milestone (unit=line, ed=Burnet, n=316e6)'>{6}</span> κηπουρῶν.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> κηπουρικοὶ ἄρα νόμοι ἡμῖν εἰσιν
+          <span class='milestone burnet-line-ms' id='line-316e7' data-tip='milestone (unit=line, ed=Burnet, n=316e7)'>{7}</span> οὗτοι.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τῶν ἐπισταμένων κήπων ἄρχειν;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-316e8' data-tip='milestone (unit=line, ed=Burnet, n=316e8)'>{8}</span> πῶς δʼ οὔ;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἐπίστανται δʼ οἱ κηπουροί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-316e9' data-tip='milestone (unit=line, ed=Burnet, n=316e9)'>{9}</span> τίνων δὲ τὰ περὶ ὄψου σκευασίας συγγράμματά
+          <span class='milestone burnet-line-ms' id='line-316e10' data-tip='milestone (unit=line, ed=Burnet, n=316e10)'>{10}</span> τε καὶ νόμιμα;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> μαγείρων.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> μαγειρικοὶ ἄρα οὗτοι
+          <span class='milestone burnet-line-ms' id='line-316e11' data-tip='milestone (unit=line, ed=Burnet, n=316e11)'>{11}</span> νόμοι εἰσί;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> μαγειρικοί.</span></p>
+
+        </section>
+
+
+        <section class='tei-div'>
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τῶν ἐπισταμένων, ὡς <span class='milestone stephanus-sec-ms' id='sec-317a' data-tip='milestone (unit=section, resp=Stephanus, n=317a)'>{317a}</span> 
+          <span class='milestone burnet-line-ms' id='line-317a1' data-tip='milestone (unit=line, ed=Burnet, n=317a1)'>{1}</span> ἔοικεν, ὄψου σκευασίας ἄρχειν;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἐπίστανται
+          <span class='milestone burnet-line-ms' id='line-317a2' data-tip='milestone (unit=line, ed=Burnet, n=317a2)'>{2}</span> δέ, ὥς φασιν, οἱ μάγειροι;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἐπίστανται γάρ.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-317a3' data-tip='milestone (unit=line, ed=Burnet, n=317a3)'>{3}</span> εἶεν· τίνων δὲ δὴ τὰ περὶ πόλεως διοικήσεως συγγράμματά
+          <span class='milestone burnet-line-ms' id='line-317a4' data-tip='milestone (unit=line, ed=Burnet, n=317a4)'>{4}</span> τε καὶ νόμιμά ἐστιν; ἆρʼ οὐ τῶν ἐπισταμένων
+          <span class='milestone burnet-line-ms' id='line-317a5' data-tip='milestone (unit=line, ed=Burnet, n=317a5)'>{5}</span> πόλεων ἄρχειν;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἔμοιγε δοκεῖ.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἐπίστανται δὲ
+          <span class='milestone burnet-line-ms' id='line-317a6' data-tip='milestone (unit=line, ed=Burnet, n=317a6)'>{6}</span> ἄλλοι τινὲς ἢ οἱ πολιτικοί τε καὶ οἱ βασιλικοί;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οὗτοι
+          <span class='milestone burnet-line-ms' id='line-317a7' data-tip='milestone (unit=line, ed=Burnet, n=317a7)'>{7}</span> μὲν οὖν.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> πολιτικὰ ἄρα ταῦτα συγγράμματά ἐστιν,
+          <span class='milestone burnet-line-ms' id='line-317a8' data-tip='milestone (unit=line, ed=Burnet, n=317a8)'>{8}</span> οὓς οἱ ἄνθρωποι νόμους καλοῦσι, βασιλέων τε καὶ ἀνδρῶν <span class='milestone stephanus-sec-ms' id='sec-317b' data-tip='milestone (unit=section, resp=Stephanus, n=317b)'>{317b}</span> 
+          <span class='milestone burnet-line-ms' id='line-317b1' data-tip='milestone (unit=line, ed=Burnet, n=317b1)'>{1}</span> ἀγαθῶν συγγράμματα.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἀληθῆ λέγεις.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-317b2' data-tip='milestone (unit=line, ed=Burnet, n=317b2)'>{2}</span> ἄλλο τι οὖν οἵ γε ἐπιστάμενοι οὐκ ἄλλοτε ἄλλα
+          <span class='milestone burnet-line-ms' id='line-317b3' data-tip='milestone (unit=line, ed=Burnet, n=317b3)'>{3}</span> συγγράψουσι περὶ τῶν αὐτῶν;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οὔ.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐδὲ μεταθήσονταί
+          <span class='milestone burnet-line-ms' id='line-317b4' data-tip='milestone (unit=line, ed=Burnet, n=317b4)'>{4}</span> ποτε περὶ τῶν αὐτῶν ἕτερα καὶ ἕτερα νόμιμα;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-317b5' data-tip='milestone (unit=line, ed=Burnet, n=317b5)'>{5}</span> οὐ δῆτα.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἐὰν οὖν ὁρῶμέν τινας ὁπουοῦν τοῦτο
+          <span class='milestone burnet-line-ms' id='line-317b6' data-tip='milestone (unit=line, ed=Burnet, n=317b6)'>{6}</span> ποιοῦντας, πότερα φήσομεν ἐπιστήμονας εἶναι ἢ ἀνεπιστήμονας
+          <span class='milestone burnet-line-ms' id='line-317b7' data-tip='milestone (unit=line, ed=Burnet, n=317b7)'>{7}</span> τοὺς τοῦτο ποιοῦντας;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἀνεπιστήμονας.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-317b8' data-tip='milestone (unit=line, ed=Burnet, n=317b8)'>{8}</span> οὐκοῦν καὶ ὃ μὲν ἂν ὀρθὸν ᾖ, νόμιμον αὐτὸ φήσομεν ἑκάστῳ
+          <span class='milestone burnet-line-ms' id='line-317b9' data-tip='milestone (unit=line, ed=Burnet, n=317b9)'>{9}</span> εἶναι, ἢ τὸ ἰατρικὸν ἢ τὸ μαγειρικὸν ἢ τὸ κηπουρικόν;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone stephanus-sec-ms' id='sec-317c' data-tip='milestone (unit=section, resp=Stephanus, n=317c)'>{317c}</span> 
+          <span class='milestone burnet-line-ms' id='line-317c1' data-tip='milestone (unit=line, ed=Burnet, n=317c1)'>{1}</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ὃ δʼ ἂν μὴ ὀρθὸν ᾖ, οὐκέτι φήσομεν τοῦτο
+          <span class='milestone burnet-line-ms' id='line-317c2' data-tip='milestone (unit=line, ed=Burnet, n=317c2)'>{2}</span> νόμιμον εἶναι;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οὐκέτι.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἄνομον ἄρα γίγνεται.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-317c3' data-tip='milestone (unit=line, ed=Burnet, n=317c3)'>{3}</span> ἀνάγκη.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὐκοῦν καὶ ἐν τοῖς συγγράμμασι
+          <span class='milestone burnet-line-ms' id='line-317c4' data-tip='milestone (unit=line, ed=Burnet, n=317c4)'>{4}</span> τοῖς περὶ τῶν δικαίων καὶ ἀδίκων καὶ ὅλως περὶ πόλεως
+          <span class='milestone burnet-line-ms' id='line-317c5' data-tip='milestone (unit=line, ed=Burnet, n=317c5)'>{5}</span> διακοσμήσεώς τε καὶ περὶ τοῦ ὡς χρὴ πόλιν διοικεῖν, τὸ μὲν
+          <span class='milestone burnet-line-ms' id='line-317c6' data-tip='milestone (unit=line, ed=Burnet, n=317c6)'>{6}</span> ὀρθὸν νόμος ἐστὶ βασιλικός, τὸ δὲ μὴ ὀρθὸν οὔ, ὃ δοκεῖ
+          <span class='milestone burnet-line-ms' id='line-317c7' data-tip='milestone (unit=line, ed=Burnet, n=317c7)'>{7}</span> νόμος εἶναι τοῖς μὴ εἰδόσιν· ἔστιν γὰρ ἄνομον.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone stephanus-sec-ms' id='sec-317d' data-tip='milestone (unit=section, resp=Stephanus, n=317d)'>{317d}</span> 
+          <span class='milestone burnet-line-ms' id='line-317d1' data-tip='milestone (unit=line, ed=Burnet, n=317d1)'>{1}</span> ὀρθῶς ἄρα ὡμολογήσαμεν νόμον εἶναι τοῦ ὄντος
+          <span class='milestone burnet-line-ms' id='line-317d2' data-tip='milestone (unit=line, ed=Burnet, n=317d2)'>{2}</span> εὕρεσιν.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> φαίνεται.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-317d3' data-tip='milestone (unit=line, ed=Burnet, n=317d3)'>{3}</span> ἔτι δὲ καὶ τόδε ἐν αὐτῷ διαθεώμεθα. τίς ἐπιστήμων
+          <span class='milestone burnet-line-ms' id='line-317d4' data-tip='milestone (unit=line, ed=Burnet, n=317d4)'>{4}</span> διανεῖμαι ἐπὶ γῇ τὰ σπέρματα;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> γεωργός.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὗτος
+          <span class='milestone burnet-line-ms' id='line-317d5' data-tip='milestone (unit=line, ed=Burnet, n=317d5)'>{5}</span> δὲ τὰ ἄξια σπέρματα ἑκάστῃ γῇ διανέμει;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ὁ
+          <span class='milestone burnet-line-ms' id='line-317d6' data-tip='milestone (unit=line, ed=Burnet, n=317d6)'>{6}</span> γεωργὸς ἄρα νομεὺς ἀγαθὸς τούτων, καὶ οἱ τούτου
+          <span class='milestone burnet-line-ms' id='line-317d7' data-tip='milestone (unit=line, ed=Burnet, n=317d7)'>{7}</span> νόμοι καὶ διανομαὶ ἐπὶ ταῦτα ὀρθαί εἰσιν;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-317d8' data-tip='milestone (unit=line, ed=Burnet, n=317d8)'>{8}</span> τίς δὲ κρουμάτων ἐπὶ τὰ μέλη ἀγαθὸς νομεύς, καὶ τὰ
+          <span class='milestone burnet-line-ms' id='line-317d9' data-tip='milestone (unit=line, ed=Burnet, n=317d9)'>{9}</span> ἄξια νεῖμαι; καὶ οἱ τίνος νόμοι ὀρθοί εἰσιν;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οἱ τοῦ <span class='milestone stephanus-sec-ms' id='sec-317e' data-tip='milestone (unit=section, resp=Stephanus, n=317e)'>{317e}</span> 
+          <span class='milestone burnet-line-ms' id='line-317e1' data-tip='milestone (unit=line, ed=Burnet, n=317e1)'>{1}</span> αὐλητοῦ καὶ τοῦ κιθαριστοῦ.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ὁ νομικώτατος ἄρα ἐν
+          <span class='milestone burnet-line-ms' id='line-317e2' data-tip='milestone (unit=line, ed=Burnet, n=317e2)'>{2}</span> τούτοις, οὗτος αὐλητικώτατος.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τίς δὲ τὴν
+          <span class='milestone burnet-line-ms' id='line-317e3' data-tip='milestone (unit=line, ed=Burnet, n=317e3)'>{3}</span> τροφὴν ἐπὶ τὰ τῶν ἀνθρώπων σώματα διανεῖμαι ἄριστος; οὐχ
+          <span class='milestone burnet-line-ms' id='line-317e4' data-tip='milestone (unit=line, ed=Burnet, n=317e4)'>{4}</span> ὅσπερ τὴν ἀξίαν;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> αἱ τούτου ἄρα διανομαὶ
+          <span class='milestone burnet-line-ms' id='line-317e5' data-tip='milestone (unit=line, ed=Burnet, n=317e5)'>{5}</span> καὶ οἱ νόμοι βέλτιστοι, καὶ ὅστις περὶ ταῦτα νομικώτατος,
+          <span class='milestone burnet-line-ms' id='line-317e6' data-tip='milestone (unit=line, ed=Burnet, n=317e6)'>{6}</span> καὶ νομεὺς ἄριστος.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> πάνυ γε.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τίς οὗτος;</span></p>
+
+        </section>
+
+
+        <section class='tei-div'>
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone stephanus-sec-ms' id='sec-318a' data-tip='milestone (unit=section, resp=Stephanus, n=318a)'>{318a}</span> 
+          <span class='milestone burnet-line-ms' id='line-318a1' data-tip='milestone (unit=line, ed=Burnet, n=318a1)'>{1}</span> παιδοτρίβης.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οὗτος τὴν ἀνθρωπείαν ἀγέλην τοῦ
+          <span class='milestone burnet-line-ms' id='line-318a2' data-tip='milestone (unit=line, ed=Burnet, n=318a2)'>{2}</span> σώματος νέμειν κράτιστος;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τίς δὲ τὴν τῶν
+          <span class='milestone burnet-line-ms' id='line-318a3' data-tip='milestone (unit=line, ed=Burnet, n=318a3)'>{3}</span> προβάτων ἀγέλην κράτιστος νέμειν; τί ὄνομα αὐτῷ;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ποιμήν.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-318a4' data-tip='milestone (unit=line, ed=Burnet, n=318a4)'>{4}</span> οἱ τοῦ ποιμένος ἄρα νόμοι ἄριστοι τοῖς προβάτοις.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-318a5' data-tip='milestone (unit=line, ed=Burnet, n=318a5)'>{5}</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οἱ δὲ τοῦ βουκόλου τοῖς βουσί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-318a6' data-tip='milestone (unit=line, ed=Burnet, n=318a6)'>{6}</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> οἱ δὲ τοῦ τίνος νόμοι ἄριστοι ταῖς ψυχαῖς
+          <span class='milestone burnet-line-ms' id='line-318a7' data-tip='milestone (unit=line, ed=Burnet, n=318a7)'>{7}</span> τῶν ἀνθρώπων; οὐχ οἱ τοῦ βασιλέως; φάθι.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> φημὶ δή.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone stephanus-sec-ms' id='sec-318b' data-tip='milestone (unit=section, resp=Stephanus, n=318b)'>{318b}</span> 
+          <span class='milestone burnet-line-ms' id='line-318b1' data-tip='milestone (unit=line, ed=Burnet, n=318b1)'>{1}</span> καλῶς τοίνυν λέγεις. ἔχοις ἂν οὖν εἰπεῖν τίς τῶν
+          <span class='milestone burnet-line-ms' id='line-318b2' data-tip='milestone (unit=line, ed=Burnet, n=318b2)'>{2}</span> παλαιῶν ἀγαθὸς γέγονεν ἐν τοῖς αὐλητικοῖς νόμοις νομοθέτης;
+          <span class='milestone burnet-line-ms' id='line-318b3' data-tip='milestone (unit=line, ed=Burnet, n=318b3)'>{3}</span> ἴσως οὐκ ἐννοεῖς, ἀλλʼ ἐγὼ βούλει σε ὑπομνήσω;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-318b4' data-tip='milestone (unit=line, ed=Burnet, n=318b4)'>{4}</span> πάνυ μὲν οὖν.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> ἆρʼ οὖν ὁ Μαρσύας λέγεται καὶ
+          <span class='milestone burnet-line-ms' id='line-318b5' data-tip='milestone (unit=line, ed=Burnet, n=318b5)'>{5}</span> τὰ παιδικὰ αὐτοῦ Ὄλυμπος ὁ Φρύξ;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἀληθῆ λέγεις.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-318b6' data-tip='milestone (unit=line, ed=Burnet, n=318b6)'>{6}</span> τούτων δὴ καὶ τὰ αὐλήματα θειότατά ἐστι, καὶ μόνα
+          <span class='milestone burnet-line-ms' id='line-318b7' data-tip='milestone (unit=line, ed=Burnet, n=318b7)'>{7}</span> κινεῖ καὶ ἐκφαίνει τοὺς τῶν θεῶν ἐν χρείᾳ ὄντας· καὶ ἔτι καὶ <span class='milestone stephanus-sec-ms' id='sec-318c' data-tip='milestone (unit=section, resp=Stephanus, n=318c)'>{318c}</span> 
+          <span class='milestone burnet-line-ms' id='line-318c1' data-tip='milestone (unit=line, ed=Burnet, n=318c1)'>{1}</span> νῦν μόνα λοιπά, ὡς θεῖα ὄντα.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> ἔστι ταῦτα.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> τίς δὲ
+          <span class='milestone burnet-line-ms' id='line-318c2' data-tip='milestone (unit=line, ed=Burnet, n=318c2)'>{2}</span> λέγεται τῶν παλαιῶν βασιλέων ἀγαθὸς νομοθέτης γεγονέναι,
+          <span class='milestone burnet-line-ms' id='line-318c3' data-tip='milestone (unit=line, ed=Burnet, n=318c3)'>{3}</span> οὗ ἔτι καὶ νῦν τὰ νόμιμα μένει ὡς θεῖα ὄντα;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> οὐκ ἐννοῶ.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-318c4' data-tip='milestone (unit=line, ed=Burnet, n=318c4)'>{4}</span> οὐκ οἶσθα τίνες παλαιοτάτοις νόμοις χρῶνται τῶν
+          <span class='milestone burnet-line-ms' id='line-318c5' data-tip='milestone (unit=line, ed=Burnet, n=318c5)'>{5}</span> Ἑλλήνων;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-318c6' data-tip='milestone (unit=line, ed=Burnet, n=318c6)'>{6}</span> ἆρα Λακεδαιμονίους λέγεις καὶ Λυκοῦργον τὸν
+          <span class='milestone burnet-line-ms' id='line-318c7' data-tip='milestone (unit=line, ed=Burnet, n=318c7)'>{7}</span> νομοθέτην;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-318c8' data-tip='milestone (unit=line, ed=Burnet, n=318c8)'>{8}</span> ἀλλὰ ταῦτά γε οὐδέπω ἴσως ἔτη τριακόσια ἢ ὀλίγῳ
+          <span class='milestone burnet-line-ms' id='line-318c9' data-tip='milestone (unit=line, ed=Burnet, n=318c9)'>{9}</span> τούτων πλείω. ἀλλὰ τούτων τῶν νομίμων τὰ βέλτιστα πόθεν <span class='milestone stephanus-sec-ms' id='sec-318d' data-tip='milestone (unit=section, resp=Stephanus, n=318d)'>{318d}</span> 
+          <span class='milestone burnet-line-ms' id='line-318d1' data-tip='milestone (unit=line, ed=Burnet, n=318d1)'>{1}</span> ἥκει; οἶσθα;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-318d2' data-tip='milestone (unit=line, ed=Burnet, n=318d2)'>{2}</span> φασί γε ἐκ Κρήτης.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-318d3' data-tip='milestone (unit=line, ed=Burnet, n=318d3)'>{3}</span> οὐκοῦν οὗτοι παλαιοτάτοις νόμοις χρῶνται τῶν
+          <span class='milestone burnet-line-ms' id='line-318d4' data-tip='milestone (unit=line, ed=Burnet, n=318d4)'>{4}</span> Ἑλλήνων;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-318d5' data-tip='milestone (unit=line, ed=Burnet, n=318d5)'>{5}</span> ναί.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-318d6' data-tip='milestone (unit=line, ed=Burnet, n=318d6)'>{6}</span> οἶσθα οὖν τίνες τούτων ἀγαθοὶ βασιλῆς ἦσαν; Μίνως
+          <span class='milestone burnet-line-ms' id='line-318d7' data-tip='milestone (unit=line, ed=Burnet, n=318d7)'>{7}</span> καὶ Ῥαδάμανθυς, οἱ Διὸς καὶ Εὐρώπης παῖδες, ὧν
+          <span class='milestone burnet-line-ms' id='line-318d8' data-tip='milestone (unit=line, ed=Burnet, n=318d8)'>{8}</span> οἵδε εἰσὶν οἱ νόμοι.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-318d9' data-tip='milestone (unit=line, ed=Burnet, n=318d9)'>{9}</span> Ῥαδάμανθύν γέ φασιν, ὦ Σώκρατες, δίκαιον ἄνδρα,
+          <span class='milestone burnet-line-ms' id='line-318d10' data-tip='milestone (unit=line, ed=Burnet, n=318d10)'>{10}</span> τὸν δὲ Μίνων ἄγριόν τινα καὶ χαλεπὸν καὶ ἄδικον.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-318d11' data-tip='milestone (unit=line, ed=Burnet, n=318d11)'>{11}</span> Ἀττικόν, ὦ βέλτιστε, λέγεις μῦθον καὶ τραγικόν.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone stephanus-sec-ms' id='sec-318e' data-tip='milestone (unit=section, resp=Stephanus, n=318e)'>{318e}</span> 
+          <span class='milestone burnet-line-ms' id='line-318e1' data-tip='milestone (unit=line, ed=Burnet, n=318e1)'>{1}</span> τί δέ; οὐ ταῦτα λέγεται περὶ Μίνω;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-318e2' data-tip='milestone (unit=line, ed=Burnet, n=318e2)'>{2}</span> οὔκουν ὑπό γε Ὁμήρου καὶ Ἡσιόδου· καίτοι γε
+          <span class='milestone burnet-line-ms' id='line-318e3' data-tip='milestone (unit=line, ed=Burnet, n=318e3)'>{3}</span> πιθανώτεροί εἰσιν ἢ σύμπαντες οἱ τραγῳδοποιοί, ὧν σὺ
+          <span class='milestone burnet-line-ms' id='line-318e4' data-tip='milestone (unit=line, ed=Burnet, n=318e4)'>{4}</span> ἀκούων ταῦτα λέγεις.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-318e5' data-tip='milestone (unit=line, ed=Burnet, n=318e5)'>{5}</span> ἀλλὰ τί μὴν οὗτοι περὶ Μίνω λέγουσιν;</span></p>
+
+        </section>
+
+
+        <section class='tei-div'>
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-318e6' data-tip='milestone (unit=line, ed=Burnet, n=318e6)'>{6}</span> ἐγὼ δή σοι ἐρῶ, ἵνα μὴ καὶ σὺ ὥσπερ οἱ πολλοὶ
+          <span class='milestone burnet-line-ms' id='line-318e7' data-tip='milestone (unit=line, ed=Burnet, n=318e7)'>{7}</span> ἀσεβῇς. οὐ γὰρ ἔσθʼ ὅτι τούτου ἀσεβέστερόν ἐστιν οὐδʼ ὅτι
+          <span class='milestone burnet-line-ms' id='line-318e8' data-tip='milestone (unit=line, ed=Burnet, n=318e8)'>{8}</span> χρὴ μᾶλλον εὐλαβεῖσθαι, πλὴν εἰς θεοὺς καὶ λόγῳ καὶ ἔργῳ
+          <span class='milestone burnet-line-ms' id='line-318e9' data-tip='milestone (unit=line, ed=Burnet, n=318e9)'>{9}</span> ἐξαμαρτάνειν, δεύτερον δὲ εἰς τοὺς θείους ἀνθρώπους· ἀλλὰ
+          <span class='milestone burnet-line-ms' id='line-318e10' data-tip='milestone (unit=line, ed=Burnet, n=318e10)'>{10}</span> πάνυ πολλὴν χρὴ προμήθειαν ποιεῖσθαι ἀεί, ὅταν μέλλῃς <span class='milestone stephanus-sec-ms' id='sec-319a' data-tip='milestone (unit=section, resp=Stephanus, n=319a)'>{319a}</span> 
+          <span class='milestone burnet-line-ms' id='line-319a1' data-tip='milestone (unit=line, ed=Burnet, n=319a1)'>{1}</span> ἄνδρα ψέξειν ἢ ἐπαινέσεσθαι, μὴ οὐκ ὀρθῶς εἴπῃς. τούτου καὶ
+          <span class='milestone burnet-line-ms' id='line-319a2' data-tip='milestone (unit=line, ed=Burnet, n=319a2)'>{2}</span> ἕνεκα χρὴ μανθάνειν διαγιγνώσκειν χρηστοὺς καὶ πονηροὺς
+          <span class='milestone burnet-line-ms' id='line-319a3' data-tip='milestone (unit=line, ed=Burnet, n=319a3)'>{3}</span> ἄνδρας. νεμεσᾷ γὰρ ὁ θεός, ὅταν τις ψέγῃ τὸν ἑαυτῷ
+          <span class='milestone burnet-line-ms' id='line-319a4' data-tip='milestone (unit=line, ed=Burnet, n=319a4)'>{4}</span> ὅμοιον ἢ ἐπαινῇ τὸν ἑαυτῷ ἐναντίως ἔχοντα· ἔστι δʼ οὗτος
+          <span class='milestone burnet-line-ms' id='line-319a5' data-tip='milestone (unit=line, ed=Burnet, n=319a5)'>{5}</span> ὁ ἀγαθός. μὴ γάρ τι οἴου λίθους μὲν εἶναι ἱεροὺς καὶ ξύλα
+          <span class='milestone burnet-line-ms' id='line-319a6' data-tip='milestone (unit=line, ed=Burnet, n=319a6)'>{6}</span> καὶ ὄρνεα καὶ ὄφεις, ἀνθρώπους δὲ μή· ἀλλὰ πάντων
+          <span class='milestone burnet-line-ms' id='line-319a7' data-tip='milestone (unit=line, ed=Burnet, n=319a7)'>{7}</span> τούτων ἱερώτατόν ἐστιν ἄνθρωπος ὁ ἀγαθός, καὶ μιαρώτατον
+          <span class='milestone burnet-line-ms' id='line-319a8' data-tip='milestone (unit=line, ed=Burnet, n=319a8)'>{8}</span> ὁ πονηρός. <span class='para-break'></span>
+          <span class='milestone burnet-line-ms' id='line-319a9' data-tip='milestone (unit=line, ed=Burnet, n=319a9)'>{9}</span> ἤδη οὖν καὶ περὶ Μίνω, ὡς αὐτὸν Ὅμηρός τε καὶ Ἡσίοδος <span class='milestone stephanus-sec-ms' id='sec-319b' data-tip='milestone (unit=section, resp=Stephanus, n=319b)'>{319b}</span> 
+          <span class='milestone burnet-line-ms' id='line-319b1' data-tip='milestone (unit=line, ed=Burnet, n=319b1)'>{1}</span> ἐγκωμιάζουσι, τούτου ἕνεκα φράσω, ἵνα μὴ ἄνθρωπος ὢν
+          <span class='milestone burnet-line-ms' id='line-319b2' data-tip='milestone (unit=line, ed=Burnet, n=319b2)'>{2}</span> ἀνθρώπου εἰς ἥρω Διὸς ὑὸν λόγῳ ἐξαμαρτάνῃς. Ὅμηρος
+          <span class='milestone burnet-line-ms' id='line-319b3' data-tip='milestone (unit=line, ed=Burnet, n=319b3)'>{3}</span> γὰρ περὶ Κρήτης λέγων ὅτι πολλοὶ ἄνθρωποι ἐν αὐτῇ εἰσιν
+          <span class='milestone burnet-line-ms' id='line-319b4' data-tip='milestone (unit=line, ed=Burnet, n=319b4)'>{4}</span> καὶ ἐνενήκοντα πόληες, τῇσι δέ, φησίν<span class='orig-dash'>—</span><span class='tei-quote standalone'><span class='verse-line'><span class='milestone burnet-line-ms' id='line-319b5' data-tip='milestone (unit=line, ed=Burnet, n=319b5)'>{5}</span> ἔνι Κνωσὸς μεγάλη πόλις, ἔνθα τε Μίνως</span><br><span class='verse-line'><span class='milestone burnet-line-ms' id='line-319b6' data-tip='milestone (unit=line, ed=Burnet, n=319b6)'>{6}</span> ἐννέωρος βασίλευε Διὸς μεγάλου ὀαριστής.</span> <span class='tei-bibl' data-tip='bibl (n=Hom. Od. 19.179)'>(Hom. Od. 19.179)</span></span> <span class='milestone stephanus-sec-ms' id='sec-319c' data-tip='milestone (unit=section, resp=Stephanus, n=319c)'>{319c}</span> 
+          <span class='milestone burnet-line-ms' id='line-319c1' data-tip='milestone (unit=line, ed=Burnet, n=319c1)'>{1}</span> ἔστιν οὖν τοῦτο Ὁμήρου ἐγκώμιον εἰς Μίνων διὰ βραχέων
+          <span class='milestone burnet-line-ms' id='line-319c2' data-tip='milestone (unit=line, ed=Burnet, n=319c2)'>{2}</span> εἰρημένον, οἷον οὐδʼ εἰς ἕνα τῶν ἡρώων ἐποίησεν Ὅμηρος.
+          <span class='milestone burnet-line-ms' id='line-319c3' data-tip='milestone (unit=line, ed=Burnet, n=319c3)'>{3}</span> ὅτι μὲν γὰρ ὁ Ζεὺς σοφιστής ἐστιν καὶ ἡ τέχνη αὕτη
+          <span class='milestone burnet-line-ms' id='line-319c4' data-tip='milestone (unit=line, ed=Burnet, n=319c4)'>{4}</span> παγκάλη ἐστί, πολλαχοῦ καὶ ἄλλοθι δηλοῖ, ἀτὰρ καὶ ἐνταῦθα.
+          <span class='milestone burnet-line-ms' id='line-319c5' data-tip='milestone (unit=line, ed=Burnet, n=319c5)'>{5}</span> λέγει γὰρ τὸν Μίνων συγγίγνεσθαι ἐνάτῳ ἔτει τῷ Διὶ ἐν
+          <span class='milestone burnet-line-ms' id='line-319c6' data-tip='milestone (unit=line, ed=Burnet, n=319c6)'>{6}</span> λόγοις καὶ φοιτᾶν παιδευθησόμενον ὡς ὑπὸ σοφιστοῦ ὄντος
+          <span class='milestone burnet-line-ms' id='line-319c7' data-tip='milestone (unit=line, ed=Burnet, n=319c7)'>{7}</span> τοῦ Διός. ὅτι οὖν τοῦτο τὸ γέρας οὐκ ἔστιν ὅτῳ ἀπένειμεν
+          <span class='milestone burnet-line-ms' id='line-319c8' data-tip='milestone (unit=line, ed=Burnet, n=319c8)'>{8}</span> Ὅμηρος τῶν ἡρώων, ὑπὸ Διὸς πεπαιδεῦσθαι, ἄλλῳ ἢ Μίνῳ, <span class='milestone stephanus-sec-ms' id='sec-319d' data-tip='milestone (unit=section, resp=Stephanus, n=319d)'>{319d}</span> 
+          <span class='milestone burnet-line-ms' id='line-319d1' data-tip='milestone (unit=line, ed=Burnet, n=319d1)'>{1}</span> τοῦτʼ ἔστιν ἔπαινος θαυμαστός. καὶ Ὀδυσσείας ἐν Νεκυίᾳ
+          <span class='milestone burnet-line-ms' id='line-319d2' data-tip='milestone (unit=line, ed=Burnet, n=319d2)'>{2}</span> δικάζοντα χρυσοῦν σκῆπτρον ἔχοντα πεποίηκε τὸν Μίνων,
+          <span class='milestone burnet-line-ms' id='line-319d3' data-tip='milestone (unit=line, ed=Burnet, n=319d3)'>{3}</span> οὐ τὸν Ῥαδάμανθυν· Ῥαδάμανθυν δὲ οὔτʼ ἐνταῦθα δικάζοντα
+          <span class='milestone burnet-line-ms' id='line-319d4' data-tip='milestone (unit=line, ed=Burnet, n=319d4)'>{4}</span> πεποίηκεν οὔτε συγγιγνόμενον τῷ Διὶ οὐδαμοῦ. διὰ
+          <span class='milestone burnet-line-ms' id='line-319d5' data-tip='milestone (unit=line, ed=Burnet, n=319d5)'>{5}</span> ταῦτά φημʼ ἐγὼ Μίνων ἁπάντων μάλιστα ὑπὸ Ὁμήρου
+          <span class='milestone burnet-line-ms' id='line-319d6' data-tip='milestone (unit=line, ed=Burnet, n=319d6)'>{6}</span> ἐγκεκωμιάσθαι. τὸ γὰρ Διὸς ὄντα παῖδα μόνον ὑπὸ Διὸς
+          <span class='milestone burnet-line-ms' id='line-319d7' data-tip='milestone (unit=line, ed=Burnet, n=319d7)'>{7}</span> πεπαιδεῦσθαι οὐκ ἔχει ὑπερβολὴν ἐπαίνου<span class='orig-dash'>—</span>τοῦτο γὰρ σημαίνει
+          <span class='milestone burnet-line-ms' id='line-319d8' data-tip='milestone (unit=line, ed=Burnet, n=319d8)'>{8}</span> τὸ ἔπος τὸ<span class='orig-dash'>—</span><span class='tei-quote standalone'><span class='verse-line'><span class='milestone burnet-line-ms' id='line-319d9' data-tip='milestone (unit=line, ed=Burnet, n=319d9)'>{9}</span> ἐννέωρος βασίλευε Διὸς μεγάλου ὀαριστής,</span> <span class='tei-bibl' data-tip='bibl (n=Hom. Od. 11.569)'>(Hom. Od. 11.569)</span></span> <span class='milestone stephanus-sec-ms' id='sec-319e' data-tip='milestone (unit=section, resp=Stephanus, n=319e)'>{319e}</span> 
+          <span class='milestone burnet-line-ms' id='line-319e1' data-tip='milestone (unit=line, ed=Burnet, n=319e1)'>{1}</span> συνουσιαστὴν τοῦ Διὸς εἶναι τὸν Μίνων. οἱ γὰρ ὄαροι λόγοι
+          <span class='milestone burnet-line-ms' id='line-319e2' data-tip='milestone (unit=line, ed=Burnet, n=319e2)'>{2}</span> εἰσίν, καὶ ὀαριστὴς συνουσιαστής ἐστιν ἐν λόγοις<span class='orig-dash'>—</span>ἐφοίτα
+          <span class='milestone burnet-line-ms' id='line-319e3' data-tip='milestone (unit=line, ed=Burnet, n=319e3)'>{3}</span> οὖν διʼ ἐνάτου ἔτους εἰς τὸ τοῦ Διὸς ἄντρον ὁ Μίνως, τὰ μὲν
+          <span class='milestone burnet-line-ms' id='line-319e4' data-tip='milestone (unit=line, ed=Burnet, n=319e4)'>{4}</span> μαθησόμενος, τὰ δὲ ἀποδειξόμενος ἃ τῇ προτέρᾳ ἐννεετηρίδι
+          <span class='milestone burnet-line-ms' id='line-319e5' data-tip='milestone (unit=line, ed=Burnet, n=319e5)'>{5}</span> ἐμεμαθήκει παρὰ τοῦ Διός. εἰσὶν δὲ οἳ ὑπολαμβάνουσι τὸν
+          <span class='milestone burnet-line-ms' id='line-319e6' data-tip='milestone (unit=line, ed=Burnet, n=319e6)'>{6}</span> ὀαριστὴν συμπότην καὶ συμπαιστὴν εἶναι τοῦ Διός, ἀλλὰ
+          <span class='milestone burnet-line-ms' id='line-319e7' data-tip='milestone (unit=line, ed=Burnet, n=319e7)'>{7}</span> τῷδε ἄν τις τεκμηρίῳ χρῷτο ὅτι οὐδὲν λέγουσιν οἱ οὕτως <span class='milestone stephanus-sec-ms' id='sec-320a' data-tip='milestone (unit=section, resp=Stephanus, n=320a)'>{320a}</span> 
+          <span class='milestone burnet-line-ms' id='line-320a1' data-tip='milestone (unit=line, ed=Burnet, n=320a1)'>{1}</span> ὑπολαμβάνοντες· πολλῶν γὰρ ὄντων ἀνθρώπων καὶ Ἑλλήνων
+          <span class='milestone burnet-line-ms' id='line-320a2' data-tip='milestone (unit=line, ed=Burnet, n=320a2)'>{2}</span> καὶ βαρβάρων, οὐκ ἔστιν οἵτινες ἀπέχονται συμποσίων
+          <span class='milestone burnet-line-ms' id='line-320a3' data-tip='milestone (unit=line, ed=Burnet, n=320a3)'>{3}</span> καὶ ταύτης τῆς παιδιᾶς, οὗ ἔστιν οἶνος, ἄλλοι ἢ Κρῆτες καὶ
+          <span class='milestone burnet-line-ms' id='line-320a4' data-tip='milestone (unit=line, ed=Burnet, n=320a4)'>{4}</span> Λακεδαιμόνιοι δεύτεροι, μαθόντες παρὰ Κρητῶν. ἐν Κρήτῃ
+          <span class='milestone burnet-line-ms' id='line-320a5' data-tip='milestone (unit=line, ed=Burnet, n=320a5)'>{5}</span> δὲ εἷς οὗτός ἐστι τῶν ἄλλων νόμων οὓς Μίνως ἔθηκε, μὴ
+          <span class='milestone burnet-line-ms' id='line-320a6' data-tip='milestone (unit=line, ed=Burnet, n=320a6)'>{6}</span> συμπίνειν ἀλλήλοις εἰς μέθην. καίτοι δῆλον ὅτι ἃ ἐνόμιζεν
+          <span class='milestone burnet-line-ms' id='line-320a7' data-tip='milestone (unit=line, ed=Burnet, n=320a7)'>{7}</span> καλὰ εἶναι, ταῦτα νόμιμα ἔθηκεν καὶ τοῖς αὑτοῦ πολίταις. <span class='milestone stephanus-sec-ms' id='sec-320b' data-tip='milestone (unit=section, resp=Stephanus, n=320b)'>{320b}</span> 
+          <span class='milestone burnet-line-ms' id='line-320b1' data-tip='milestone (unit=line, ed=Burnet, n=320b1)'>{1}</span> οὐ γάρ που, ὥσπερ γε φαῦλος ἄνθρωπος, ὁ Μίνως ἐνόμιζεν
+          <span class='milestone burnet-line-ms' id='line-320b2' data-tip='milestone (unit=line, ed=Burnet, n=320b2)'>{2}</span> μὲν ἕτερα, ἐποίει δὲ ἄλλα παρʼ ἃ ἐνόμιζεν· ἀλλὰ ἦν αὕτη
+          <span class='milestone burnet-line-ms' id='line-320b3' data-tip='milestone (unit=line, ed=Burnet, n=320b3)'>{3}</span> ἡ συνουσία ὥσπερ ἐγὼ λέγω, διὰ λόγων ἐπὶ παιδείᾳ εἰς
+          <span class='milestone burnet-line-ms' id='line-320b4' data-tip='milestone (unit=line, ed=Burnet, n=320b4)'>{4}</span> ἀρετήν. ὅθεν δὴ καὶ τοὺς νόμους τούτους ἔθηκε τοῖς αὑτοῦ
+          <span class='milestone burnet-line-ms' id='line-320b5' data-tip='milestone (unit=line, ed=Burnet, n=320b5)'>{5}</span> πολίταις, διʼ οὓς ἥ τε Κρήτη τὸν πάντα χρόνον εὐδαιμονεῖ
+          <span class='milestone burnet-line-ms' id='line-320b6' data-tip='milestone (unit=line, ed=Burnet, n=320b6)'>{6}</span> καὶ Λακεδαίμων, ἀφʼ οὗ ἤρξατο τούτοις χρῆσθαι, ἅτε θείοις
+          <span class='milestone burnet-line-ms' id='line-320b7' data-tip='milestone (unit=line, ed=Burnet, n=320b7)'>{7}</span> οὖσιν. <span class='para-break'></span>
+          <span class='milestone burnet-line-ms' id='line-320b8' data-tip='milestone (unit=line, ed=Burnet, n=320b8)'>{8}</span> Ῥαδάμανθυς δὲ ἀγαθὸς μὲν ἦν ἀνήρ· ἐπεπαίδευτο γὰρ <span class='milestone stephanus-sec-ms' id='sec-320c' data-tip='milestone (unit=section, resp=Stephanus, n=320c)'>{320c}</span> 
+          <span class='milestone burnet-line-ms' id='line-320c1' data-tip='milestone (unit=line, ed=Burnet, n=320c1)'>{1}</span> ὑπὸ τοῦ Μίνω. ἐπεπαίδευτο μέντοι οὐχ ὅλην τὴν βασιλικὴν
+          <span class='milestone burnet-line-ms' id='line-320c2' data-tip='milestone (unit=line, ed=Burnet, n=320c2)'>{2}</span> τέχνην, ἀλλʼ ὑπηρεσίαν τῇ βασιλικῇ, ὅσον ἐπιστατεῖν ἐν
+          <span class='milestone burnet-line-ms' id='line-320c3' data-tip='milestone (unit=line, ed=Burnet, n=320c3)'>{3}</span> τοῖς δικαστηρίοις· ὅθεν καὶ δικαστὴς ἀγαθὸς ἐλέχθη εἶναι.
+          <span class='milestone burnet-line-ms' id='line-320c4' data-tip='milestone (unit=line, ed=Burnet, n=320c4)'>{4}</span> νομοφύλακι γὰρ αὐτῷ ἐχρῆτο ὁ Μίνως κατὰ τὸ ἄστυ, τὰ δὲ
+          <span class='milestone burnet-line-ms' id='line-320c5' data-tip='milestone (unit=line, ed=Burnet, n=320c5)'>{5}</span> κατὰ τὴν ἄλλην Κρήτην τῷ Τάλῳ. ὁ γὰρ Τάλως τρὶς
+          <span class='milestone burnet-line-ms' id='line-320c6' data-tip='milestone (unit=line, ed=Burnet, n=320c6)'>{6}</span> περιῄει τοῦ ἐνιαυτοῦ κατὰ τὰς κώμας, φυλάττων τοὺς νόμους
+          <span class='milestone burnet-line-ms' id='line-320c7' data-tip='milestone (unit=line, ed=Burnet, n=320c7)'>{7}</span> ἐν αὐταῖς, ἐν χαλκοῖς γραμματείοις ἔχων γεγραμμένους τοὺς
+          <span class='milestone burnet-line-ms' id='line-320c8' data-tip='milestone (unit=line, ed=Burnet, n=320c8)'>{8}</span> νόμους, ὅθεν χαλκοῦς ἐκλήθη. εἴρηκε δὲ καὶ Ἡσίοδος ἀδελφὰ <span class='milestone stephanus-sec-ms' id='sec-320d' data-tip='milestone (unit=section, resp=Stephanus, n=320d)'>{320d}</span> 
+          <span class='milestone burnet-line-ms' id='line-320d1' data-tip='milestone (unit=line, ed=Burnet, n=320d1)'>{1}</span> τούτων εἰς τὸν Μίνων. μνησθεὶς γὰρ αὐτοῦ τοῦ ὀνόματος
+          <span class='milestone burnet-line-ms' id='line-320d2' data-tip='milestone (unit=line, ed=Burnet, n=320d2)'>{2}</span> φησίν<span class='orig-dash'>—</span><span class='tei-quote standalone'><span class='verse-line'><span class='milestone burnet-line-ms' id='line-320d3' data-tip='milestone (unit=line, ed=Burnet, n=320d3)'>{3}</span> ὃς βασιλεύτατος γένετο θνητῶν βασιλήων,</span><br><span class='verse-line'><span class='milestone burnet-line-ms' id='line-320d4' data-tip='milestone (unit=line, ed=Burnet, n=320d4)'>{4}</span> καὶ πλείστων ἤνασσε περικτιόνων ἀνθρώπων,</span><br><span class='verse-line'><span class='milestone burnet-line-ms' id='line-320d5' data-tip='milestone (unit=line, ed=Burnet, n=320d5)'>{5}</span> Ζηνὸς ἔχων σκῆπτρον· τῷ καὶ πολέων βασίλευεν.</span> <span class='tei-bibl' data-tip='bibl (n=Hes. Fr. 144)'>(Hes. Fr. 144)</span></span>
+          <span class='milestone burnet-line-ms' id='line-320d6' data-tip='milestone (unit=line, ed=Burnet, n=320d6)'>{6}</span> καὶ οὗτος λέγει τὸ τοῦ Διὸς σκῆπτρον οὐδὲν ἄλλο ἢ τὴν
+          <span class='milestone burnet-line-ms' id='line-320d7' data-tip='milestone (unit=line, ed=Burnet, n=320d7)'>{7}</span> παιδείαν τὴν τοῦ Διός, ᾗ εὔθυνε τὴν Κρήτην.</span></p>
+
+        </section>
+
+
+        <section class='tei-div'>
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-320d8' data-tip='milestone (unit=line, ed=Burnet, n=320d8)'>{8}</span> διὰ τί οὖν ποτε, ὦ Σώκρατες, αὕτη ἡ φήμη κατεσκέδασται <span class='milestone stephanus-sec-ms' id='sec-320e' data-tip='milestone (unit=section, resp=Stephanus, n=320e)'>{320e}</span> 
+          <span class='milestone burnet-line-ms' id='line-320e1' data-tip='milestone (unit=line, ed=Burnet, n=320e1)'>{1}</span> τοῦ Μίνω ὡς ἀπαιδεύτου τινὸς καὶ χαλεποῦ ὄντος;</span></p>
+
+        </section>
+
+
+        <section class='tei-div'>
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-320e2' data-tip='milestone (unit=line, ed=Burnet, n=320e2)'>{2}</span> διʼ ὃ καὶ σύ, ὦ βέλτιστε, ἐὰν σωφρονῇς, εὐλαβήσῃ,
+          <span class='milestone burnet-line-ms' id='line-320e3' data-tip='milestone (unit=line, ed=Burnet, n=320e3)'>{3}</span> καὶ ἄλλος πᾶς ἀνὴρ ὅτῳ μέλει τοῦ εὐδόκιμον εἶναι, μηδέποτε
+          <span class='milestone burnet-line-ms' id='line-320e4' data-tip='milestone (unit=line, ed=Burnet, n=320e4)'>{4}</span> ἀπεχθάνεσθαι ἀνδρὶ ποιητικῷ μηδενί. οἱ γὰρ ποιηταὶ μέγα
+          <span class='milestone burnet-line-ms' id='line-320e5' data-tip='milestone (unit=line, ed=Burnet, n=320e5)'>{5}</span> δύνανται εἰς δόξαν, ἐφʼ ὁπότερα ἂν ποιῶσιν εἰς τοὺς ἀνθρώπους,
+          <span class='milestone burnet-line-ms' id='line-320e6' data-tip='milestone (unit=line, ed=Burnet, n=320e6)'>{6}</span> ἢ εὐλογοῦντες ἢ κακηγοροῦντες. ὃ δὴ καὶ ἐξήμαρτεν
+          <span class='milestone burnet-line-ms' id='line-320e7' data-tip='milestone (unit=line, ed=Burnet, n=320e7)'>{7}</span> ὁ Μίνως, πολεμήσας τῇδε τῇ πόλει, ἐν ᾗ ἄλλη τε πολλὴ
+          <span class='milestone burnet-line-ms' id='line-320e8' data-tip='milestone (unit=line, ed=Burnet, n=320e8)'>{8}</span> σοφία ἐστὶ καὶ ποιηταὶ παντοδαποὶ τῆς τε ἄλλης ποιήσεως <span class='milestone stephanus-sec-ms' id='sec-321a' data-tip='milestone (unit=section, resp=Stephanus, n=321a)'>{321a}</span> 
+          <span class='milestone burnet-line-ms' id='line-321a1' data-tip='milestone (unit=line, ed=Burnet, n=321a1)'>{1}</span> καὶ τραγῳδίας. ἡ δὲ τραγῳδία ἐστὶν παλαιὸν ἐνθάδε, οὐχ
+          <span class='milestone burnet-line-ms' id='line-321a2' data-tip='milestone (unit=line, ed=Burnet, n=321a2)'>{2}</span> ὡς οἴονται ἀπὸ Θέσπιδος ἀρξαμένη οὐδʼ ἀπὸ Φρυνίχου, ἀλλʼ
+          <span class='milestone burnet-line-ms' id='line-321a3' data-tip='milestone (unit=line, ed=Burnet, n=321a3)'>{3}</span> εἰ θέλεις ἐννοῆσαι, πάνυ παλαιὸν αὐτὸ εὑρήσεις ὂν τῆσδε
+          <span class='milestone burnet-line-ms' id='line-321a4' data-tip='milestone (unit=line, ed=Burnet, n=321a4)'>{4}</span> τῆς πόλεως εὕρημα. ἔστιν δὲ τῆς ποιήσεως δημοτερπέστατόν
+          <span class='milestone burnet-line-ms' id='line-321a5' data-tip='milestone (unit=line, ed=Burnet, n=321a5)'>{5}</span> τε καὶ ψυχαγωγικώτατον ἡ τραγῳδία· ἐν ᾗ δὴ καὶ ἐντείνοντες
+          <span class='milestone burnet-line-ms' id='line-321a6' data-tip='milestone (unit=line, ed=Burnet, n=321a6)'>{6}</span> ἡμεῖς τὸν Μίνων τιμωρούμεθα ἀνθʼ ὧν ἡμᾶς ἠνάγκασε τοὺς
+          <span class='milestone burnet-line-ms' id='line-321a7' data-tip='milestone (unit=line, ed=Burnet, n=321a7)'>{7}</span> δασμοὺς τελεῖν ἐκείνους. τοῦτο οὖν ἐξήμαρτεν ὁ Μίνως,
+          <span class='milestone burnet-line-ms' id='line-321a8' data-tip='milestone (unit=line, ed=Burnet, n=321a8)'>{8}</span> ἀπεχθόμενος ἡμῖν, ὅθεν δή, ὃ σὺ ἐρωτᾷς, κακοδοξότερος <span class='milestone stephanus-sec-ms' id='sec-321b' data-tip='milestone (unit=section, resp=Stephanus, n=321b)'>{321b}</span> 
+          <span class='milestone burnet-line-ms' id='line-321b1' data-tip='milestone (unit=line, ed=Burnet, n=321b1)'>{1}</span> γέγονεν. ἐπεὶ ὅτι γε ἀγαθὸς ἦν καὶ νόμιμος, ὅπερ καὶ ἐν τοῖς
+          <span class='milestone burnet-line-ms' id='line-321b2' data-tip='milestone (unit=line, ed=Burnet, n=321b2)'>{2}</span> πρόσθεν ἐλέγομεν, νομεὺς ἀγαθός, τοῦτο μέγιστον σημεῖον,
+          <span class='milestone burnet-line-ms' id='line-321b3' data-tip='milestone (unit=line, ed=Burnet, n=321b3)'>{3}</span> ὅτι ἀκίνητοι αὐτοῦ οἱ νόμοι εἰσίν, ἅτε τοῦ ὄντος περὶ πόλεως
+          <span class='milestone burnet-line-ms' id='line-321b4' data-tip='milestone (unit=line, ed=Burnet, n=321b4)'>{4}</span> οἰκήσεως ἐξευρόντος εὖ τὴν ἀλήθειαν.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-321b5' data-tip='milestone (unit=line, ed=Burnet, n=321b5)'>{5}</span> δοκεῖς μοι, ὦ Σώκρατες, εἰκότα τὸν λόγον εἰρηκέναι.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-321b6' data-tip='milestone (unit=line, ed=Burnet, n=321b6)'>{6}</span> οὐκοῦν εἰ ἐγὼ ἀληθῆ λέγω, δοκοῦσί σοι παλαιοτάτοις
+          <span class='milestone burnet-line-ms' id='line-321b7' data-tip='milestone (unit=line, ed=Burnet, n=321b7)'>{7}</span> Κρῆτες οἱ Μίνω καὶ Ῥαδαμάνθυος πολῖται νόμοις
+          <span class='milestone burnet-line-ms' id='line-321b8' data-tip='milestone (unit=line, ed=Burnet, n=321b8)'>{8}</span> χρῆσθαι;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-321b9' data-tip='milestone (unit=line, ed=Burnet, n=321b9)'>{9}</span> φαίνονται.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-321b10' data-tip='milestone (unit=line, ed=Burnet, n=321b10)'>{10}</span> οὗτοι ἄρα τῶν παλαιῶν ἄριστοι νομοθέται γεγόνασιν, <span class='milestone stephanus-sec-ms' id='sec-321c' data-tip='milestone (unit=section, resp=Stephanus, n=321c)'>{321c}</span> 
+          <span class='milestone burnet-line-ms' id='line-321c1' data-tip='milestone (unit=line, ed=Burnet, n=321c1)'>{1}</span> νομῆς τε καὶ ποιμένες ἀνδρῶν, ὥσπερ καὶ Ὅμηρος
+          <span class='milestone burnet-line-ms' id='line-321c2' data-tip='milestone (unit=line, ed=Burnet, n=321c2)'>{2}</span> ἔφη ποιμένα λαῶν εἶναι τὸν ἀγαθὸν στρατηγόν.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-321c3' data-tip='milestone (unit=line, ed=Burnet, n=321c3)'>{3}</span> πάνυ μὲν οὖν.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-321c4' data-tip='milestone (unit=line, ed=Burnet, n=321c4)'>{4}</span> φέρε δὴ πρὸς Διὸς φιλίου· εἴ τις ἡμᾶς ἔροιτο, ὁ τῷ
+          <span class='milestone burnet-line-ms' id='line-321c5' data-tip='milestone (unit=line, ed=Burnet, n=321c5)'>{5}</span> σώματι ἀγαθὸς νομοθέτης τε καὶ νομεὺς τί ἐστιν ταῦτα ἃ
+          <span class='milestone burnet-line-ms' id='line-321c6' data-tip='milestone (unit=line, ed=Burnet, n=321c6)'>{6}</span> διανέμων ἐπὶ τὸ σῶμα βέλτιον αὐτὸ ποιεῖ, εἴποιμεν ἂν καλῶς
+          <span class='milestone burnet-line-ms' id='line-321c7' data-tip='milestone (unit=line, ed=Burnet, n=321c7)'>{7}</span> τε καὶ διὰ βραχέων ἀποκρινόμενοι, ὅτι τροφήν τε καὶ πόνους,
+          <span class='milestone burnet-line-ms' id='line-321c8' data-tip='milestone (unit=line, ed=Burnet, n=321c8)'>{8}</span> τῇ μὲν αὔξων, τοῖς δὲ γυμνάζων καὶ συνιστὰς τὸ σῶμα αὐτό.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-321c9' data-tip='milestone (unit=line, ed=Burnet, n=321c9)'>{9}</span> ὀρθῶς γε.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone stephanus-sec-ms' id='sec-321d' data-tip='milestone (unit=section, resp=Stephanus, n=321d)'>{321d}</span> 
+          <span class='milestone burnet-line-ms' id='line-321d1' data-tip='milestone (unit=line, ed=Burnet, n=321d1)'>{1}</span> εἰ οὖν δὴ μετὰ τοῦτο ἔροιτο ἡμᾶς, <span class='tei-q'>«τί δὲ δή ποτε
+          <span class='milestone burnet-line-ms' id='line-321d2' data-tip='milestone (unit=line, ed=Burnet, n=321d2)'>{2}</span> ἐκεῖνά ἐστιν, <span class='tei-add' data-tip='add (추가/보충)'><span class='crit-br'>⟨</span>ἃ<span class='crit-br'>⟩</span></span> ὁ ἀγαθὸς νομοθέτης τε καὶ νομεὺς διανέμων
+          <span class='milestone burnet-line-ms' id='line-321d3' data-tip='milestone (unit=line, ed=Burnet, n=321d3)'>{3}</span> ἐπὶ τὴν ψυχὴν βελτίω αὐτὴν ποιεῖ;»</span> τί ἂν ἀποκρινάμενοι
+          <span class='milestone burnet-line-ms' id='line-321d4' data-tip='milestone (unit=line, ed=Burnet, n=321d4)'>{4}</span> οὐκ ἂν αἰσχυνθεῖμεν καὶ ὑπὲρ ἡμῶν αὐτῶν καὶ τῆς ἡλικίας
+          <span class='milestone burnet-line-ms' id='line-321d5' data-tip='milestone (unit=line, ed=Burnet, n=321d5)'>{5}</span> αὑτῶν;</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Ἑταῖρος)'>[Ἑταῖρος]</span> <span class='milestone burnet-line-ms' id='line-321d6' data-tip='milestone (unit=line, ed=Burnet, n=321d6)'>{6}</span> οὐκέτι τοῦτʼ ἔχω εἰπεῖν.</span></p>
+
+          <p class='tei-p'><span class='turn-break'></span><span class='said-l1'><span class='speaker-top' data-tip='said (depth=1, who=#Σωκράτης)'>[Σωκράτης]</span> <span class='milestone burnet-line-ms' id='line-321d7' data-tip='milestone (unit=line, ed=Burnet, n=321d7)'>{7}</span> ἀλλὰ μέντοι αἰσχρόν γε τῇ ψυχῇ ἡμῶν ἐστιν
+          <span class='milestone burnet-line-ms' id='line-321d8' data-tip='milestone (unit=line, ed=Burnet, n=321d8)'>{8}</span> ἑκατέρου, τὰ μὲν ἐν αὐταῖς φαίνεσθαι μὴ εἰδυίας, ἐν οἷς
+          <span class='milestone burnet-line-ms' id='line-321d9' data-tip='milestone (unit=line, ed=Burnet, n=321d9)'>{9}</span> αὐταῖς ἔνεστι καὶ τὸ ἀγαθὸν καὶ τὸ φλαῦρον, τὰ δὲ τοῦ
+          <span class='milestone burnet-line-ms' id='line-321d10' data-tip='milestone (unit=line, ed=Burnet, n=321d10)'>{10}</span> σώματος καὶ τὰ τῶν ἄλλων ἐσκέφθαι.</span></p>
+
+        </section>
+
+      </section>
+
+    
+    </article>
+
+    
+  </main>
+
+  <footer class="doc-footer" lang="en">
+    <div class="footer-left">
+      <span><b>Related Sites :</b></span>
+      <a href="https://www.alexandreia.info/" target="_blank" rel="noopener noreferrer">ALEXANDREIA</a>
+      <span>·</span>
+      <a href="https://www.alexandreia.info/Homer/" target="_blank" rel="noopener noreferrer">Homer’s Epics</a>
+      <span>·</span>
+      <a href="https://www.alexandreia.info/Lexicon/" target="_blank" rel="noopener noreferrer">Ancient Greek Lexicon</a>
+    </div>
+    <div class="footer-links">
+      <span>ALEXANDREIA Press</span>
+      <span>·</span>
+      <span>Est. 2022</span>
+      <span>·</span>
+      <a href="mailto:alexandreia.press@gmail.com">alexandreia.press@gmail.com</a>
+    </div>
+  </footer>
+
+  <div id="floating-tip"></div>
+
+  <script>
+    function toggleMode(cls, btn) {
+      document.body.classList.toggle(cls);
+      btn.classList.toggle("active");
+    }
+
+    function setMarkerMode(mode) {
+      const isBurnet = mode === "burnet";
+      document.body.classList.toggle("marker-burnet", isBurnet);
+      document.body.classList.toggle("marker-stephanus", !isBurnet);
+      const stepBtn = document.getElementById("markerStephanusBtn");
+      const burnBtn = document.getElementById("markerBurnetBtn");
+      if (stepBtn) {
+        stepBtn.classList.toggle("active", !isBurnet);
+        stepBtn.setAttribute("aria-pressed", !isBurnet ? "true" : "false");
+      }
+      if (burnBtn) {
+        burnBtn.classList.toggle("active", isBurnet);
+        burnBtn.setAttribute("aria-pressed", isBurnet ? "true" : "false");
+      }
+      try {
+        localStorage.setItem("plato_marker_mode", isBurnet ? "burnet" : "stephanus");
+      } catch (_) {}
+    }
+
+    (function initMarkerMode() {
+      let saved = "stephanus";
+      try {
+        const val = localStorage.getItem("plato_marker_mode");
+        if (val === "burnet" || val === "stephanus") {
+          saved = val;
+        }
+      } catch (_) {}
+      setMarkerMode(saved);
+    })();
+
+    function toggleReaderWidth(btn) {
+      const isNarrow = document.body.classList.toggle("narrow-mode");
+      if (btn) {
+        btn.classList.toggle("active", isNarrow);
+        btn.setAttribute("aria-pressed", isNarrow ? "true" : "false");
+      }
+      try {
+        localStorage.setItem("plato_reader_narrow", isNarrow ? "1" : "0");
+      } catch (_) {}
+      syncStickyMetrics();
+      setTimeout(() => { syncStickyMetrics(); updateSubbarStuckState(); }, 220);
+    }
+
+    (function initReaderWidth() {
+      try {
+        if (localStorage.getItem("plato_reader_narrow") === "1") {
+          document.body.classList.add("narrow-mode");
+          const wBtn = document.getElementById("widthToggleBtn");
+          if (wBtn) {
+            wBtn.classList.add("active");
+            wBtn.setAttribute("aria-pressed", "true");
+          }
+        }
+      } catch (_) {}
+    })();
+
+    const tipBox = document.getElementById("floating-tip");
+    document.addEventListener("mouseover", (e) => {
+      const target = e.target.closest("[data-tip]");
+      if (!target) return;
+      tipBox.textContent = target.getAttribute("data-tip");
+      tipBox.classList.add("visible");
+    });
+    document.addEventListener("mousemove", (e) => {
+      if (!tipBox.classList.contains("visible")) return;
+      const x = Math.min(e.clientX + 14, window.innerWidth - tipBox.offsetWidth - 16);
+      const y = Math.min(e.clientY + 18, window.innerHeight - tipBox.offsetHeight - 16);
+      tipBox.style.left = x + "px";
+      tipBox.style.top = y + "px";
+    });
+    document.addEventListener("mouseout", (e) => {
+      const target = e.target.closest("[data-tip]");
+      if (target) tipBox.classList.remove("visible");
+    });
+
+    const toolbarEl = document.getElementById("docToolbar");
+    const subbarEl = document.getElementById("docStickySubbar");
+    const secNavEl = document.getElementById("sectionNavBar");
+    const docSearchPanelEl = document.getElementById("docSearchPanel");
+
+    function updateSubbarVisibility() {
+      if (!subbarEl) return;
+      const hasSearch = Boolean(docSearchPanelEl && docSearchPanelEl.classList.contains("active"));
+      const hasNav = Boolean(secNavEl);
+      subbarEl.classList.toggle("is-empty", !hasSearch && !hasNav);
+      syncStickyMetrics();
+      updateSubbarStuckState();
+    }
+
+    function syncStickyMetrics() {
+      const tbH = toolbarEl ? Math.floor(toolbarEl.getBoundingClientRect().height) : 0;
+      const subH = (subbarEl && !subbarEl.classList.contains("is-empty"))
+        ? Math.floor(subbarEl.getBoundingClientRect().height)
+        : 0;
+      document.documentElement.style.setProperty("--toolbar-h", tbH + "px");
+      document.documentElement.style.setProperty("--sticky-offset", (tbH + subH) + "px");
+    }
+
+    function updateSubbarStuckState() {
+      if (!toolbarEl) return;
+      syncStickyMetrics();
+      const tbRect = toolbarEl.getBoundingClientRect();
+      const tbStuck = tbRect.top <= 1;
+      toolbarEl.classList.toggle("is-scrolled", tbStuck);
+      let subStuck = false;
+      if (subbarEl && !subbarEl.classList.contains("is-empty")) {
+        const subTop = subbarEl.getBoundingClientRect().top;
+        subStuck = tbStuck && subTop <= tbRect.bottom + 1;
+        subbarEl.classList.toggle("is-stuck", subStuck);
+      } else if (subbarEl) {
+        subbarEl.classList.remove("is-stuck");
+      }
+      toolbarEl.classList.toggle("has-stuck-subbar", subStuck);
+    }
+
+    updateSubbarVisibility();
+    window.addEventListener("scroll", updateSubbarStuckState, { passive: true });
+    window.addEventListener("resize", updateSubbarStuckState);
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(updateSubbarStuckState);
+      if (toolbarEl) ro.observe(toolbarEl);
+      if (subbarEl) ro.observe(subbarEl);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateSubbarStuckState);
+    }
+
+    if (secNavEl) {
+      const navBtns = Array.from(secNavEl.querySelectorAll(".sec-nav-btn[data-target]"));
+      const targets = navBtns
+        .map((btn) => ({ btn, el: document.getElementById(btn.getAttribute("data-target")) }))
+        .filter((item) => item.el);
+
+      function updateActiveSection() {
+        const tbH = toolbarEl ? toolbarEl.getBoundingClientRect().height : 0;
+        const subH = (subbarEl && !subbarEl.classList.contains("is-empty"))
+          ? subbarEl.getBoundingClientRect().height
+          : 0;
+        const threshold = tbH + subH + 28;
+        let current = targets[0] || null;
+        for (const item of targets) {
+          if (item.el.getBoundingClientRect().top <= threshold) {
+            current = item;
+          } else {
+            break;
+          }
+        }
+        navBtns.forEach((b) => b.classList.toggle("active", Boolean(current && b === current.btn)));
+      }
+
+      updateActiveSection();
+      window.addEventListener("scroll", updateActiveSection, { passive: true });
+      window.addEventListener("resize", updateActiveSection);
+    }
+
+    /* 본문 내 Exact / Lemma 실시간·URL 검색 및 하이라이트 (?q=...&mode=lemma&lemma=...&exact=...&word=...#sec-...) */
+    (function () {
+      const API_LOOKUP_URL = "/morpheus/lookup";
+      const DIORISIS_JS_URL = "diorisis_lemmas.js";
+      let activeLemmaController = null;
+      let diorisisPromise = null;
+
+      let diorisisReverseMap = null;
+
+      function getDiorisisReverseMap(diorisisObj) {
+        if (diorisisReverseMap) return diorisisReverseMap;
+        if (!diorisisObj || typeof diorisisObj !== "object") return null;
+        const rev = new Map();
+        for (const [lemKey, forms] of Object.entries(diorisisObj)) {
+          if (!Array.isArray(forms)) continue;
+          for (const f of forms) {
+            if (!f) continue;
+            let arr = rev.get(f);
+            if (!arr) { arr = []; rev.set(f, arr); }
+            arr.push(lemKey);
+          }
+        }
+        diorisisReverseMap = rev;
+        return rev;
+      }
+
+      function ensureDiorisisLemmas() {
+        if (window.DIORISIS_LEMMA_FORMS && typeof window.DIORISIS_LEMMA_FORMS === "object") {
+          getDiorisisReverseMap(window.DIORISIS_LEMMA_FORMS);
+          return Promise.resolve(window.DIORISIS_LEMMA_FORMS);
+        }
+        if (diorisisPromise) return diorisisPromise;
+        diorisisPromise = new Promise((resolve) => {
+          const sc = document.createElement("script");
+          sc.src = DIORISIS_JS_URL;
+          sc.async = true;
+          sc.onload = () => {
+            const obj = window.DIORISIS_LEMMA_FORMS || null;
+            if (obj) getDiorisisReverseMap(obj);
+            resolve(obj);
+          };
+          sc.onerror = () => resolve(null);
+          document.head.appendChild(sc);
+        });
+        return diorisisPromise;
+      }
+
+      function getDiorisisFormsForHeadword(diorisisObj, hw) {
+        if (!diorisisObj || typeof diorisisObj !== "object") return [];
+        const k1 = buildNormWithMap(cleanGreekWord(hw), false).norm.trim();
+        const k2 = buildNormWithMap(hw, false).norm.trim();
+        const out = new Set();
+        const direct1 = k1 && diorisisObj[k1];
+        const direct2 = k2 && diorisisObj[k2];
+        if (Array.isArray(direct1)) direct1.forEach((f) => out.add(f));
+        if (Array.isArray(direct2)) direct2.forEach((f) => out.add(f));
+        if (out.size === 0 && k1) {
+          const rev = getDiorisisReverseMap(diorisisObj);
+          const parentLemmas = rev ? (rev.get(k1) || []) : [];
+          for (const pLem of parentLemmas) {
+            const pForms = diorisisObj[pLem];
+            if (Array.isArray(pForms)) pForms.forEach((f) => out.add(f));
+          }
+        }
+        return Array.from(out);
+      }
+
+      const searchBox = document.getElementById("searchBox");
+      const searchForm = document.getElementById("searchForm");
+      const searchInput = document.getElementById("docSearchInput");
+      const greekModeBtn = document.getElementById("greekModeBtn");
+      const searchModeSeg = document.getElementById("searchModeSeg");
+      const segButtons = searchModeSeg ? Array.from(searchModeSeg.querySelectorAll(".seg-btn")) : [];
+      const docBody = document.querySelector(".document-body");
+
+      const WORD_CHAR_RE = /[A-Za-z0-9\u0370-\u03FF\u1F00-\u1FFF]/;
+      const GREEK_LETTER_RE = /[\u0370-\u03FF\u1F00-\u1FFF]/;
+      const APOSTROPHE_RE = /[\u02BC'\u2019\u1FBD\u1FBF]/;
+
+      const BETA_LETTER_MAP = {
+        a: "α", b: "β", c: "ξ", d: "δ", e: "ε", f: "φ", g: "γ", h: "η",
+        i: "ι", j: "ς", k: "κ", l: "λ", m: "μ", n: "ν", o: "ο", p: "π",
+        q: "θ", r: "ρ", s: "σ", t: "τ", u: "υ", v: "ϝ", w: "ω", x: "χ",
+        y: "ψ", z: "ζ",
+        A: "Α", B: "Β", C: "Ξ", D: "Δ", E: "Ε", F: "Φ", G: "Γ", H: "Η",
+        I: "Ι", J: "Σ", K: "Κ", L: "Λ", M: "Μ", N: "Ν", O: "Ο", P: "Π",
+        Q: "Θ", R: "Ρ", S: "Σ", T: "Τ", U: "Υ", V: "Ϝ", W: "Ω", X: "Χ",
+        Y: "Ψ", Z: "Ζ"
+      };
+      const BETA_DIACRITIC_MAP = {
+        ")": "\u0313",
+        "(": "\u0314",
+        "/": "\u0301",
+        "\\": "\u0300",
+        "=": "\u0342",
+        "+": "\u0308",
+        "|": "\u0345"
+      };
+      const GREEK_VOWEL_BASES = new Set(["α", "ε", "η", "ι", "ο", "υ", "ω", "Α", "Ε", "Η", "Ι", "Ο", "Υ", "Ω"]);
+      const IOTA_SUB_BASES = new Set(["α", "η", "ω", "Α", "Η", "Ω"]);
+      const COMBINING_ORDER = {
+        "\u0313": 1, "\u0314": 1, "\u0308": 1,
+        "\u0301": 2, "\u0300": 2, "\u0342": 2,
+        "\u0345": 3
+      };
+
+      const docSearchPanel = document.getElementById("docSearchPanel");
+      const docSearchStatus = document.getElementById("docSearchStatus");
+      const docHitNav = document.getElementById("docHitNav");
+      const docHitCounter = document.getElementById("docHitCounter");
+      const docPrevHitBtn = document.getElementById("docPrevHitBtn");
+      const docNextHitBtn = document.getElementById("docNextHitBtn");
+      const docOptExact = document.getElementById("docOptExact");
+      const docOptWord = document.getElementById("docOptWord");
+      const docResetSearchBtn = document.getElementById("docResetSearchBtn");
+      const docLemmaStrip = document.getElementById("docLemmaStrip");
+
+      // Hover-only keymap hint (never blocks content while typing)
+      (function setupDocHoverHint() {
+        const gHint = document.getElementById("greekKeymapHint");
+        let hideTimer = null;
+        function openHint() {
+          clearTimeout(hideTimer);
+          if (searchBox) searchBox.classList.add("hint-open");
+        }
+        function closeHintSoon() {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => {
+            if (searchBox) searchBox.classList.remove("hint-open");
+          }, 150);
+        }
+        [greekModeBtn, gHint].forEach((el) => {
+          if (!el) return;
+          el.addEventListener("mouseenter", openHint);
+          el.addEventListener("mouseleave", closeHintSoon);
+        });
+      })();
+
+      const PLACEHOLDER_GREEK_EXACT = "Search Greek text...";
+      const PLACEHOLDER_GREEK_LEMMA = "Search by lemma...";
+      const PLACEHOLDER_LATIN = "Search Stephanus or citations...";
+
+      let greekInputEnabled = true;
+      let searchMode = "lemma"; // "lemma" | "exact"
+      let docExactOpt = false;
+      let docWordOpt = false;
+      let isComposing = false;
+      let debounceTimer = null;
+      let activeMarks = [];
+      let activeIdx = 0;
+
+      const lemmaApiCache = new Map();
+      let currentLemmaGroups = [];
+      let currentSelectedLemmaIdx = -1;
+      let lastDocQueryRaw = "";
+      let lastDocPreferredLemma = "";
+      let lastDocHashId = "";
+
+      function escHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function syncDocFilterVisibility() {
+        const isLemma = searchMode === "lemma";
+        if (docOptExact) {
+          docOptExact.classList.toggle("is-hidden", isLemma);
+          docOptExact.classList.toggle("active", !isLemma && docExactOpt);
+          docOptExact.setAttribute("aria-pressed", (!isLemma && docExactOpt) ? "true" : "false");
+        }
+        if (docOptWord) {
+          docOptWord.classList.toggle("is-hidden", isLemma);
+          docOptWord.classList.toggle("active", !isLemma && docWordOpt);
+          docOptWord.setAttribute("aria-pressed", (!isLemma && docWordOpt) ? "true" : "false");
+        }
+      }
+
+      function updatePlaceholder() {
+        if (!searchInput) return;
+        if (!greekInputEnabled) {
+          searchInput.placeholder = PLACEHOLDER_LATIN;
+        } else if (searchMode === "lemma") {
+          searchInput.placeholder = PLACEHOLDER_GREEK_LEMMA;
+        } else {
+          searchInput.placeholder = PLACEHOLDER_GREEK_EXACT;
+        }
+      }
+
+      function setSearchMode(mode, triggerSearch = true) {
+        if (mode === "lemma" && !greekInputEnabled) {
+          mode = "exact";
+        }
+        searchMode = mode === "lemma" ? "lemma" : "exact";
+        segButtons.forEach((btn) => {
+          const isAct = btn.getAttribute("data-mode") === searchMode;
+          btn.classList.toggle("active", isAct);
+          btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        syncDocFilterVisibility();
+        updatePlaceholder();
+        if (triggerSearch && searchInput && searchInput.value.trim()) {
+          clearTimeout(debounceTimer);
+          runDocSearch(searchInput.value, { shouldScroll: true });
+        }
+      }
+
+      function tryCombineGreekDiacritic(prevChar, mark) {
+        if (!prevChar) return null;
+        const nfd = prevChar.normalize("NFD");
+        const base = nfd[0];
+        if (mark === "\u0345" && !IOTA_SUB_BASES.has(base)) return null;
+        if ((mark === "\u0313" || mark === "\u0314") && !(GREEK_VOWEL_BASES.has(base) || base === "ρ" || base === "Ρ")) {
+          return null;
+        }
+        if ((mark === "\u0301" || mark === "\u0300" || mark === "\u0342" || mark === "\u0308") && !GREEK_VOWEL_BASES.has(base)) {
+          return null;
+        }
+        const marks = Array.from(nfd.slice(1));
+        const rank = COMBINING_ORDER[mark] || 2;
+        const filtered = marks.filter((m) => (COMBINING_ORDER[m] || 2) !== rank);
+        filtered.push(mark);
+        filtered.sort((a, b) => (COMBINING_ORDER[a] || 2) - (COMBINING_ORDER[b] || 2));
+        return (base + filtered.join("")).normalize("NFC");
+      }
+
+      function convertBetaInputWithSelection(str, selStart, selEnd) {
+        const outChars = [];
+        let newStart = selStart;
+        let newEnd = selEnd;
+
+        function recordPos(origIdx) {
+          if (origIdx === selStart) newStart = outChars.length;
+          if (origIdx === selEnd) newEnd = outChars.length;
+        }
+
+        for (let i = 0; i < str.length; i++) {
+          recordPos(i);
+          const ch = str[i];
+          const prevOut = outChars.length ? outChars[outChars.length - 1] : "";
+          if (/[a-eA-E]/.test(ch) && /[0-9]/.test(prevOut)) {
+            outChars.push(ch);
+            continue;
+          }
+          if (Object.prototype.hasOwnProperty.call(BETA_LETTER_MAP, ch)) {
+            outChars.push(BETA_LETTER_MAP[ch]);
+            continue;
+          }
+          if (Object.prototype.hasOwnProperty.call(BETA_DIACRITIC_MAP, ch) && outChars.length > 0) {
+            const combined = tryCombineGreekDiacritic(prevOut, BETA_DIACRITIC_MAP[ch]);
+            if (combined !== null) {
+              outChars[outChars.length - 1] = combined;
+              continue;
+            }
+          }
+          outChars.push(ch);
+        }
+        recordPos(str.length);
+
+        for (let j = 0; j < outChars.length; j++) {
+          const cur = outChars[j];
+          if (cur !== "σ" && cur !== "ς") continue;
+          const prevIsGrk = j > 0 && GREEK_LETTER_RE.test(outChars[j - 1]);
+          const nextIsGrk = j + 1 < outChars.length && GREEK_LETTER_RE.test(outChars[j + 1]);
+          if (cur === "σ" && prevIsGrk && !nextIsGrk) {
+            outChars[j] = "ς";
+          } else if (cur === "ς" && nextIsGrk) {
+            outChars[j] = "σ";
+          }
+        }
+        return { text: outChars.join(""), start: newStart, end: newEnd };
+      }
+
+      function setGreekMode(on) {
+        greekInputEnabled = on;
+        if (greekModeBtn) {
+          greekModeBtn.classList.toggle("active", on);
+          greekModeBtn.setAttribute("aria-pressed", on ? "true" : "false");
+          greekModeBtn.textContent = on ? "αβγ" : "abc";
+          greekModeBtn.title = on
+            ? "Greek Beta Code input ON (click to switch to Latin/Stephanus)"
+            : "Latin/Stephanus input mode (click to enable Greek Beta Code)";
+        }
+        if (searchBox) searchBox.classList.toggle("greek-on", on);
+        if (searchModeSeg) {
+          searchModeSeg.classList.toggle("is-disabled", !on);
+          segButtons.forEach((btn) => {
+            btn.disabled = !on;
+          });
+        }
+        if (!on && searchMode === "lemma") {
+          setSearchMode("exact", false);
+        } else {
+          updatePlaceholder();
+        }
+      }
+
+      function cleanGreekWord(str) {
+        return String(str || "")
+          .trim()
+          .normalize("NFD")
+          .replace(/[\u0304\u0306]/g, "")
+          .normalize("NFC");
+      }
+
+      function buildNormWithMap(str, isExact) {
+        const src = isExact ? str.normalize("NFC") : str;
+        let norm = "";
+        const map = [];
+        let lastSpace = false;
+        for (let i = 0; i < src.length; i++) {
+          const ch = src[i];
+          if (/\s/.test(ch)) {
+            if (!lastSpace) {
+              norm += " ";
+              map.push(i);
+              lastSpace = true;
+            }
+            continue;
+          }
+          if (isExact) {
+            lastSpace = false;
+            const mapped = APOSTROPHE_RE.test(ch) ? "\u02BC" : ch.toLowerCase();
+            norm += mapped;
+            map.push(i);
+          } else {
+            if (APOSTROPHE_RE.test(ch)) continue;
+            const decomp = ch.normalize("NFD");
+            for (let k = 0; k < decomp.length; k++) {
+              const code = decomp.charCodeAt(k);
+              if (code >= 0x0300 && code <= 0x036F) continue;
+              let c = decomp[k].toLowerCase();
+              if (c === "\u03C2") c = "\u03C3";
+              norm += c;
+              map.push(i);
+              lastSpace = false;
+            }
+          }
+        }
+        return { src, norm, map };
+      }
+
+      async function fetchParserMatches(word, signal) {
+        if (window.location.protocol === "file:") {
+          throw new Error("file:// protocol");
+        }
+        const key = cleanGreekWord(word);
+        if (!key) return [];
+        if (lemmaApiCache.has(key)) return lemmaApiCache.get(key);
+        const res = await fetch(
+          `${API_LOOKUP_URL}?word=${encodeURIComponent(key)}&mode=greek`,
+          signal ? { signal } : undefined
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const matches = Array.isArray(data.matches) ? data.matches : [];
+        lemmaApiCache.set(key, matches);
+        return matches;
+      }
+
+      async function resolveLemmaGroups(rawGreekWord) {
+        const cleanQ = cleanGreekWord(rawGreekWord);
+        if (!cleanQ) return [];
+        if (activeLemmaController) {
+          activeLemmaController.abort();
+        }
+        activeLemmaController = new AbortController();
+        const signal = activeLemmaController.signal;
+        const [initialMatches, diorisisObj] = await Promise.all([
+          fetchParserMatches(cleanQ, signal).catch(() => []),
+          ensureDiorisisLemmas(),
+        ]);
+
+        const groupMap = new Map();
+        const qFold = buildNormWithMap(cleanQ, false).norm.trim();
+
+        function scoreHeadwordDisplay(hw) {
+          let score = 0;
+          if (/\u0342/.test(hw)) score += 3;
+          if (cleanGreekWord(hw) === cleanQ) score += 1;
+          return score;
+        }
+
+        function upsertGroup(hwRaw, posRaw, seedForms = []) {
+          const hw = cleanGreekWord(hwRaw);
+          if (!hw) return;
+          const hwFold = buildNormWithMap(hw, false).norm.trim();
+          if (!hwFold) return;
+          const pos = (posRaw || "").trim();
+          const gKey = `${hwFold}|||${pos}`;
+          const dForms = getDiorisisFormsForHeadword(diorisisObj, hw);
+          if (!groupMap.has(gKey)) {
+            const fSet = new Set([hw, cleanQ, ...seedForms.filter(Boolean), ...dForms.filter(Boolean)]);
+            groupMap.set(gKey, { headword: hw, pos, formsSet: fSet });
+          } else {
+            const grp = groupMap.get(gKey);
+            if (scoreHeadwordDisplay(hw) > scoreHeadwordDisplay(grp.headword)) {
+              grp.headword = hw;
+            }
+            for (const sf of seedForms) { if (sf) grp.formsSet.add(sf); }
+            for (const df of dForms) { if (df) grp.formsSet.add(df); }
+          }
+        }
+
+        for (const m of initialMatches) {
+          const hw = cleanGreekWord(m.headword || cleanQ);
+          if (!hw) continue;
+          const parserForms = (Array.isArray(m.forms) ? m.forms : [])
+            .map((fObj) => cleanGreekWord(typeof fObj === "string" ? fObj : (fObj.form || "")))
+            .filter(Boolean);
+          upsertGroup(hw, m.pos || "", parserForms);
+        }
+
+        if (diorisisObj && qFold) {
+          if (Array.isArray(diorisisObj[qFold]) && diorisisObj[qFold].length > 0) {
+            upsertGroup(cleanQ, "", diorisisObj[qFold]);
+          }
+          const rev = getDiorisisReverseMap(diorisisObj);
+          const matchedLemmas = rev ? (rev.get(qFold) || []) : [];
+          for (const lemKey of matchedLemmas) {
+            const lForms = diorisisObj[lemKey];
+            if (Array.isArray(lForms) && lForms.length > 0) {
+              upsertGroup(lemKey, "", lForms);
+            }
+          }
+        }
+
+        const merged = [];
+        const byFold = new Map();
+        for (const g of groupMap.values()) {
+          const fKey = buildNormWithMap(g.headword, false).norm.trim();
+          if (!byFold.has(fKey)) byFold.set(fKey, []);
+          byFold.get(fKey).push(g);
+        }
+        for (const list of byFold.values()) {
+          const withPos = list.filter((x) => x.pos);
+          const noPos = list.filter((x) => !x.pos);
+          if (withPos.length > 0 && noPos.length > 0) {
+            for (const np of noPos) {
+              for (const f of np.formsSet) withPos[0].formsSet.add(f);
+            }
+            merged.push(...withPos);
+          } else {
+            merged.push(...list);
+          }
+        }
+
+        return merged.map((g) => ({
+          headword: g.headword,
+          pos: g.pos,
+          forms: Array.from(g.formsSet),
+        }));
+      }
+
+      function buildActiveLemmaFormSet(groups, lemmaIdx, isExact) {
+        const chosen = lemmaIdx >= 0 && lemmaIdx < groups.length ? [groups[lemmaIdx]] : groups;
+        const set = new Set();
+        for (const g of chosen) {
+          for (const f of g.forms) {
+            const norm = buildNormWithMap(f, isExact).norm.trim();
+            if (norm) set.add(norm);
+          }
+        }
+        return set;
+      }
+
+      function focusDocHit(idx, scrollNow) {
+        if (!activeMarks.length) return;
+        activeMarks.forEach((m) => m.classList.remove("current-hit"));
+        activeIdx = (idx + activeMarks.length) % activeMarks.length;
+        const target = activeMarks[activeIdx];
+        target.classList.add("current-hit");
+        if (scrollNow) {
+          syncStickyMetrics();
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        if (docHitCounter) {
+          docHitCounter.textContent = (activeIdx + 1) + " / " + activeMarks.length;
+        }
+      }
+
+      function renderDocLemmaChips() {
+        if (!docLemmaStrip) return;
+        if (searchMode !== "lemma" || !currentLemmaGroups.length) {
+          docLemmaStrip.classList.remove("visible");
+          docLemmaStrip.innerHTML = "";
+          updateSubbarVisibility();
+          return;
+        }
+
+        const chips = [];
+        if (currentLemmaGroups.length > 1) {
+          const allAct = currentSelectedLemmaIdx === -1 ? " active" : "";
+          chips.push(
+            `<button type="button" class="lemma-chip-btn${allAct}" data-lemma-idx="-1">All lemmas (${currentLemmaGroups.length})</button>`
+          );
+        }
+
+        currentLemmaGroups.forEach((g, idx) => {
+          const isAct = (currentLemmaGroups.length === 1 || currentSelectedLemmaIdx === idx) ? " active" : "";
+          const posTxt = g.pos ? ` (${escHtml(g.pos)})` : "";
+          chips.push(
+            `<button type="button" class="lemma-chip-btn${isAct}" data-lemma-idx="${idx}">` +
+              `<span class="chip-grc" lang="grc">${escHtml(g.headword)}</span>` +
+              `<span class="chip-meta">${posTxt} · ${g.forms.length} forms</span>` +
+            `</button>`
+          );
+        });
+
+        docLemmaStrip.innerHTML =
+          '<span class="lemma-matches-label">Lemma:</span>' + chips.join("");
+        docLemmaStrip.classList.add("visible");
+        updateSubbarVisibility();
+      }
+
+      function clearSearchHighlights(clearUrl = false) {
+        for (const mk of activeMarks) {
+          if (mk.parentNode) {
+            const parent = mk.parentNode;
+            parent.replaceChild(document.createTextNode(mk.textContent), mk);
+            parent.normalize();
+          }
+        }
+        activeMarks = [];
+        document.querySelectorAll(".milestone.milestone-target").forEach((el) => {
+          el.classList.remove("milestone-target");
+        });
+        if (docSearchPanel) {
+          docSearchPanel.classList.remove("active");
+        }
+        if (docLemmaStrip) {
+          docLemmaStrip.classList.remove("visible");
+          docLemmaStrip.innerHTML = "";
+        }
+        if (docHitNav) {
+          docHitNav.classList.add("is-hidden");
+        }
+        updateSubbarVisibility();
+        if (clearUrl && window.location.protocol !== "file:") {
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.delete("q");
+            url.searchParams.delete("mode");
+            url.searchParams.delete("lemma");
+            url.searchParams.delete("exact");
+            url.searchParams.delete("word");
+            window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+          } catch (_) {}
+        }
+      }
+
+      function syncUrlQuery(q) {
+        if (window.location.protocol === "file:") return;
+        try {
+          const url = new URL(window.location.href);
+          if (q) {
+            url.searchParams.set("q", q);
+            url.searchParams.set("mode", searchMode);
+            if (searchMode !== "lemma") url.searchParams.delete("lemma");
+          } else {
+            url.searchParams.delete("q");
+            url.searchParams.delete("mode");
+            url.searchParams.delete("lemma");
+            url.searchParams.delete("exact");
+            url.searchParams.delete("word");
+          }
+          window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        } catch (_) {}
+      }
+
+      const SKIP_SELECTOR = ".milestone, .speaker-top, .speaker-nested, .speaker-deep, .speaker-self-inferred, .tei-del, .tei-surplus, .choice-orig, .tei-note-ref, .tei-span-mark, .tei-pb, .tei-lb, .section-anchor-head, .speech-anchor-head, .line-num, .crit-br";
+
+      function highlightMatchesInBody(normQuery, exact, wholeWord, lemmaFormSet) {
+        if (!docBody) return [];
+        const walker = document.createTreeWalker(docBody, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const parent = node.parentElement;
+            if (parent && parent.closest(SKIP_SELECTOR)) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          },
+        });
+
+        const textNodes = [];
+        let curNode;
+        while ((curNode = walker.nextNode())) textNodes.push(curNode);
+
+        const marks = [];
+        for (const node of textNodes) {
+          const { src, norm, map } = buildNormWithMap(node.nodeValue, exact);
+          const ranges = [];
+
+          if (lemmaFormSet) {
+            let i = 0;
+            while (i < norm.length) {
+              if (!WORD_CHAR_RE.test(norm[i])) {
+                i++;
+                continue;
+              }
+              let j = i + 1;
+              while (j < norm.length && WORD_CHAR_RE.test(norm[j])) {
+                j++;
+              }
+              const tok = norm.slice(i, j);
+              if (lemmaFormSet.has(tok)) {
+                const origStart = map[i];
+                let origEnd = map[j - 1] + 1;
+                while (origEnd < src.length) {
+                  const cc = src.charCodeAt(origEnd);
+                  if (cc >= 0x0300 && cc <= 0x036F) origEnd++;
+                  else break;
+                }
+                ranges.push([origStart, origEnd]);
+              }
+              i = j;
+            }
+          } else {
+            let pos = 0;
+            while ((pos = norm.indexOf(normQuery, pos)) !== -1) {
+              const endPos = pos + normQuery.length;
+              if (wholeWord) {
+                const leftOk = pos === 0 || !WORD_CHAR_RE.test(norm[pos - 1]);
+                const rightOk = endPos === norm.length || !WORD_CHAR_RE.test(norm[endPos]);
+                if (!leftOk || !rightOk) {
+                  pos += 1;
+                  continue;
+                }
+              }
+              const origStart = map[pos];
+              const lastNormIdx = endPos - 1;
+              let origEnd = map[lastNormIdx] + 1;
+              while (origEnd < src.length) {
+                const cc = src.charCodeAt(origEnd);
+                if (cc >= 0x0300 && cc <= 0x036F) origEnd++;
+                else break;
+              }
+              ranges.push([origStart, origEnd]);
+              pos = endPos;
+            }
+          }
+
+          if (!ranges.length) continue;
+
+          const frag = document.createDocumentFragment();
+          let cursor = 0;
+          for (const [s, e] of ranges) {
+            if (s > cursor) frag.appendChild(document.createTextNode(src.slice(cursor, s)));
+            const mk = document.createElement("mark");
+            mk.className = "search-hit";
+            mk.textContent = src.slice(s, e);
+            frag.appendChild(mk);
+            marks.push(mk);
+            cursor = e;
+          }
+          if (cursor < src.length) frag.appendChild(document.createTextNode(src.slice(cursor)));
+          node.parentNode.replaceChild(frag, node);
+        }
+        return marks;
+      }
+
+      let currentRenderHighlightsFn = null;
+
+      async function runDocSearch(rawQuery, options = {}) {
+        const trimmed = (rawQuery || "").trim();
+        lastDocQueryRaw = trimmed;
+        if (typeof options.exact === "boolean") docExactOpt = options.exact;
+        if (typeof options.word === "boolean") docWordOpt = options.word;
+        const exact = searchMode === "lemma" ? false : docExactOpt;
+        const wholeWord = searchMode === "lemma" ? false : docWordOpt;
+        const preferredLemma = (options.preferredLemma || "").trim();
+        const hashId = options.hashId || "";
+        lastDocPreferredLemma = preferredLemma;
+        lastDocHashId = hashId;
+        const shouldScroll = options.shouldScroll !== false;
+        const updateUrl = options.updateUrl !== false;
+
+        syncDocFilterVisibility();
+        clearSearchHighlights(false);
+        currentLemmaGroups = [];
+        currentSelectedLemmaIdx = -1;
+        currentRenderHighlightsFn = null;
+
+        if (!trimmed) {
+          if (updateUrl) syncUrlQuery("");
+          if (hashId) {
+            const anchorEl = document.getElementById(hashId);
+            if (anchorEl) {
+              if (anchorEl.classList.contains("milestone")) {
+                anchorEl.classList.add("milestone-target");
+              }
+              if (shouldScroll) {
+                requestAnimationFrame(() => {
+                  syncStickyMetrics();
+                  anchorEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                });
+              }
+            }
+          }
+          return;
+        }
+
+        if (updateUrl) syncUrlQuery(trimmed);
+
+        const normQuery = buildNormWithMap(trimmed, exact).norm.trim();
+        if (!normQuery) return;
+
+        const isStephanusQuery = /^\d{1,3}[a-e]?$/i.test(normQuery);
+        if (normQuery.length < 2 && !isStephanusQuery) return;
+
+        let targetMilestone = hashId ? document.getElementById(hashId) : null;
+        if (targetMilestone && targetMilestone.classList.contains("milestone")) {
+          targetMilestone.classList.add("milestone-target");
+        }
+
+        if (isStephanusQuery && !targetMilestone) {
+          const allMilestones = Array.from(document.querySelectorAll(".document-body .milestone:not(.burnet-line-ms)"));
+          const exactMs = allMilestones.find(
+            (el) => el.textContent.replace(/[{}]/g, "").trim().toLowerCase() === normQuery.toLowerCase()
+          );
+          const prefixMs = exactMs || (
+            normQuery.length >= 2
+              ? allMilestones.find((el) =>
+                  el.textContent.replace(/[{}]/g, "").trim().toLowerCase().startsWith(normQuery.toLowerCase())
+                )
+              : null
+          );
+          if (prefixMs) {
+            targetMilestone = prefixMs;
+            targetMilestone.classList.add("milestone-target");
+          }
+        }
+
+        function countHitSections(marks) {
+          if (!docBody || !marks.length) return 0;
+          const nodes = docBody.querySelectorAll(".milestone:not(.burnet-line-ms), mark.search-hit");
+          let curSecKey = "__pre__";
+          const hitSecs = new Set();
+          for (const el of nodes) {
+            if (el.classList.contains("milestone")) {
+              curSecKey = el.id || el.textContent.trim();
+            } else {
+              hitSecs.add(curSecKey);
+            }
+          }
+          return hitSecs.size;
+        }
+
+        if (docSearchPanel) {
+          docSearchPanel.classList.add("active");
+          if (docSearchStatus) {
+            docSearchStatus.innerHTML =
+              `<span class="status-prefix">Results for</span>` +
+              `<span class="status-query" lang="grc">${escHtml(trimmed)}</span>` +
+              `<span class="status-sep">—</span>` +
+              `<span class="status-empty">Searching...</span>`;
+          }
+          updateSubbarVisibility();
+        }
+
+        let lemmaFallbackNote = "";
+        if (searchMode === "lemma" && GREEK_LETTER_RE.test(trimmed) && !isStephanusQuery) {
+          if (docSearchStatus) {
+            docSearchStatus.innerHTML =
+              `<span class="status-prefix">Results for</span>` +
+              `<span class="status-query" lang="grc">${escHtml(trimmed)}</span>` +
+              `<span class="status-sep">—</span>` +
+              `<span class="status-empty">Resolving lemma &amp; forms...</span>`;
+          }
+          try {
+            const groups = await resolveLemmaGroups(trimmed);
+            if (searchInput && searchInput.value.trim() !== trimmed) return;
+            if (groups.length > 0) {
+              currentLemmaGroups = groups;
+              if (preferredLemma) {
+                const foundIdx = groups.findIndex((g) => g.headword === preferredLemma);
+                if (foundIdx >= 0) currentSelectedLemmaIdx = foundIdx;
+              }
+            } else {
+              lemmaFallbackNote = "exact match";
+            }
+          } catch (err) {
+            if ((err && err.name === "AbortError") || (searchInput && searchInput.value.trim() !== trimmed)) return;
+            lemmaFallbackNote = "exact match";
+          }
+        }
+
+        function renderHighlightsAndPanel(scrollOnOpen) {
+          for (const mk of activeMarks) {
+            if (mk.parentNode) {
+              const p = mk.parentNode;
+              p.replaceChild(document.createTextNode(mk.textContent), mk);
+              p.normalize();
+            }
+          }
+          activeMarks = [];
+
+          const hasLemma = searchMode === "lemma" && currentLemmaGroups.length > 0;
+          const lemmaFormSet = hasLemma
+            ? buildActiveLemmaFormSet(currentLemmaGroups, currentSelectedLemmaIdx, false)
+            : null;
+
+          const marks = highlightMatchesInBody(normQuery, exact, wholeWord, lemmaFormSet);
+          activeMarks = marks;
+          activeIdx = 0;
+
+          if (targetMilestone && marks.length) {
+            const afterIdx = marks.findIndex(
+              (mk) => Boolean(targetMilestone.compareDocumentPosition(mk) & Node.DOCUMENT_POSITION_FOLLOWING)
+            );
+            if (afterIdx !== -1) activeIdx = afterIdx;
+          }
+
+          if (docSearchPanel) docSearchPanel.classList.add("active");
+          syncDocFilterVisibility();
+          renderDocLemmaChips();
+
+          const lemmaNoteHtml = hasLemma
+            ? (() => {
+                if (currentLemmaGroups.length === 1) {
+                  return `<span class="status-lemma-note">(<span class="status-lemma-grc" lang="grc">${escHtml(currentLemmaGroups[0].headword)}</span>)</span>`;
+                }
+                if (currentSelectedLemmaIdx >= 0 && currentLemmaGroups[currentSelectedLemmaIdx]) {
+                  return `<span class="status-lemma-note">(<span class="status-lemma-grc" lang="grc">${escHtml(currentLemmaGroups[currentSelectedLemmaIdx].headword)}</span>)</span>`;
+                }
+                return `<span class="status-lemma-note">(${currentLemmaGroups.length} lemmas)</span>`;
+              })()
+            : (lemmaFallbackNote ? `<span class="status-lemma-note">(${escHtml(lemmaFallbackNote)})</span>` : "");
+
+          const statusHeadHtml =
+            `<span class="status-prefix">Results for</span>` +
+            `<span class="status-query" lang="grc">${escHtml(trimmed)}</span>` +
+            lemmaNoteHtml +
+            `<span class="status-sep">—</span>`;
+
+          if (docSearchStatus) {
+            if (marks.length > 0) {
+              const secCount = countHitSections(marks);
+              docSearchStatus.innerHTML =
+                statusHeadHtml +
+                `<span class="status-stats">` +
+                  secCount + (secCount === 1 ? " section" : " sections") +
+                  `<span class="status-sep">·</span>` +
+                  marks.length + (marks.length === 1 ? " hit" : " hits") +
+                `</span>`;
+            } else if (targetMilestone) {
+              docSearchStatus.innerHTML =
+                `<span class="status-prefix">Results for</span>` +
+                `<span class="status-query" lang="grc">${escHtml(trimmed)}</span>` +
+                `<span class="status-sep">—</span>` +
+                `<span class="status-stats">Stephanus section</span>`;
+            } else {
+              docSearchStatus.innerHTML = statusHeadHtml + `<span class="status-empty">0 hits</span>`;
+            }
+          }
+
+          if (docHitNav && docHitCounter) {
+            if (marks.length > 0) {
+              docHitNav.classList.remove("is-hidden");
+              docHitCounter.textContent = (activeIdx + 1) + " / " + marks.length;
+              if (docPrevHitBtn) docPrevHitBtn.style.display = marks.length > 1 ? "" : "none";
+              if (docNextHitBtn) docNextHitBtn.style.display = marks.length > 1 ? "" : "none";
+            } else {
+              docHitNav.classList.add("is-hidden");
+            }
+          }
+
+          updateSubbarVisibility();
+
+          if (marks.length) {
+            focusDocHit(activeIdx, false);
+            if (scrollOnOpen) {
+              requestAnimationFrame(() => {
+                syncStickyMetrics();
+                if (targetMilestone) {
+                  targetMilestone.scrollIntoView({ behavior: "smooth", block: "start" });
+                } else {
+                  activeMarks[activeIdx].scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+              });
+            }
+          } else if (targetMilestone && scrollOnOpen) {
+            requestAnimationFrame(() => {
+              syncStickyMetrics();
+              targetMilestone.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          }
+        }
+
+        currentRenderHighlightsFn = renderHighlightsAndPanel;
+        renderHighlightsAndPanel(shouldScroll);
+      }
+
+      if (docLemmaStrip) {
+        docLemmaStrip.addEventListener("click", (e) => {
+          const btn = e.target.closest(".lemma-chip-btn");
+          if (!btn || !currentRenderHighlightsFn) return;
+          const idx = parseInt(btn.getAttribute("data-lemma-idx"), 10);
+          if (Number.isNaN(idx)) return;
+          currentSelectedLemmaIdx = idx;
+          currentRenderHighlightsFn(true);
+        });
+      }
+
+      if (docPrevHitBtn) {
+        docPrevHitBtn.addEventListener("click", () => focusDocHit(activeIdx - 1, true));
+      }
+      if (docNextHitBtn) {
+        docNextHitBtn.addEventListener("click", () => focusDocHit(activeIdx + 1, true));
+      }
+      if (docOptExact) {
+        docOptExact.addEventListener("click", () => {
+          docExactOpt = !docExactOpt;
+          syncDocFilterVisibility();
+          if (searchMode !== "lemma" && lastDocQueryRaw) {
+            runDocSearch(lastDocQueryRaw, {
+              exact: docExactOpt,
+              word: docWordOpt,
+              preferredLemma: lastDocPreferredLemma,
+              hashId: lastDocHashId,
+              shouldScroll: false,
+              updateUrl: false,
+            });
+          }
+        });
+      }
+      if (docOptWord) {
+        docOptWord.addEventListener("click", () => {
+          docWordOpt = !docWordOpt;
+          syncDocFilterVisibility();
+          if (searchMode !== "lemma" && lastDocQueryRaw) {
+            runDocSearch(lastDocQueryRaw, {
+              exact: docExactOpt,
+              word: docWordOpt,
+              preferredLemma: lastDocPreferredLemma,
+              hashId: lastDocHashId,
+              shouldScroll: false,
+              updateUrl: false,
+            });
+          }
+        });
+      }
+      if (docResetSearchBtn) {
+        docResetSearchBtn.addEventListener("click", () => {
+          if (searchInput) searchInput.value = "";
+          lastDocQueryRaw = "";
+          clearSearchHighlights(true);
+          if (searchInput) searchInput.focus();
+        });
+      }
+
+      if (searchModeSeg) {
+        searchModeSeg.addEventListener("click", (e) => {
+          const btn = e.target.closest(".seg-btn");
+          if (!btn || btn.disabled) return;
+          const nextMode = btn.getAttribute("data-mode");
+          if (nextMode && nextMode !== searchMode) {
+            setSearchMode(nextMode, true);
+          }
+          if (searchInput) searchInput.focus();
+        });
+      }
+
+      function applyGreekTransformIfNeeded() {
+        if (!greekInputEnabled || isComposing || !searchInput) return;
+        const val = searchInput.value;
+        if (!val) return;
+        const s0 = typeof searchInput.selectionStart === "number" ? searchInput.selectionStart : val.length;
+        const e0 = typeof searchInput.selectionEnd === "number" ? searchInput.selectionEnd : val.length;
+        const conv = convertBetaInputWithSelection(val, s0, e0);
+        if (conv.text !== val) {
+          searchInput.value = conv.text;
+          try {
+            searchInput.setSelectionRange(conv.start, conv.end);
+          } catch (_) {}
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("compositionstart", () => {
+          isComposing = true;
+        });
+
+        searchInput.addEventListener("compositionend", () => {
+          isComposing = false;
+          applyGreekTransformIfNeeded();
+          clearTimeout(debounceTimer);
+          if (!searchInput.value.trim()) {
+            clearSearchHighlights(true);
+            return;
+          }
+          debounceTimer = setTimeout(() => runDocSearch(searchInput.value, { shouldScroll: true }), 180);
+        });
+
+        searchInput.addEventListener("input", () => {
+          applyGreekTransformIfNeeded();
+          clearTimeout(debounceTimer);
+          if (!searchInput.value.trim()) {
+            clearSearchHighlights(true);
+            return;
+          }
+          debounceTimer = setTimeout(() => runDocSearch(searchInput.value, { shouldScroll: true }), 180);
+        });
+
+        searchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            searchInput.value = "";
+            clearSearchHighlights(true);
+          }
+        });
+      }
+
+      if (greekModeBtn) {
+        greekModeBtn.addEventListener("click", () => {
+          setGreekMode(!greekInputEnabled);
+          if (searchInput) searchInput.focus();
+        });
+      }
+
+      if (searchForm) {
+        searchForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          clearTimeout(debounceTimer);
+          if (searchInput) {
+            runDocSearch(searchInput.value, { shouldScroll: true });
+          }
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "/" &&
+          searchInput &&
+          document.activeElement !== searchInput &&
+          !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)
+        ) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      syncDocFilterVisibility();
+      const params = new URLSearchParams(window.location.search);
+      const initQ = (params.get("q") || "").trim();
+      const initMode = params.get("mode");
+      const initLemma = (params.get("lemma") || "").trim();
+      const hashId = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : "";
+      if (initQ && searchInput) {
+        if (/[A-Za-z]/.test(initQ) && !GREEK_LETTER_RE.test(initQ) && !/^\d{1,3}[a-e]?$/i.test(initQ)) {
+          setGreekMode(false);
+        } else if (initMode === "exact") {
+          setSearchMode("exact", false);
+        } else {
+          setSearchMode("lemma", false);
+        }
+        searchInput.value = initQ;
+      }
+      runDocSearch(initQ, {
+        exact: params.get("exact") === "1",
+        word: params.get("word") === "1",
+        preferredLemma: initLemma,
+        hashId,
+        shouldScroll: true,
+        updateUrl: false,
+      });
+    })();
+  </script>
+  <!-- GoatCounter 트래킹 스크립트 -->
+  <script data-goatcounter="https://classicaholic.synology.me/count"
+          async src="//classicaholic.synology.me/count.js"></script>
+</body>
+</html>

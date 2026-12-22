@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editorial Notes &amp; Edition Overview — Plato’s Dialogues - Complete Works</title>
+  <meta name="generator" content="ALEXANDREIA Press TEI-to-HTML Converter (Since 2026)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3ede0;
+      --surface: #faf6ec;
+      --surface-alt: #f5efe2;
+      --border: #d5cab4;
+      --border-soft: #e5dcc9;
+      --border-hover: #204468;
+      --text: #252019;
+      --text-muted: #625849;
+      --accent: #204468;
+      --accent-soft: #e6ecf0;
+      --steph: #366590;
+      --gold-soft: #f5ebd2;
+      --gold-border: #d9c8a0;
+      --gold-accent: #b8924a;
+      --shadow: 0 1px 3px rgba(37, 32, 25, 0.06);
+      --greek-font: "Gentium Plus", "New Athena Unicode", "Noto Serif", "Palatino Linotype", Georgia, serif;
+      --ui-font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--ui-font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3.5rem;
+    }
+
+    .header-top {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin: 0 -1.25rem;
+      padding: 1.25rem 1.25rem 0.9rem;
+      background-color: var(--bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .header-top > div {
+      min-width: 0;
+    }
+
+    .header-top.is-scrolled {
+      border-bottom-color: #c5b89e;
+      box-shadow: 0 4px 14px rgba(37, 32, 25, 0.10);
+    }
+
+    .header-top h1 {
+      margin: 0;
+      font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .header-top h1 a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.14s ease;
+    }
+
+    .header-top h1 a:hover {
+      color: var(--accent);
+    }
+
+    .header-top .subtitle {
+      margin: 0.25rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      font-family: "Noto Serif", "Noto Sans KR", Georgia, serif;
+    }
+
+    .header-top .subtitle a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .header-top .subtitle a:hover {
+      text-decoration: underline;
+    }
+
+    .header-top .subtitle .crumb-sep {
+      margin: 0 0.35rem;
+      color: #968a77;
+    }
+
+    .header-top .subtitle .crumb-current {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--surface);
+      align-self: flex-end;
+      flex-shrink: 0;
+    }
+
+    .lang-switch a,
+    .lang-switch span {
+      padding: 0.24rem 0.62rem;
+      font-size: 0.76rem;
+      font-weight: 500;
+      line-height: 1.35;
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .lang-switch a + a,
+    .lang-switch a + span,
+    .lang-switch span + a {
+      border-left: 1px solid var(--border);
+    }
+
+    .lang-switch a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .lang-switch .is-active {
+      background: var(--accent);
+      color: #faf6ec;
+      font-weight: 600;
+      cursor: default;
+    }
+
+
+    .site-meta-header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sources {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .source-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .source-label {
+      font-weight: 600;
+      color: var(--text);
+      min-width: 128px;
+    }
+
+    .source-val {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .sources a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .sources a:hover {
+      text-decoration: underline;
+    }
+
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.25rem 1.45rem;
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-card h2 {
+      margin: 0 0 0.45rem;
+      font-family: "Noto Serif", "Noto Sans KR", Georgia, serif;
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .intro-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+
+    .work-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem 1.5rem 1.45rem;
+      margin-bottom: 1.3rem;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 96px;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-family: "Noto Serif", "Noto Sans KR", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .sec-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #faf6ec;
+      background: var(--accent);
+      padding: 0.12rem 0.48rem;
+      border-radius: 5px;
+      vertical-align: 1px;
+    }
+
+    .sec-en {
+      font-family: var(--ui-font);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .sec-lead {
+      margin: 0 0 1rem;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .feature-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .feature-grid.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .feature-grid.cols-4 .feature-box {
+      padding: 0.9rem 0.95rem;
+    }
+
+    .feature-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .feature-box h3 {
+      margin: 0 0 0.45rem;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .feature-box p,
+    .feature-box li {
+      font-size: 0.855rem;
+      color: #3a3329;
+      line-height: 1.62;
+    }
+
+    .feature-box p { margin: 0; }
+
+    .feature-box ul {
+      margin: 0.25rem 0 0;
+      padding-left: 1.15rem;
+    }
+
+    .feature-box li + li { margin-top: 0.28rem; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+      background: #ece4d3;
+      color: #203954;
+      padding: 0.06rem 0.34rem;
+      border-radius: 4px;
+    }
+
+    [lang="grc"] {
+      font-family: var(--greek-font);
+      font-size: 1.04em;
+    }
+
+    .note-banner {
+      margin-top: 0.95rem;
+      padding: 0.72rem 1rem;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-left: 3px solid var(--gold-accent);
+      border-radius: 7px;
+      font-size: 0.84rem;
+      color: #4b3818;
+    }
+
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .step-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.8rem 0.9rem;
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--steph);
+      background: var(--accent-soft);
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-card h4 {
+      margin: 0 0 0.3rem;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .check-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.26rem 0.65rem;
+      border-radius: 999px;
+      background: #ebf3e8;
+      border: 1px solid #bfd6b8;
+      color: #1d5730;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .errata-details {
+      margin-top: 1.05rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .errata-details summary {
+      cursor: pointer;
+      padding: 0.72rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    .errata-details summary:hover {
+      background: #ede5d4;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-top: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+
+    .errata-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    .errata-table th {
+      text-align: left;
+      padding: 0.58rem 0.75rem;
+      background: #efe8d8;
+      color: var(--text);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .errata-table td {
+      padding: 0.42rem 0.75rem;
+      border-bottom: 1px dashed #ebe3d2;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .errata-table tbody.errata-group tr:first-child td {
+      padding-top: 0.58rem;
+    }
+
+    .errata-table tbody.errata-group tr:last-child td {
+      padding-bottom: 0.58rem;
+      border-bottom: 1px solid #dcd2be;
+    }
+
+    .errata-table tbody.errata-group td.col-work,
+    .errata-table tbody.errata-group td.col-date {
+      border-bottom: 1px solid #dcd2be;
+    }
+
+    .errata-table tbody.errata-group:last-child tr:last-child td,
+    .errata-table tbody.errata-group:last-child td.col-work,
+    .errata-table tbody.errata-group:last-child td.col-date {
+      border-bottom: none;
+    }
+
+    .errata-priority-note {
+      padding: 0.54rem 1rem;
+      background: #f5efe2;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .col-work {
+      white-space: nowrap;
+      font-family: "Noto Serif", Georgia, serif;
+      font-weight: 600;
+    }
+
+    .col-work a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .col-work a:hover {
+      text-decoration: underline;
+    }
+
+    .tlg-chip {
+      display: inline-block;
+      margin-left: 0.4rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .kind-badge {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--steph);
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .col-loc {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.77rem;
+      color: #3d352a;
+      min-width: 195px;
+      width: 24%;
+    }
+
+    .col-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .visual-demo {
+      margin-top: 0.9rem;
+      padding: 0.95rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--greek-font);
+      font-size: 1.02rem;
+      line-height: 1.8;
+    }
+
+    .demo-caption {
+      font-family: var(--ui-font);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .demo-ms {
+      font-family: ui-monospace, "Consolas", monospace;
+      font-size: 0.76em;
+      font-weight: 700;
+      color: var(--steph);
+      background: var(--accent-soft);
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-right: 3px;
+    }
+
+    .demo-bline {
+      font-family: ui-monospace, "Consolas", monospace;
+      font-size: 0.68em;
+      font-weight: 600;
+      color: var(--steph);
+      margin-right: 3px;
+    }
+
+    .demo-nested { color: #827664; }
+    .demo-spk-nested { font-weight: 700; color: #736858; }
+    .demo-spk-inf { font-weight: 700; color: #736858; border-bottom: 1.5px dotted #9c907b; }
+    .demo-inquit { color: #252019; }
+
+    footer {
+      margin-top: 2.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .footer-left,
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .footer-links {
+      margin-left: auto;
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 1120px) {
+      .pipeline-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .feature-grid.cols-3,
+      .feature-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .container { padding: 0 0.95rem 2.5rem; }
+      .header-top { margin: 0 -0.95rem; padding: 0.52rem 0.95rem; gap: 0.4rem; }
+      .header-top h1 { font-size: 1.24rem; line-height: 1.2; }
+      .header-top .subtitle { margin-top: 0.08rem; font-size: 0.78rem; }
+      .site-meta-header { padding-bottom: 0.85rem; margin-bottom: 1.1rem; }
+      .lang-switch a, .lang-switch span { padding: 0.18rem 0.5rem; font-size: 0.72rem; }
+      .feature-grid,
+      .feature-grid.cols-3,
+      .feature-grid.cols-4,
+      .pipeline-steps { grid-template-columns: 1fr; }
+      .work-section { padding: 1.05rem 1rem 1.15rem; }
+      .source-label { min-width: auto; }
+    }
+
+    /* Sequential pipeline connector (Lexicon-style) */
+    .pipeline-nav {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 0.25rem 0 1.75rem;
+      padding-top: 0.25rem;
+    }
+    .pipeline-nav::before {
+      content: "";
+      position: absolute;
+      top: 19px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--border) 0%, var(--accent) 50%, var(--border) 100%);
+      z-index: 0;
+    }
+    .pipe-node {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      padding: 0 0.25rem;
+      transition: transform 0.14s ease;
+    }
+    .pipe-node:hover { transform: translateY(-2px); }
+    .pipe-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.45rem;
+      box-shadow: 0 1px 3px rgba(37, 32, 25, 0.08);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .pipe-node:hover .pipe-dot {
+      background: var(--accent);
+      color: #faf6ec;
+    }
+    .pipe-label {
+      font-size: 0.79rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+      word-break: keep-all;
+    }
+    @media (max-width: 820px) {
+      .pipeline-nav { grid-template-columns: 1fr; gap: 0.5rem; padding-left: 0.2rem; }
+      .pipeline-nav::before {
+        top: 16px; bottom: 16px; left: 17px; right: auto; width: 2px; height: auto;
+        background: linear-gradient(180deg, var(--border) 0%, var(--accent) 50%, var(--border) 100%);
+      }
+      .pipe-node { flex-direction: row; text-align: left; gap: 0.7rem; }
+      .pipe-dot { margin-bottom: 0; flex: 0 0 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-top" id="headerTop" lang="en">
+      <div>
+        <h1><a href="index.html">Plato’s Dialogues - Complete Works</a></h1>
+        <p class="subtitle">
+          <a href="index.html">TLG 0059 · Πλάτωνος Ἅπαντα</a>
+          <span class="crumb-sep">&gt;</span>
+          <span class="crumb-current">Editorial Notes</span>
+        </p>
+      </div>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="about.html" hreflang="en">English</a>
+        <span class="is-active" aria-current="page" lang="ko">한국어</span>
+      </nav>
+    </div>
+
+    <header class="site-meta-header" lang="en">
+      <div class="sources">
+        <div class="source-row">
+          <span class="source-label">Credit</span>
+          <span class="source-val"><a href="oct.html">Plato, Platonis Opera, ed. John Burnet (Oxford: Clarendon Press, 1900–1907)</a>. Perseus Digital Library (<a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener noreferrer">https://www.perseus.tufts.edu/</a>).</span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">Original Source</span>
+          <span class="source-val"><a href="https://github.com/PerseusDL/canonical-greekLit/tree/a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0/data/tlg0059" target="_blank" rel="noopener noreferrer">PerseusDL/canonical-greekLit (tlg0059 @ a0ba24d)</a> · <a href="https://archive.org/search?query=platonisopera+platuoft" target="_blank" rel="noopener noreferrer">Internet Archive Burnet OCT Scans</a></span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">This Repository</span>
+          <span class="source-val"><a href="https://www.alexandreia.info/Plato/" target="_blank" rel="noopener noreferrer">https://www.alexandreia.info/Plato/</a> · <a href="https://github.com/classicaholic/Plato/" target="_blank" rel="noopener noreferrer">https://github.com/classicaholic/Plato/</a> · <a href="about.html">Editorial Notes</a></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro-card">
+        <h2>Perseus TEI XML 기반 플라톤 전집 독서·검색 아카이브</h2>
+        <p>
+          본 아카이브는 Perseus Digital Library의 플라톤 전집 TEI P5 XML(36편)을 단순 게시하는 데 그치지 않고,
+          <strong>① 원문 오탈자 및 TEI XML 마크업 정비</strong>,
+          <strong>② John Burnet OCT 정본 행 번호(71,652행) 전집 주입 및 PDF 대조 검수</strong>,
+          <strong>③ 액자 서사 구조 자동 분석·중첩 발화 시각화 및 서술자 삽입구 복원</strong>,
+          <strong>④ 독서 인터페이스·비평 기호 시각화 및 고전 인용 출처 정규화</strong>,
+          <strong>⑤ 전집 검색·표제어(Lemma) 검색 및 Beta Code 실시간 입력기 구축</strong>의 5단계를 거쳐 완성한 연구용 디지털 판본입니다.
+          대화편의 나열 순서와 중·후기 대화편의 화자 표기 등은 지속적으로 보완될 예정입니다.
+        </p>
+      </section>
+
+      <nav class="pipeline-nav" aria-label="Processing pipeline">
+        <a class="pipe-node" href="#sec-errata"><span class="pipe-dot">01</span><span class="pipe-label">원문 교정 및 TEI XML 정비</span></a>
+        <a class="pipe-node" href="#sec-burnet"><span class="pipe-dot">02</span><span class="pipe-label">Burnet OCT 행 번호 주입 · PDF 검수</span></a>
+        <a class="pipe-node" href="#sec-narrative"><span class="pipe-dot">03</span><span class="pipe-label">액자 서사 · 중첩 발화 · 삽입구 복원</span></a>
+        <a class="pipe-node" href="#sec-reader"><span class="pipe-dot">04</span><span class="pipe-label">독서 인터페이스 · 고전 인용 출처 정규화</span></a>
+        <a class="pipe-node" href="#sec-search"><span class="pipe-dot">05</span><span class="pipe-label">전집 검색 · Lemma 검색 · Beta Code</span></a>
+      </nav>
+
+      <section class="work-section" id="sec-errata">
+        <div class="sec-head">
+          <h2><span class="sec-num">01</span> 원문 교정 및 TEI XML 마크업 정비</h2>
+          <span class="sec-en">27개 대화편 · 본문 203건 + 특수기호 통일 511건</span>
+        </div>
+        <p class="sec-lead">
+          정형화된 서사시 구조의 호메로스 서사시 XML과 달리, 대화체·중첩 발화·인용이 얽힌 플라톤 대화편 XML에는 과거 Beta Code → Unicode 변환 및 디지털화 과정에서 남은 탈락 어절, 단어·철자 오류, 기식·악센트 오변환, 고유명사 소문자화, 스테파누스 절 경계 어긋남, 구두점 오류·특수기호 혼용, 누락 공백, 잔여 영숫자·기호가 다수 확인되었습니다. Burnet OCT 원판 대조와 전집 정밀 스캔을 통해 총 <strong>27개 대화편에서 본문 핵심 교정 203건</strong>과 함께 <strong>특수기호 통일 511건</strong>(아포스트로피 510·줄표 1), <strong>누락 공백 복원 7건</strong>, <strong>TEI 구조 정비 9건</strong>(절 경계 6·태그 정비 3, 화자 보완 별도)을 교정하고, 모든 변경 내역을 중요도 우선순위에 따라 각 XML의 <code>&lt;revisionDesc&gt;</code>에 기록했습니다(고전 인용 출처 <code>&lt;bibl&gt;</code> 14건 정규화는 04절 참조).
+        </p>
+
+        <div class="feature-grid cols-4">
+          <div class="feature-box">
+            <h3>1. 오탈자 교정</h3>
+            <ul>
+              <li><strong>탈락 어절 (4곳):</strong> <em>Alcibiades 1</em> 104a7(6어절), <em>Phaedrus</em> 239a7(3어절), <em>Protagoras</em> 346c9–10(2행), <em>Republic</em> 559e1(<span lang="grc">ἐν</span>)</li>
+              <li><strong>단어·철자 오류 (9편 16곳):</strong> <em>Cratylus</em> 397d4(<span lang="grc">δαήμονες → θεῖν</span>), <em>Hippias Minor</em> 365b3(<span lang="grc">πρότον → τρόπον</span>), <em>Timaeus</em> 19a9·88a7, <em>Republic</em> 387c1·488b5, <em>Laws</em> 778b5(원판 오식) 등</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h3>2. 그리스어 표기 정비</h3>
+            <ul>
+              <li><strong>기식·악센트 (12편 35곳):</strong> <span lang="grc">ᾁ → ᾄ</span> 일괄 교정(9편 31곳) 및 개별 4곳(<em>Meno</em>, <em>Protagoras</em>, <em>Timaeus</em>, <em>Letters</em>)</li>
+              <li><strong>고유명사 (18편 122곳):</strong> 신명·인명·지명 대문자화(<span lang="grc">Ἔρωτα</span> 40, <span lang="grc">Δίων</span> 19, <span lang="grc">Πῶλος</span> 13, <span lang="grc">Μούσας</span> 11, <span lang="grc">Πρόδικος</span> 10 등)</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h3>3. TEI 구조 정비</h3>
+            <ul>
+              <li><strong>화자 보완 (2편):</strong> <em>Apology</em>(멜레토스 화자·말줄임표 4곳), <em>Charmides</em>(중첩 <code>&lt;said&gt;</code> 화자)</li>
+              <li><strong>절 경계 (6곳):</strong> Burnet 행 번호와의 정합을 위해 스테파누스 마일스톤 재배치(<em>Meno</em>, <em>Symposium</em>, <em>Phaedrus</em> 2, <em>Republic</em>, <em>Laws</em>)</li>
+              <li><strong>태그 정비 (3곳):</strong> <em>Sophist</em> 260e3(<code>resp → rend</code>), <em>Charmides</em> 163c1(오배치 <code>&lt;para/&gt;</code> 제거), <em>Cratylus</em> 419c7–8(<code>&lt;term&gt;</code> 경계)</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h3>4. 부호·공백 정비</h3>
+            <ul>
+              <li><strong>구두점 오류 (3곳):</strong> 마침표 복원·교정(<em>Cratylus</em>, <em>Alcibiades 1</em>, <em>Republic</em>)</li>
+              <li><strong>특수기호 통일 (3편 511곳):</strong> 아포스트로피 <em>Phaedo</em>(509)·<em>Meno</em>(1)의 <code>’</code>·<code>᾽</code> → <code>ʼ</code>(U+02BC), 하이픈 <em>Ion</em> 539b3(<code>-- → —</code>)</li>
+              <li><strong>누락 공백 복원 (4편 7곳):</strong> <em>Philebus</em>, <em>Theaetetus</em>, <em>Charmides</em>, <em>Protagoras</em> 4</li>
+              <li><strong>잔여 문자 제거 (7편 19곳):</strong> stray <code>γ</code>·<code>&gt;</code>·<code>τ</code>·<code>1</code>·<code>v</code>·아포스트로피 제거</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="errata-details" open>
+          <summary>원문·XML 교정 상세 이력 보기 (27개 대화편 · 2026-12-22 기준 전수 대조 완료)</summary>
+          <div class="errata-priority-note">
+            <strong>교정 우선순위 정렬:</strong> 각 대화편의 세부 내역은 상단 4개 분류의 소제목과 동일한 우선순위로 정리했습니다 — <strong>① 오탈자 교정</strong>(탈락 어절 → 단어·철자 오류) → <strong>② 그리스어 표기 정비</strong>(기식·악센트 → 고유명사) → <strong>③ TEI 구조 정비</strong>(화자 보완 → 절 경계 → 태그 정비) → <strong>④ 부호·공백 정비</strong>(구두점 오류 → 특수기호 통일 → 누락 공백 복원 → 잔여 문자 제거).
+          </div>
+          <div class="table-wrap">
+            <table class="errata-table">
+              <thead>
+                <tr>
+                  <th>Dialogue</th>
+                  <th>Correction Summary</th>
+                  <th>Stephanus / Line</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work"><a href="tlg0059.tlg001.perseus-grc1.html">Euthyphro</a><span class="tlg-chip">tlg001</span></td>
+                <td class="col-desc"><strong>잔여 문자 제거:</strong> 문장부호·태그 직후 잔존한 stray <code>γ</code> 9곳</td>
+                <td class="col-loc">7b1, 7e4, 9d6, 10b2, 10d2, 10e1, 14a3, 15a6, 15b2 (9곳)</td>
+                <td class="col-date">2026-12-22</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="3"><a href="tlg0059.tlg002.perseus-grc2.html">Apology</a><span class="tlg-chip">tlg002</span></td>
+                <td class="col-desc"><strong>단어·철자 오류:</strong> Burnet OCT 아티카 표기 반영 (<span lang="grc">υἱός → ὑός</span>) 및 탈자 <code>τ</code> 복원 (<span lang="grc">ῷ ὄντι → τῷ ὄντι</span>)</td>
+                <td class="col-loc">28c2; 36c1</td>
+                <td class="col-date" rowspan="3">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>화자 보완:</strong> 멜레토스(<span lang="grc">Μέλητος</span>) 화자 표기 및 침묵 말줄임표 4곳</td>
+                <td class="col-loc">24d1–27d2</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>잔여 문자 제거:</strong> stray <code>τ</code> (<span lang="grc">οὖν; τ τί → οὖν; τί</span>)</td>
+                <td class="col-loc">36b5</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="2"><a href="tlg0059.tlg004.perseus-grc2.html">Phaedo</a><span class="tlg-chip">tlg004</span></td>
+                <td class="col-desc"><strong>고유명사:</strong> <span lang="grc">κέβητος → Κέβητος</span> 5곳, <span lang="grc">κωκυτός → Κωκυτός</span> 1곳 대문자화</td>
+                <td class="col-loc">63a1, 73d9, 73e7, 86d9, 89c4; 113c8</td>
+                <td class="col-date" rowspan="2">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>특수기호 통일:</strong> 아포스트로피 509곳 U+02BC로 통일 (<code>’</code> U+2019 459건, <code>᾽</code> U+1FBD 50건 → <code>ʼ</code>)</td>
+                <td class="col-loc">전반 (509곳)</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="4"><a href="tlg0059.tlg005.perseus-grc2.html">Cratylus</a><span class="tlg-chip">tlg005</span></td>
+                <td class="col-desc"><strong>단어·철자 오류:</strong> Burnet OCT에 따라 잘못 들어간 <code>&lt;term&gt;</code><span lang="grc">δαήμονες</span><code>&lt;/term&gt;</code>를 <span lang="grc">θεῖν</span>으로 교정</td>
+                <td class="col-loc">397d4</td>
+                <td class="col-date" rowspan="4">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>고유명사:</strong> 5곳 대문자화 (<span lang="grc">Ὁμοπολῶν, Ἀφροδίτη/Ἀφροδίτης, Εἰρέμης</span>)</td>
+                <td class="col-loc">405e1, 406b7·c7·d1, 408b2</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>태그 정비:</strong> <code>&lt;term&gt;</code> 경계 교정 (<span lang="grc">δια</span><code>&lt;term&gt;</code><span lang="grc">χύσει</span><code>&lt;/term&gt;</code> → <code>&lt;term&gt;</code><span lang="grc">διαχύσει</span><code>&lt;/term&gt;</code>)</td>
+                <td class="col-loc">419c7–8</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>구두점 오류:</strong> 누락 마침표 복원 (<span lang="grc">μιμῆται → μιμῆται.</span>)</td>
+                <td class="col-loc">423b11</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="4"><a href="tlg0059.tlg006.perseus-grc2.html">Theaetetus</a><span class="tlg-chip">tlg006</span></td>
+                <td class="col-desc"><strong>기식·악센트:</strong> <span lang="grc">ᾁ → ᾄ</span> 교정 2곳 (<span lang="grc">ᾄττοντες, ᾄδειν</span>)</td>
+                <td class="col-loc">144a8, 164c5</td>
+                <td class="col-date" rowspan="4">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>고유명사:</strong> 2곳 대문자화 (<span lang="grc">Προδίκῳ, Μέλισσον</span>)</td>
+                <td class="col-loc">151b5, 183e3</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>누락 공백 복원:</strong> <span lang="grc">τροφῆς;παντάπασι → τροφῆς; παντάπασι</span></td>
+                <td class="col-loc">210b9–10</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>잔여 문자 제거:</strong> stray <code>&gt;</code></td>
+                <td class="col-loc">161d1</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="2"><a href="tlg0059.tlg007.perseus-grc2.html">Sophist</a><span class="tlg-chip">tlg007</span></td>
+                <td class="col-desc"><strong>고유명사:</strong> <span lang="grc">ἀφροδίτης → Ἀφροδίτης</span> 대문자화</td>
+                <td class="col-loc">243a1</td>
+                <td class="col-date" rowspan="2">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>태그 정비:</strong> <code>&lt;said&gt;</code> 속성 오타 <code>resp="merge" → rend="merge"</code> 교정 (<code>div n="261"</code> 문단 분리 해소)</td>
+                <td class="col-loc">260e3</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="2"><a href="tlg0059.tlg010.perseus-grc2.html">Philebus</a><span class="tlg-chip">tlg010</span></td>
+                <td class="col-desc"><strong>단어·철자 오류:</strong> 단어 내부 어말 시그마 교정 (<code>&lt;del&gt;</code><span lang="grc">προς</span><code>&lt;/del&gt;</code><span lang="grc">θῶμεν</span> → <code>&lt;del&gt;</code><span lang="grc">προσ</span><code>&lt;/del&gt;</code><span lang="grc">θῶμεν</span>)</td>
+                <td class="col-loc">52d1</td>
+                <td class="col-date" rowspan="2">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>누락 공백 복원:</strong> <span lang="grc">καὶΠρώταρχος → καὶ Πρώταρχος</span></td>
+                <td class="col-loc">18d7–8</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="3"><a href="tlg0059.tlg011.perseus-grc2.html">Symposium</a><span class="tlg-chip">tlg011</span></td>
+                <td class="col-desc"><strong>기식·악센트:</strong> <span lang="grc">ᾁ → ᾄ</span> 교정 4곳</td>
+                <td class="col-loc">176a3, 181a1, 197e4, 214b1</td>
+                <td class="col-date" rowspan="3">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>고유명사:</strong> <span lang="grc">ἔρωτα → Ἔρωτα</span> 대문자화 29곳</td>
+                <td class="col-loc">177c2–212c2 (29곳)</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>절 경계:</strong> 스테파누스 220d 마일스톤을 <span lang="grc">δειπνήσαντες—</span> 뒤 <span lang="grc">καί</span> 앞으로 정렬</td>
+                <td class="col-loc">220d1</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="4"><a href="tlg0059.tlg012.perseus-grc2.html">Phaedrus</a><span class="tlg-chip">tlg012</span></td>
+                <td class="col-desc"><strong>탈락 어절:</strong> 3어절 <span lang="grc">φθονερὸν δὴ ἀνάγκη</span> 복원 (239b 직전)</td>
+                <td class="col-loc">239a7</td>
+                <td class="col-date" rowspan="4">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>기식·악센트:</strong> <span lang="grc">ᾁ → ᾄ</span> 교정 3곳</td>
+                <td class="col-loc">258e7, 259c1, 259c4</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>고유명사:</strong> 13곳 대문자화 (<span lang="grc">Ἔρωτα</span> 10곳, <span lang="grc">Μούσας</span> 2곳, <span lang="grc">Ἀφροδίτης</span> 1곳)</td>
+                <td class="col-loc">242d9–265c2 (10곳); 259b7, 259c5; 265b4</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>절 경계:</strong> 스테파누스 마일스톤 2곳 정렬 (<span lang="grc">ὡς</span> 앞; 시 인용문 뒤 <span lang="grc">τούτοις</span> 앞)</td>
+                <td class="col-loc">249e1, 252c1</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="5"><a href="tlg0059.tlg013.perseus-grc2.html">Alcibiades 1</a><span class="tlg-chip">tlg013</span></td>
+                <td class="col-desc"><strong>탈락 어절:</strong> 6어절 <span lang="grc">πόλει, οὔσῃ μεγίστῃ τῶν Ἑλληνίδων, καὶ</span> 복원</td>
+                <td class="col-loc">104a7</td>
+                <td class="col-date" rowspan="5">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>기식·악센트:</strong> <span lang="grc">ᾁ → ᾄ</span> 교정 3곳</td>
+                <td class="col-loc">108a5, 108c8, 118b7</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>고유명사:</strong> <span lang="grc">μούσας → Μούσας</span> 대문자화</td>
+                <td class="col-loc">108c12</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>구두점 오류:</strong> 쉼표 → 마침표 교정 (<span lang="grc">ἀνδρί, → ἀνδρί.</span>)</td>
+                <td class="col-loc">135c13</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>잔여 문자 제거:</strong> stray <code>&gt;</code></td>
+                <td class="col-loc">105d1</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work"><a href="tlg0059.tlg017.perseus-grc2.html">Theages</a><span class="tlg-chip">tlg017</span></td>
+                <td class="col-desc"><strong>고유명사:</strong> <span lang="grc">πῶλος → Πῶλος</span> 대문자화</td>
+                <td class="col-loc">128a1</td>
+                <td class="col-date">2026-12-22</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="4"><a href="tlg0059.tlg018.perseus-grc2.html">Charmides</a><span class="tlg-chip">tlg018</span></td>
+                <td class="col-desc"><strong>화자 보완:</strong> 중첩 발화 <code>&lt;said&gt;</code> 화자 표기</td>
+                <td class="col-loc">전반</td>
+                <td class="col-date" rowspan="4">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>태그 정비:</strong> 문장 중간 오배치 <code>&lt;milestone unit="para" ed="P"/&gt;</code> 제거</td>
+                <td class="col-loc">163c1</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>누락 공백 복원:</strong> <span lang="grc">ζητητήν·ἐπεὶ → ζητητήν· ἐπεὶ</span></td>
+                <td class="col-loc">175e6</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>잔여 문자 제거:</strong> stray <code>1</code> (<span lang="grc">1 μετὰ τοῦ καλοῦ → μετὰ τοῦ καλοῦ</span>)</td>
+                <td class="col-loc">163c2</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work"><a href="tlg0059.tlg019.perseus-grc2.html">Laches</a><span class="tlg-chip">tlg019</span></td>
+                <td class="col-desc"><strong>고유명사:</strong> <span lang="grc">προδίκῳ → Προδίκῳ</span> 대문자화</td>
+                <td class="col-loc">197d3</td>
+                <td class="col-date">2026-12-22</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="3"><a href="tlg0059.tlg020.perseus-grc2.html">Lysis</a><span class="tlg-chip">tlg020</span></td>
+                <td class="col-desc"><strong>기식·악센트:</strong> <span lang="grc">ᾁ → ᾄ</span> 교정 7곳</td>
+                <td class="col-loc">204d6, 205c2, 205d2·4·6·7, 206c7</td>
+                <td class="col-date" rowspan="3">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>고유명사:</strong> <span lang="grc">λύσιν → Λύσιν</span> 대문자화 5곳</td>
+                <td class="col-loc">207b6, 207d5, 210e7, 211a2, 213e1</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>잔여 문자 제거:</strong> stray <code>v</code> 및 stray <code>&gt;</code></td>
+                <td class="col-loc">204a2, 210a1</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work"><a href="tlg0059.tlg021.perseus-grc2.html">Euthydemus</a><span class="tlg-chip">tlg021</span></td>
+                <td class="col-desc"><strong>고유명사:</strong> <span lang="grc">μούσας → Μούσας</span>, <span lang="grc">θούριοι → Θούριοι</span> 대문자화</td>
+                <td class="col-loc">275d1, 288b1</td>
+                <td class="col-date">2026-12-22</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="4"><a href="tlg0059.tlg022.perseus-grc2.html">Protagoras</a><span class="tlg-chip">tlg022</span></td>
+                <td class="col-desc"><strong>탈락 어절:</strong> Burnet OCT에 따라 <code>&lt;del&gt;</code><span lang="grc">ὥστʼ εἴ τις χαίρει ψέγων, ἐμπλησθείη ἂν ἐκείνους μεμφόμενος—</span><code>&lt;/del&gt;</code> (2행) 복원</td>
+                <td class="col-loc">346c9–10</td>
+                <td class="col-date" rowspan="4">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>기식·악센트:</strong> <span lang="grc">ᾁ → ᾄ</span> 교정 3곳 및 분음 부호 복원 (<span lang="grc">προιόντος → προϊόντος</span>)</td>
+                <td class="col-loc">341e8, 343e3, 344b1; 339c2</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>고유명사:</strong> 8곳 대문자화 (<span lang="grc">Πρόδικον</span> 6곳, <span lang="grc">Προδίκῳ</span> 2곳)</td>
+                <td class="col-loc">314c1, 317d1·e1, 337c6, 339e5, 341b7; 317c6, 358e1</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>누락 공백 복원:</strong> <span lang="grc">εἴη;τί → εἴη; τί</span> 및 운문 <code>&lt;/l&gt;&lt;l&gt;</code> 경계 3곳</td>
+                <td class="col-loc">356e8; 344c4, 345c9, 346c3</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="2"><a href="tlg0059.tlg023.perseus-grc2.html">Gorgias</a><span class="tlg-chip">tlg023</span></td>
+                <td class="col-desc"><strong>기식·악센트:</strong> <span lang="grc">ᾁ → ᾄ</span> 교정 4곳</td>
+                <td class="col-loc">451e3, 484b2, 502a6, 502b7</td>
+                <td class="col-date" rowspan="2">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>고유명사:</strong> <span lang="grc">πῶλος → Πῶλος</span> 대문자화 12곳</td>
+                <td class="col-loc">448d1–527a9 (12곳)</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="4"><a href="tlg0059.tlg024.perseus-grc2.html">Meno</a><span class="tlg-chip">tlg024</span></td>
+                <td class="col-desc"><strong>단어·철자 오류:</strong> 대문자 오기 <span lang="grc">-ΜΕΝ → -μεν</span> 5곳 교정</td>
+                <td class="col-loc">87d8, 90e7, 91b1, 93b1, 96c5</td>
+                <td class="col-date" rowspan="4">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>기식·악센트:</strong> 곡절 악센트 복원 (<span lang="grc">αὑτῳ → αὑτῷ</span>)</td>
+                <td class="col-loc">96a3</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>절 경계:</strong> 스테파누스 88a 마일스톤을 <span lang="grc">οὐχί;</span> 앞으로 정렬</td>
+                <td class="col-loc">88a1</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>특수기호 통일:</strong> 아포스트로피 U+02BC로 통일 (<span lang="grc">οἶσθ᾽ → οἶσθʼ</span>, U+1FBD → U+02BC)</td>
+                <td class="col-loc">95e2</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work"><a href="tlg0059.tlg025.perseus-grc2.html">Hippias Major</a><span class="tlg-chip">tlg025</span></td>
+                <td class="col-desc"><strong>기식·악센트:</strong> 그리스어 기식 오변환 <span lang="grc">ᾁ → ᾄ</span> 교정</td>
+                <td class="col-loc">292c7</td>
+                <td class="col-date">2026-12-22</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work"><a href="tlg0059.tlg026.perseus-grc2.html">Hippias Minor</a><span class="tlg-chip">tlg026</span></td>
+                <td class="col-desc"><strong>단어·철자 오류:</strong> 글자 도치 오타 <span lang="grc">πρότον → τρόπον</span> 교정</td>
+                <td class="col-loc">365b3</td>
+                <td class="col-date">2026-12-22</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="2"><a href="tlg0059.tlg027.perseus-grc2.html">Ion</a><span class="tlg-chip">tlg027</span></td>
+                <td class="col-desc"><strong>기식·악센트:</strong> <span lang="grc">ᾁ → ᾄ</span> 교정 4곳</td>
+                <td class="col-loc">532d8, 534d7, 535b4, 536b6</td>
+                <td class="col-date" rowspan="2">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>특수기호 통일:</strong> 이중 하이픈 → 줄표 정규화 (<code>-- → —</code>)</td>
+                <td class="col-loc">539b3</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="6"><a href="tlg0059.tlg030.perseus-grc2.html">Republic</a><span class="tlg-chip">tlg030</span></td>
+                <td class="col-desc"><strong>탈락 어절:</strong> 전치사 <span lang="grc">ἐν</span> 복원</td>
+                <td class="col-loc">559e1</td>
+                <td class="col-date" rowspan="6">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>단어·철자 오류:</strong> <span lang="grc">νέρους → ἐνέρους</span>, <span lang="grc">μέτε → μήτε</span> 교정</td>
+                <td class="col-loc">387c1, 488b5</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>고유명사:</strong> 8곳 대문자화 (<span lang="grc">Ἀφροδίτης, Μούσας, Ἔρωτα</span> 각 1곳; <span lang="grc">Ἀνάγκης</span> 5곳)</td>
+                <td class="col-loc">390c6, 547a7, 574d8; 616c4, 617b4·c2·d6, 621a1</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>절 경계:</strong> 스테파누스 345/345a 마일스톤을 <span lang="grc">ἐνδείξασθαι—</span> 뒤 <span lang="grc">οὔτοι</span> 앞으로 정렬</td>
+                <td class="col-loc">345a1</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>구두점 오류:</strong> 쉼표 → 마침표 교정 (<span lang="grc">παρέχεται, → παρέχεται.</span>)</td>
+                <td class="col-loc">559b6</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>잔여 문자 제거:</strong> stray 아포스트로피 (<span lang="grc">ʼθʼέλεις → ʼθέλεις</span>) 및 stray <code>&gt;</code> 3곳</td>
+                <td class="col-loc">596b1; 351a1, 360a1, 394a1</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="2"><a href="tlg0059.tlg031.perseus-grc2.html">Timaeus</a><span class="tlg-chip">tlg031</span></td>
+                <td class="col-desc"><strong>단어·철자 오류:</strong> <span lang="grc">Γίμαιε → Τίμαιε</span>, <span lang="grc">τἀναίται → τἀναίτια</span> 교정</td>
+                <td class="col-loc">19a9, 88a7</td>
+                <td class="col-date" rowspan="2">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>기식·악센트:</strong> 거친 숨표 오기 교정 (<span lang="grc">ἡρέμα → ἠρέμα</span>)</td>
+                <td class="col-loc">64d2</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work"><a href="tlg0059.tlg032.perseus-grc2.html">Critias</a><span class="tlg-chip">tlg032</span></td>
+                <td class="col-desc"><strong>고유명사:</strong> <span lang="grc">μούσας → Μούσας</span> 대문자화</td>
+                <td class="col-loc">108c3</td>
+                <td class="col-date">2026-12-22</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="3"><a href="tlg0059.tlg034.perseus-grc2.html">Laws</a><span class="tlg-chip">tlg034</span></td>
+                <td class="col-desc"><strong>단어·철자 오류:</strong> Burnet OCT 원판 악센트 오식 교정 (<span lang="grc">ἔπειπερ → ἐπείπερ</span>)</td>
+                <td class="col-loc">778b5</td>
+                <td class="col-date" rowspan="3">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>고유명사:</strong> <span lang="grc">μούσας → Μούσας</span> 5곳 대문자화</td>
+                <td class="col-loc">653d3, 656c2, 665a5, 672d2, 775b4</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>절 경계:</strong> 스테파누스 836/836a 마일스톤을 <span lang="grc">ταχθέντα—</span> 뒤 <span lang="grc">τό</span> 앞으로 정렬</td>
+                <td class="col-loc">836a1</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work"><a href="tlg0059.tlg035.perseus-grc2.html">Epinomis</a><span class="tlg-chip">tlg035</span></td>
+                <td class="col-desc"><strong>고유명사:</strong> <span lang="grc">ἀφροδίτης → Ἀφροδίτης</span> 대문자화</td>
+                <td class="col-loc">987b3</td>
+                <td class="col-date">2026-12-22</td>
+              </tr>
+              </tbody>
+              <tbody class="errata-group">
+              <tr>
+                <td class="col-work" rowspan="3"><a href="tlg0059.tlg036.perseus-grc2.html">Letters</a><span class="tlg-chip">tlg036</span></td>
+                <td class="col-desc"><strong>단어·철자 오류:</strong> <span lang="grc">πετὲ → ποτὲ</span> 교정</td>
+                <td class="col-loc">351c2</td>
+                <td class="col-date" rowspan="3">2026-12-22</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>기식·악센트:</strong> 이중 기식 및 Beta Code 괄호 오변환을 Burnet OCT 원판대로 복원 (<span lang="grc">ʽἁ̓ντιλέγεται … Πλάτωνος.ʼ → (ἀντιλέγεται … Πλάτωνος.)</span>)</td>
+                <td class="col-loc">359e3</td>
+              </tr>
+              <tr>
+                <td class="col-desc"><strong>고유명사:</strong> 21곳 대문자화 (<span lang="grc">Δίων</span> 19곳, <span lang="grc">Κέβητος</span> 2곳)</td>
+                <td class="col-loc">323d10–362e8 (19곳); 363a3, 363a5</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="work-section" id="sec-burnet">
+        <div class="sec-head">
+          <h2><span class="sec-num">02</span> Burnet OCT 행 번호 전집 주입 및 PDF 정밀 검수</h2>
+          <span class="sec-en">36편 · 71,652행 · 783개 절 검수</span>
+        </div>
+        <p class="sec-lead">
+          기존 Perseus XML에는 스테파누스 절(예: <code>350a</code>)까지만 표시되어 있어 학술 인용 시 널리 사용되는 행 번호(예: <code>350a4</code>)를 확인할 수 없었습니다. 본 아카이브는 John Burnet의 옥스퍼드 고전 총서(<em>Platonis Opera</em>, Tomi I–V, 6책) 스캔 PDF를 기준으로 전 36편 <strong>71,652행</strong> 전체에 <code>&lt;milestone unit="line" ed="Burnet" n="..."/&gt;</code>을 주입하고 다단계 전수 감사를 마쳤습니다.
+        </p>
+
+        <div class="pipeline-steps">
+          <div class="step-card">
+            <span class="step-tag">STEP 1 · OCR 정렬</span>
+            <h4>연속 어절(n-gram) 대조 정렬</h4>
+            <p>Internet Archive DjVu 텍스트와 Perseus XML을 권별·절별로 3–5어절 묶음 단위로 대조해 정렬했습니다. 인쇄본 줄 끝에서 하이픈으로 갈린 단어는 다시 합쳐 XML과 비교하되, 단어 중간 분할을 피하기 위해 기본적으로 앞줄에 붙이고(뒷줄이 잘린 조각 하나로만 끝날 때는 행번호 소실을 막기 위해 뒷줄에 배정), OCR에서 라틴 문자로 깨진 화자 약어(<span lang="grc">ΣΩ.</span> → <code>EQ.</code> 등)도 보정해 매칭했습니다.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">STEP 2 · XML 구조 보정</span>
+            <h4>삭제어구 · 짧은 응답 · 줄표 보정</h4>
+            <p>OCR 단어 대조만으로는 줄바꿈이 어긋나기 쉬운 구간을 XML 구조 정보로 보정했습니다. 본문에 각괄호(<code>[…]</code>)로 인쇄되는 삭제어구(<code>&lt;del&gt;</code>)도 빠짐없이 대조에 포함하고, OCR에서 자주 소실되는 짧은 응답 행(<code>&lt;milestone unit="para"/&gt;</code> 직후)과 공백 없이 붙은 대화 줄표(<code>—</code>) 앞뒤의 줄바꿈 위치를 바로잡았습니다.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">STEP 3 · 이상 사례 전수 검수</span>
+            <h4>의심 사례 추출 &amp; 원본 PDF 대조</h4>
+            <p>행번호 연번 오류, 절의 첫·끝에 한 단어만 외따로 떨어진 행, 화자 표기(<code>&lt;label&gt;</code>)나 줄표 뒤 1어절 밀림, 지나치게 길거나 짧은 행 등 의심 사례를 자동 추출해 Burnet OCT 원본 PDF와 직접 대조·수정했습니다.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">STEP 4 · 검수 결과 고정</span>
+            <h4>783개 절 수동 검수 확정</h4>
+            <p>원본 PDF 대조를 마친 34편 783개 절(6,762행 — 70자 이상 14건·65–69자 233건·10자 미만 단편 43건, 줄표 결합 50자 이상 153건·50자 미만 16건·스테파누스 경계 16건, 문단 말미 62–64자 13건 전수 검토 포함)의 행 위치를 <a href="https://github.com/classicaholic/Plato/blob/main/manual_pdf_overrides.json" target="_blank" rel="noopener noreferrer"><code>manual_pdf_overrides.json</code></a>에 전후 단어 기준으로 고정해 재실행 시에도 100% 동일하게 재현되도록 하고, 6권 PDF와 XML을 묶은 <a href="oct.html"><code>oct.html</code></a>을 구축했습니다.</p>
+          </div>
+        </div>
+
+        <div class="check-pills" aria-label="Corpus integrity checks">
+          <span class="check-pill">✓ XML 문법 오류 · 단어 중간 분할 0건</span>
+          <span class="check-pill">✓ &lt;del&gt; 첫머리 행번호 오배치 0건</span>
+          <span class="check-pill">✓ 행번호 연번 불일치 · 중복 · 빈 행 0건</span>
+          <span class="check-pill">✓ &lt;para/&gt; 직후 행번호 누락 0건</span>
+          <span class="check-pill">✓ 절 경계 고립 오분할 0건</span>
+        </div>
+
+        <div class="note-banner">
+          <strong>검증 원칙:</strong> 모든 원문 교정과 행 번호 수정은 John Burnet의 Oxford Classical Texts 6책 원판 PDF를 직접 대조해 확정했으며, 자동화 스크립트(<a href="https://github.com/classicaholic/Plato/blob/main/inject_burnet_lines_to_xml.py" target="_blank" rel="noopener noreferrer"><code>inject_burnet_lines_to_xml.py</code></a>, <a href="https://github.com/classicaholic/Plato/blob/main/xml_to_html_plato.py" target="_blank" rel="noopener noreferrer"><code>xml_to_html_plato.py</code></a>)와 수동 잠금 파일(<a href="https://github.com/classicaholic/Plato/blob/main/manual_pdf_overrides.json" target="_blank" rel="noopener noreferrer"><code>manual_pdf_overrides.json</code></a>)을 통해 동일한 판본(<code>v.2026.12.22</code>)을 100% 재현할 수 있습니다. 원본 Perseus XML 대비 비공백 문자 차이는 의도된 핵심 원문 교정 203건(27편 — 탈락 어절 4건, 단어·철자 오류 16건, 기식·악센트 35건, 고유명사 122건, 구두점 오류 3건, 잔여 문자 제거 19건, <em>Apology</em> 말줄임표 4건), 특수기호 통일 511건(아포스트로피 510건[<em>Phaedo</em> 509·<em>Meno</em> 1; <code>’</code>/<code>᾽</code> → <code>ʼ</code> U+02BC] 및 <em>Ion</em> 539b3 이중 하이픈 <code>-- → —</code> 1건), 그리고 <code>&lt;bibl&gt;</code> 인용 출처 정규화 14건(6편) 외 0건으로 검증되었으며, 별도로 누락 공백 복원 7건(4편 — <em>Philebus</em> 1·<em>Theaetetus</em> 1·<em>Charmides</em> 1·<em>Protagoras</em> 4)과 TEI 구조 정비 9건(절 경계 6·태그 정비 3[<em>Cratylus</em> 1·<em>Sophist</em> 1·<em>Charmides</em> 1])을 적용했습니다. 행번호 주입 시 인쇄본 줄 끝에서 하이픈으로 갈린 단어는 스테파누스 경계와의 일관성과 단어 검색 편의를 위해 기본적으로 앞줄에 붙이되, 다음 줄이 그 잘린 조각 하나로만 끝나는 예외적인 경우에는 행번호가 사라지지 않도록 뒷줄에 배정하는 원칙을 적용했습니다.
+        </div>
+      </section>
+
+      <section class="work-section" id="sec-narrative">
+        <div class="sec-head">
+          <h2><span class="sec-num">03</span> 액자 서사 구조 자동 분석 및 중첩 발화 시각화</h2>
+          <span class="sec-en">1,051곳 병합 · 2,383개 중첩 발화</span>
+        </div>
+        <p class="sec-lead">
+          <em>Protagoras</em>, <em>Euthydemus</em>, <em>Lysis</em>, <em>Charmides</em>, <em>Parmenides</em>처럼 XML에 중첩 <code>&lt;said&gt;</code> 구조가 포함된 액자식 서사 대화편에서는 서술자의 1차 이야기와 과거의 직접 발화가 겹쳐 원문을 읽기 어렵습니다. 본 아카이브는 변환기(<a href="https://github.com/classicaholic/Plato/blob/main/xml_to_html_plato.py" target="_blank" rel="noopener noreferrer"><code>xml_to_html_plato.py</code></a>)를 통해 XML 트리를 사전 분석하고 대화 구조를 입체적으로 시각화합니다(원본 XML에 중첩 <code>&lt;said&gt;</code>가 없는 <em>Republic</em>·<em>Phaedo</em>·<em>Symposium</em> 등은 현재 일반 대화편으로 렌더링되며 추후 화자 표기를 단계적으로 보완할 예정입니다).
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h3>페이지 경계 병합 및 서사 유형 자동 판별</h3>
+            <ul>
+              <li><strong><code>rend="merge"</code> 자동 병합:</strong> Perseus XML이 스테파누스 쪽(<code>&lt;div&gt;</code>) 경계에서 기계적으로 끊어 놓은 동일 화자 발화 <strong>1,051곳</strong>을 변환 전 XML 트리 단계에서 자연스럽게 결합</li>
+              <li><strong>3종 대화 유형 자동 분류:</strong> XML 중첩 <code>&lt;said&gt;</code> 구조와 1인칭 서술 표지 기준으로 36편을 <code>flat / dramatic</code>(31편), <code>3rd-person narrated</code>(2편 — <em>Parmenides</em>·<em>Charmides</em>), <code>1st-person narrated</code>(3편 — <em>Protagoras</em>·<em>Euthydemus</em>·<em>Lysis</em>)로 자동 판별해 맞춤 규칙 적용</li>
+              <li><strong>따옴표 없는 계층 가독성:</strong> 번잡한 겹따옴표 대신 <code>[1차 화자]</code>(검정) vs <code>(중첩 화자)</code>(부드러운 회색 명도 대비)로 <strong>2,383개</strong> 중첩 <code>&lt;said&gt;</code> 발화를 구분</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h3>비태그 과거 발화 추정 및 서술자 삽입구 복원</h3>
+            <ul>
+              <li><strong>비태그 1인칭 발화 추정 (582곳):</strong> Perseus 원본에 <code>&lt;said&gt;</code> 태그가 누락된 소크라테스 등의 과거 직접 발화를 1인칭 발화동사(<span lang="grc">εἶπον, ἔφην, ἠρόμην</span>), 중첩 상대방 호격(<span lang="grc">ὦ ...</span>), 대화 줄표 규칙으로 자동 감지해 점선 밑줄 <code>(화자)</code>로 표시</li>
+              <li><strong>서술자 삽입구(inquit) 검정 복원 (322곳):</strong> 중첩 발화(회색) 내부에 삽입된 <span lang="grc">ἦν δʼ ἐγώ</span>, <span lang="grc">ἦ δʼ ὅς</span>, <span lang="grc">ἔφη ὁ Χαρμίδης</span> 등을 검정색(<code>.inquit-l1</code>)으로 복원해 서술 층위를 즉각 구분</li>
+              <li><strong>동격 주어 삽입구 통합 및 마일스톤 경계 판별:</strong> <span lang="grc">ἦ δʼ ὅς, ὁ Χαρμίδης,</span>처럼 동사구 뒤에 쉼표로 이어지는 동격 주어를 하나의 삽입구로 묶어 처리하고, Burnet 행 마일스톤을 가로지르는 3인칭 응답(<span lang="grc">οὐκ … ἔφη.</span>)과 빈 <code>&lt;said direct="false"&gt;</code> 구간의 화자 전환·줄바꿈을 정확히 유지하며 줄 첫머리 불필요한 대화 줄표를 정리</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="visual-demo" aria-label="Visual hierarchy example">
+          <div class="demo-caption">시각화 예시 (서사 대화편 계층 표현 — Protagoras 349e3–4)</div>
+          <div>
+            <span class="demo-ms">{349e}</span><span class="demo-bline">{3}</span>
+            <span class="demo-nested"><span class="demo-spk-nested">(Πρωταγόρας)</span> <span lang="grc">καὶ ἴτας γε,</span></span>
+            <span class="demo-inquit" lang="grc">ἔφη,</span>
+            <span class="demo-nested" lang="grc">ἐφʼ ἃ οἱ πολλοὶ φοβοῦνται ἰέναι.</span>
+          </div>
+          <div>
+            <span class="demo-bline">{4}</span>
+            <span class="demo-nested"><span class="demo-spk-inf">(Σωκράτης)</span> <span lang="grc">φέρε δή, τὴν ἀρετὴν καλόν τι φῂς εἶναι...</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="work-section" id="sec-reader">
+        <div class="sec-head">
+          <h2><span class="sec-num">04</span> 독서 인터페이스 구축 · 고전 인용 출처 정규화</h2>
+          <span class="sec-en">삭제어구 403건 · 인용 178건 · 39개 출처</span>
+        </div>
+        <p class="sec-lead">
+          원문 정독, 번역 작업, 문헌 연구를 하나의 화면에서 매끄럽게 수행할 수 있도록 독서 인터페이스를 구축했습니다. 비평 기호는 선택적으로 표시하거나 숨길 수 있으며, 정규화된 고전 인용 출처를 바로 활용할 수 있습니다.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h3>독서 도구 &amp; 비평 기호 시각화</h3>
+            <ul>
+              <li><strong>장편 상단 이동 바:</strong> <em>Republic</em>(Book 1–10), <em>Laws</em>(Book 1–12), <em>Letters</em>(Letter 1–13), <em>Apology</em>(<code>Speech 1–3</code>)에 권·편별 상단 고정 이동 바 자동 생성</li>
+              <li><strong>TEI 비평 요소 표시:</strong> <code>&lt;del&gt;</code>(403건), <code>&lt;add&gt;</code>(197건), <code>&lt;gap&gt;</code>(28건), <code>&lt;cit&gt;</code>(43건), 운문 시행 <code>&lt;l&gt;</code>(318행)을 색상·괄호·호버 툴팁(<code>data-tip</code>)으로 표현</li>
+              <li><strong>원클릭 보기 전환:</strong> <code>Clean</code>(비평 기호 숨김), <code>Hide [del]</code>(삭제어구 숨김), <code>Stephanus | Burnet</code>(행 번호 토글), <code>Narrow / Wide</code>(1060px ↔ 1320px 폭 전환, 설정 자동 저장)</li>
+              <li><strong>이중 언어 범례 &amp; 메타데이터:</strong> 영·한 대칭 범례 및 <code>teiHeader</code>(등장인물·서지·Revision History·원본 XML 링크) 제공</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h3>고전 인용 출처(<code>&lt;bibl&gt;</code>) 정규화</h3>
+            <ul>
+              <li><strong>그리스 문자 오변환 복구 (XML 직접 정규화 14건 포함):</strong> Perseus XML <code>&lt;bibl&gt;</code>에 남아 있던 그리스 문자·약어 오기 14건(<em>Crito</em>·<em>Phaedo</em>·<em>Cratylus</em>·<em>Theaetetus</em>·<em>Charmides</em>·<em>Protagoras</em>; <span lang="grc">ηομ. ιλ./οδ.</span> → <code>Hom. Il./Od.</code>, <span lang="grc">ηες. ωδ</span> → <code>Hes. WD</code>)을 XML 원문 단계에서 직접 교정하고 전집 178건의 표기를 표준 영문으로 정규화</li>
+              <li><strong>약어 편차 통합:</strong> <code>frg.</code>, <code>Frag.</code>, <code>frr.</code>, 마침표·공백 차이를 표준 키로 통합해 <strong>39개 고전 출처</strong> 목록 자동 생성</li>
+              <li><strong>원클릭 인용 검색:</strong> <code>index.html</code> 영문 검색(<code>abc</code>) 포커스 시 39개 고전 출처 목록이 펼쳐지며 클릭 한 번으로 해당 인용 구절을 전집 검색</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="work-section" id="sec-search">
+        <div class="sec-head">
+          <h2><span class="sec-num">05</span> 전집 검색 · 표제어(Lemma) 검색 · Beta Code 입력기</h2>
+          <span class="sec-en">8,559절 · Morpheus + Diorisis</span>
+        </div>
+        <p class="sec-lead">
+          문헌 연구 시 어휘 용례와 출현 빈도를 다양한 조건으로 탐색할 수 있도록 검색 기능을 강화했습니다. 별도 DB 서버 없는 정적(Static) 웹 환경에서도 플라톤 전집 8,559절 전체와 개별 대화편 본문을 지연 없이 탐색할 수 있도록 경량 전집 인덱스(<code>search_index.js</code>)와 표제어 기반 형태소 확장 검색을 결합했습니다.
+        </p>
+
+        <div class="feature-grid cols-3">
+          <div class="feature-box">
+            <h3>Lemma Search (Morpheus + Diorisis)</h3>
+            <ul>
+              <li><strong>이중 형태소 확장:</strong> 자체 호스팅 Morpheus Parser API(<code>/morpheus/lookup</code>)와 <strong>Diorisis Ancient Greek Corpus</strong> 굴절형 테이블(<code>diorisis_lemmas.js</code>)을 병렬 결합해 표제어를 확장하며, 별도 서버가 없는 정적 웹 환경(GitHub Pages 등)에서도 굴절형 테이블만으로 정상 작동</li>
+              <li><strong>역색인 지원:</strong> 활용형이나 불규칙 어간(예: <span lang="grc">εἰπεῖν</span> → <span lang="grc">λέγω</span>)을 입력해도 동일 표제어의 모든 굴절형을 전집에서 일괄 검색</li>
+              <li><strong>다의 표제어 칩 필터:</strong> 동형 굴절어가 여러 표제어에 속할 때 상단 칩으로 특정 표제어만 즉시 필터링</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h3>Exact Match · 세밀한 필터링</h3>
+            <ul>
+              <li><strong>정확 일치 옵션:</strong> <code>Exact Diacritics</code>(악센트·기식 엄격 비교) 및 <code>Whole Word</code>(단어 경계 일치) 토글 제공</li>
+              <li><strong>범위 필터:</strong> 4개 시기별(Early / Middle / Late / Spurious) 및 개별 대화편 드롭다운 필터링</li>
+              <li><strong>직접 점프:</strong> 스테파누스 절 번호(예: <code>350a</code>) 입력 시 해당 절로 즉시 스크롤 이동, 본문 내 이전/다음(<code>▲/▼</code>) 하이라이트 탐색</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h3>그리스어 Beta Code 실시간 입력기</h3>
+            <ul>
+              <li><strong>별도 IME 불필요:</strong> <code>αβγ / abc</code> 토글이 켜진 상태에서 영문 키보드로 입력하면 다성조(polytonic) 그리스어와 어말 시그마(<span lang="grc">ς</span>)로 실시간 변환</li>
+              <li><strong>키맵 안내:</strong> 모음·자음 대응(<code>h</code>=η, <code>q</code>=θ, <code>w</code>=ω 등) 및 기식·악센트 조합(<code>) ( / \ = | +</code>) 툴팁 제공</li>
+              <li><strong>단축키:</strong> 어느 화면에서나 <code>/</code> 키로 검색창 즉시 포커스, <code>Esc</code>로 초기화</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer lang="en">
+      <div class="footer-left">
+        <span><b>Related Sites :</b></span>
+        <a href="https://www.alexandreia.info/" target="_blank" rel="noopener noreferrer">ALEXANDREIA</a>
+        <span>·</span>
+        <a href="https://www.alexandreia.info/Homer/" target="_blank" rel="noopener noreferrer">Homer’s Epics</a>
+        <span>·</span>
+        <a href="https://www.alexandreia.info/Lexicon/" target="_blank" rel="noopener noreferrer">Ancient Greek Lexicon</a>
+      </div>
+      <div class="footer-links">
+        <span>ALEXANDREIA Press</span>
+        <span>·</span>
+        <span>Est. 2022</span>
+        <span>·</span>
+        <a href="mailto:alexandreia.press@gmail.com">alexandreia.press@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const headerTop = document.getElementById("headerTop");
+      if (!headerTop) return;
+      function onScroll() {
+        headerTop.classList.toggle("is-scrolled", window.scrollY > 4);
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+  <!-- GoatCounter 트래킹 스크립트 -->
+  <script data-goatcounter="https://classicaholic.synology.me/count"
+          async src="//classicaholic.synology.me/count.js"></script>
+</body>
+</html>

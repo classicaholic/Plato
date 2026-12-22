@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platonis Opera (Burnet OCT) — Plato’s Dialogues - Complete Works</title>
+  <meta name="generator" content="ALEXANDREIA Press TEI-to-HTML Converter (Since 2026)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3ede0;
+      --surface: #faf6ec;
+      --border: #d5cab4;
+      --border-hover: #204468;
+      --text: #252019;
+      --text-muted: #625849;
+      --accent: #204468;
+      --accent-soft: #e6ecf0;
+      --steph: #366590;
+      --shadow: 0 1px 3px rgba(37, 32, 25, 0.06);
+      --shadow-hover: 0 4px 12px rgba(32, 68, 104, 0.12);
+      --ui-font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--ui-font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3.5rem;
+    }
+
+    /* index.html / 대화편 문서와 동일한 헤더 (제목 클릭 시 홈으로 이동) */
+    .header-top {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin: 0 -1.25rem;
+      padding: 1.25rem 1.25rem 0.9rem;
+      background-color: var(--bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .header-top.is-scrolled {
+      border-bottom-color: #c5b89e;
+      box-shadow: 0 4px 14px rgba(37, 32, 25, 0.10);
+    }
+
+    .header-top h1 {
+      margin: 0;
+      font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .header-top h1 a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.14s ease;
+    }
+
+    .header-top h1 a:hover {
+      color: var(--accent);
+    }
+
+    .header-top .subtitle {
+      margin: 0.25rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      font-family: "Noto Serif", "Noto Sans KR", Georgia, serif;
+    }
+
+    .header-top .subtitle a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .header-top .subtitle a:hover {
+      text-decoration: underline;
+    }
+
+    .header-top .subtitle .crumb-sep {
+      margin: 0 0.35rem;
+      color: #968a77;
+    }
+
+    .header-top .subtitle .crumb-current {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .site-meta-header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sources {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .source-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .source-label {
+      font-weight: 600;
+      color: var(--text);
+      min-width: 128px;
+    }
+
+    .source-val {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .sources a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .sources a:hover {
+      text-decoration: underline;
+    }
+
+    /* 3 x 2 Tomus 카드 그리드 */
+    .volumes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+      align-items: stretch;
+    }
+
+    .volume-card {
+      background: rgba(250, 246, 236, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.05rem 1.1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .volume-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .volume-title {
+      margin: 0;
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 1.14rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+
+    .volume-sub {
+      margin: 0.16rem 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.34rem 0.72rem;
+      border-radius: 7px;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #faf6ec;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-pdf:hover {
+      background: #173350;
+      border-color: #173350;
+    }
+
+    .pdf-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 0.7rem;
+      margin: 0 0 0.7rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .pdf-meta a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: var(--ui-font);
+      font-size: 0.74rem;
+    }
+
+    .pdf-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .tetralogy-block + .tetralogy-block {
+      margin-top: 0.75rem;
+    }
+
+    .tetralogy-label {
+      font-family: "Noto Serif", Georgia, serif;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #efe8d8;
+      border-radius: 5px;
+      padding: 0.2rem 0.55rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .toc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .toc-table tr {
+      border-bottom: 1px solid #e7decb;
+    }
+
+    .toc-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .toc-table td {
+      padding: 0.3rem 0.32rem;
+      vertical-align: baseline;
+    }
+
+    .toc-en {
+      font-family: "Noto Serif", Georgia, serif;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .toc-en a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .toc-en a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .alt-name {
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .toc-en.is-appendix {
+      font-weight: 400;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .toc-steph {
+      text-align: right;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--steph);
+    }
+
+    .toc-xml {
+      width: 1%;
+      text-align: right;
+      white-space: nowrap;
+      padding-left: 0.45rem !important;
+      padding-right: 0 !important;
+    }
+
+    .btn-xml {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.12rem 0.44rem;
+      border-radius: 5px;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #faf6ec;
+      text-decoration: none;
+      font-family: var(--ui-font);
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-xml:hover {
+      background: #173350;
+      border-color: #173350;
+    }
+
+    footer {
+      margin-top: 2.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .footer-left,
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .footer-links {
+      margin-left: auto;
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 1080px) {
+      .volumes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 0.95rem 2.5rem;
+      }
+      .header-top {
+        margin: 0 -0.95rem;
+        padding: 0.52rem 0.95rem;
+        gap: 0.4rem;
+      }
+      .header-top h1 {
+        font-size: 1.24rem;
+        line-height: 1.2;
+      }
+      .header-top .subtitle {
+        margin-top: 0.08rem;
+        font-size: 0.78rem;
+      }
+      .site-meta-header {
+        padding-bottom: 0.85rem;
+        margin-bottom: 1.1rem;
+      }
+      .volumes-grid {
+        grid-template-columns: 1fr;
+      }
+      .source-label {
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-top" id="headerTop" lang="en">
+      <div>
+        <h1><a href="index.html">Plato’s Dialogues - Complete Works</a></h1>
+        <p class="subtitle">
+          <a href="index.html">TLG 0059 · Πλάτωνος Ἅπαντα</a>
+          <span class="crumb-sep">&gt;</span>
+          <span class="crumb-current">Platonis Opera (Burnet OCT)</span>
+        </p>
+      </div>
+    </div>
+
+    <header class="site-meta-header" lang="en">
+      <div class="sources">
+        <div class="source-row">
+          <span class="source-label">Credit</span>
+          <span class="source-val"><a href="oct.html">Plato, Platonis Opera, ed. John Burnet (Oxford: Clarendon Press, 1900–1907)</a>. Perseus Digital Library (<a href="https://www.perseus.tufts.edu/" target="_blank" rel="noopener noreferrer">https://www.perseus.tufts.edu/</a>).</span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">Original Source</span>
+          <span class="source-val"><a href="https://github.com/PerseusDL/canonical-greekLit/tree/a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0/data/tlg0059" target="_blank" rel="noopener noreferrer">PerseusDL/canonical-greekLit (tlg0059 @ a0ba24d)</a> · <a href="https://archive.org/search?query=platonisopera+platuoft" target="_blank" rel="noopener noreferrer">Internet Archive Burnet OCT Scans</a></span>
+        </div>
+        <div class="source-row">
+          <span class="source-label">This Repository</span>
+          <span class="source-val"><a href="https://www.alexandreia.info/Plato/" target="_blank" rel="noopener noreferrer">https://www.alexandreia.info/Plato/</a> · <a href="https://github.com/classicaholic/Plato/" target="_blank" rel="noopener noreferrer">https://github.com/classicaholic/Plato/</a> · <a href="about.html">Editorial Notes</a></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="volumes-grid">
+      <section class="volume-card" id="vol-1">
+        <div class="volume-head">
+          <div>
+            <h2 class="volume-title">Tomus I</h2>
+            <p class="volume-sub">Tetralogiae I–II (1900; ed. 2, 1905)</p>
+          </div>
+          <a class="btn-pdf" href="pdf/platonisopera01platuoft.pdf" download>Download PDF</a>
+        </div>
+        <div class="pdf-meta">
+          <span>platonisopera01platuoft.pdf</span>
+          <a href="https://archive.org/details/platonisopera01platuoft" target="_blank" rel="noopener noreferrer">Archive.org ↗</a>
+        </div>
+        <div class="tetralogy-block">
+          <div class="tetralogy-label">Tetralogia I</div>
+          <table class="toc-table">
+            <tr><td class="toc-en"><a href="tlg0059.tlg001.perseus-grc1.html" title="Read Euthyphro">Euthyphro</a></td><td class="toc-steph">2a–16a</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg001.perseus-grc1.xml" download title="Download tlg0059.tlg001.perseus-grc1.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg002.perseus-grc2.html" title="Read Apology">Apology</a></td><td class="toc-steph">17a–42a</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg002.perseus-grc2.xml" download title="Download tlg0059.tlg002.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg003.perseus-grc2.html" title="Read Crito">Crito</a></td><td class="toc-steph">43a–54e</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg003.perseus-grc2.xml" download title="Download tlg0059.tlg003.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg004.perseus-grc2.html" title="Read Phaedo">Phaedo</a></td><td class="toc-steph">57a–118a</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg004.perseus-grc2.xml" download title="Download tlg0059.tlg004.perseus-grc2.xml">XML</a></td></tr>
+          </table>
+        </div>
+        <div class="tetralogy-block">
+          <div class="tetralogy-label">Tetralogia II</div>
+          <table class="toc-table">
+            <tr><td class="toc-en"><a href="tlg0059.tlg005.perseus-grc2.html" title="Read Cratylus">Cratylus</a></td><td class="toc-steph">383a–440e</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg005.perseus-grc2.xml" download title="Download tlg0059.tlg005.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg006.perseus-grc2.html" title="Read Theaetetus">Theaetetus</a></td><td class="toc-steph">142a–210d</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg006.perseus-grc2.xml" download title="Download tlg0059.tlg006.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg007.perseus-grc2.html" title="Read Sophist">Sophist</a></td><td class="toc-steph">216a–268d</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg007.perseus-grc2.xml" download title="Download tlg0059.tlg007.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg008.perseus-grc2.html" title="Read Statesman">Statesman</a></td><td class="toc-steph">257a–311c</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg008.perseus-grc2.xml" download title="Download tlg0059.tlg008.perseus-grc2.xml">XML</a></td></tr>
+          </table>
+        </div>
+      </section>
+      <section class="volume-card" id="vol-2">
+        <div class="volume-head">
+          <div>
+            <h2 class="volume-title">Tomus II</h2>
+            <p class="volume-sub">Tetralogiae III–IV (1901; ed. 2, 1910)</p>
+          </div>
+          <a class="btn-pdf" href="pdf/platonisopera02platuoft.pdf" download>Download PDF</a>
+        </div>
+        <div class="pdf-meta">
+          <span>platonisopera02platuoft.pdf</span>
+          <a href="https://archive.org/details/platonisopera02platuoft" target="_blank" rel="noopener noreferrer">Archive.org ↗</a>
+        </div>
+        <div class="tetralogy-block">
+          <div class="tetralogy-label">Tetralogia III</div>
+          <table class="toc-table">
+            <tr><td class="toc-en"><a href="tlg0059.tlg009.perseus-grc2.html" title="Read Parmenides">Parmenides</a></td><td class="toc-steph">126a–166c</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg009.perseus-grc2.xml" download title="Download tlg0059.tlg009.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg010.perseus-grc2.html" title="Read Philebus">Philebus</a></td><td class="toc-steph">11a–67b</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg010.perseus-grc2.xml" download title="Download tlg0059.tlg010.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg011.perseus-grc2.html" title="Read Symposium">Symposium</a></td><td class="toc-steph">172a–223d</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg011.perseus-grc2.xml" download title="Download tlg0059.tlg011.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg012.perseus-grc2.html" title="Read Phaedrus">Phaedrus</a></td><td class="toc-steph">227a–279c</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg012.perseus-grc2.xml" download title="Download tlg0059.tlg012.perseus-grc2.xml">XML</a></td></tr>
+          </table>
+        </div>
+        <div class="tetralogy-block">
+          <div class="tetralogy-label">Tetralogia IV</div>
+          <table class="toc-table">
+            <tr><td class="toc-en"><a href="tlg0059.tlg013.perseus-grc2.html" title="Read Alcibiades 1">Alcibiades 1</a></td><td class="toc-steph">103a–135e</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg013.perseus-grc2.xml" download title="Download tlg0059.tlg013.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg014.perseus-grc2.html" title="Read Alcibiades 2">Alcibiades 2</a></td><td class="toc-steph">138a–151c</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg014.perseus-grc2.xml" download title="Download tlg0059.tlg014.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg015.perseus-grc2.html" title="Read Hipparchus">Hipparchus</a></td><td class="toc-steph">225a–232c</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg015.perseus-grc2.xml" download title="Download tlg0059.tlg015.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg016.perseus-grc2.html" title="Read Lovers">Lovers</a></td><td class="toc-steph">132a–139a</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg016.perseus-grc2.xml" download title="Download tlg0059.tlg016.perseus-grc2.xml">XML</a></td></tr>
+          </table>
+        </div>
+      </section>
+      <section class="volume-card" id="vol-3">
+        <div class="volume-head">
+          <div>
+            <h2 class="volume-title">Tomus III</h2>
+            <p class="volume-sub">Tetralogiae V–VII (1903)</p>
+          </div>
+          <a class="btn-pdf" href="pdf/platonisopera03platuoft.pdf" download>Download PDF</a>
+        </div>
+        <div class="pdf-meta">
+          <span>platonisopera03platuoft.pdf</span>
+          <a href="https://archive.org/details/platonisopera03platuoft" target="_blank" rel="noopener noreferrer">Archive.org ↗</a>
+        </div>
+        <div class="tetralogy-block">
+          <div class="tetralogy-label">Tetralogia V</div>
+          <table class="toc-table">
+            <tr><td class="toc-en"><a href="tlg0059.tlg017.perseus-grc2.html" title="Read Theages">Theages</a></td><td class="toc-steph">121a–131a</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg017.perseus-grc2.xml" download title="Download tlg0059.tlg017.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg018.perseus-grc2.html" title="Read Charmides">Charmides</a></td><td class="toc-steph">153a–176d</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg018.perseus-grc2.xml" download title="Download tlg0059.tlg018.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg019.perseus-grc2.html" title="Read Laches">Laches</a></td><td class="toc-steph">178a–201c</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg019.perseus-grc2.xml" download title="Download tlg0059.tlg019.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg020.perseus-grc2.html" title="Read Lysis">Lysis</a></td><td class="toc-steph">203a–223b</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg020.perseus-grc2.xml" download title="Download tlg0059.tlg020.perseus-grc2.xml">XML</a></td></tr>
+          </table>
+        </div>
+        <div class="tetralogy-block">
+          <div class="tetralogy-label">Tetralogia VI</div>
+          <table class="toc-table">
+            <tr><td class="toc-en"><a href="tlg0059.tlg021.perseus-grc2.html" title="Read Euthydemus">Euthydemus</a></td><td class="toc-steph">271a–307c</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg021.perseus-grc2.xml" download title="Download tlg0059.tlg021.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg022.perseus-grc2.html" title="Read Protagoras">Protagoras</a></td><td class="toc-steph">309a–362a</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg022.perseus-grc2.xml" download title="Download tlg0059.tlg022.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg023.perseus-grc2.html" title="Read Gorgias">Gorgias</a></td><td class="toc-steph">447a–527e</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg023.perseus-grc2.xml" download title="Download tlg0059.tlg023.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg024.perseus-grc2.html" title="Read Meno">Meno</a></td><td class="toc-steph">70a–100c</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg024.perseus-grc2.xml" download title="Download tlg0059.tlg024.perseus-grc2.xml">XML</a></td></tr>
+          </table>
+        </div>
+        <div class="tetralogy-block">
+          <div class="tetralogy-label">Tetralogia VII</div>
+          <table class="toc-table">
+            <tr><td class="toc-en"><a href="tlg0059.tlg025.perseus-grc2.html" title="Read Hippias Major">Hippias Major <span class="alt-name">/ Greater Hippias</span></a></td><td class="toc-steph">281a–304e</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg025.perseus-grc2.xml" download title="Download tlg0059.tlg025.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg026.perseus-grc2.html" title="Read Hippias Minor">Hippias Minor <span class="alt-name">/ Lesser Hippias</span></a></td><td class="toc-steph">363a–376c</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg026.perseus-grc2.xml" download title="Download tlg0059.tlg026.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg027.perseus-grc2.html" title="Read Ion">Ion</a></td><td class="toc-steph">530a–542b</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg027.perseus-grc2.xml" download title="Download tlg0059.tlg027.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg028.perseus-grc2.html" title="Read Menexenus">Menexenus</a></td><td class="toc-steph">234a–249e</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg028.perseus-grc2.xml" download title="Download tlg0059.tlg028.perseus-grc2.xml">XML</a></td></tr>
+          </table>
+        </div>
+      </section>
+      <section class="volume-card" id="vol-4">
+        <div class="volume-head">
+          <div>
+            <h2 class="volume-title">Tomus IV</h2>
+            <p class="volume-sub">Tetralogia VIII (1902 / 1905)</p>
+          </div>
+          <a class="btn-pdf" href="pdf/platonisopera04platuoft.pdf" download>Download PDF</a>
+        </div>
+        <div class="pdf-meta">
+          <span>platonisopera04platuoft.pdf</span>
+          <a href="https://archive.org/details/platonisopera04platuoft" target="_blank" rel="noopener noreferrer">Archive.org ↗</a>
+        </div>
+        <div class="tetralogy-block">
+          <div class="tetralogy-label">Tetralogia VIII</div>
+          <table class="toc-table">
+            <tr><td class="toc-en"><a href="tlg0059.tlg029.perseus-grc2.html" title="Read Cleitophon">Cleitophon</a></td><td class="toc-steph">406a–410e</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg029.perseus-grc2.xml" download title="Download tlg0059.tlg029.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg030.perseus-grc2.html" title="Read Republic I–X">Republic I–X</a></td><td class="toc-steph">327a–621d</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg030.perseus-grc2.xml" download title="Download tlg0059.tlg030.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg031.perseus-grc2.html" title="Read Timaeus">Timaeus</a></td><td class="toc-steph">17a–92c</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg031.perseus-grc2.xml" download title="Download tlg0059.tlg031.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg032.perseus-grc2.html" title="Read Critias">Critias</a></td><td class="toc-steph">106a–121c</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg032.perseus-grc2.xml" download title="Download tlg0059.tlg032.perseus-grc2.xml">XML</a></td></tr>
+          </table>
+        </div>
+      </section>
+      <section class="volume-card" id="vol-5-1">
+        <div class="volume-head">
+          <div>
+            <h2 class="volume-title">Tomus V, Pars I</h2>
+            <p class="volume-sub">Tetralogia IX (Pars I): Minos, Laws I–VIII (1907)</p>
+          </div>
+          <a class="btn-pdf" href="pdf/p1platonisopera05platuoft.pdf" download>Download PDF</a>
+        </div>
+        <div class="pdf-meta">
+          <span>p1platonisopera05platuoft.pdf</span>
+          <a href="https://archive.org/details/p1platonisopera05platuoft" target="_blank" rel="noopener noreferrer">Archive.org ↗</a>
+        </div>
+        <div class="tetralogy-block">
+          <div class="tetralogy-label">Tetralogia IX (Part I)</div>
+          <table class="toc-table">
+            <tr><td class="toc-en"><a href="tlg0059.tlg033.perseus-grc2.html" title="Read Minos">Minos</a></td><td class="toc-steph">313a–321d</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg033.perseus-grc2.xml" download title="Download tlg0059.tlg033.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg034.perseus-grc2.html" title="Read Laws I–VIII">Laws I–VIII</a></td><td class="toc-steph">624a–850d</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg034.perseus-grc2.xml" download title="Download tlg0059.tlg034.perseus-grc2.xml">XML</a></td></tr>
+          </table>
+        </div>
+      </section>
+      <section class="volume-card" id="vol-5-2">
+        <div class="volume-head">
+          <div>
+            <h2 class="volume-title">Tomus V, Pars II</h2>
+            <p class="volume-sub">Tetralogia IX (Pars II), Definitions &amp; Spuria (1907)</p>
+          </div>
+          <a class="btn-pdf" href="pdf/p2platonisopera05platuoft.pdf" download>Download PDF</a>
+        </div>
+        <div class="pdf-meta">
+          <span>p2platonisopera05platuoft.pdf</span>
+          <a href="https://archive.org/details/p2platonisopera05platuoft" target="_blank" rel="noopener noreferrer">Archive.org ↗</a>
+        </div>
+        <div class="tetralogy-block">
+          <div class="tetralogy-label">Tetralogia IX (Part II)</div>
+          <table class="toc-table">
+            <tr><td class="toc-en"><a href="tlg0059.tlg034.perseus-grc2.html#book-9" title="Read Laws IX–XII">Laws IX–XII</a></td><td class="toc-steph">853a–969d</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg034.perseus-grc2.xml" download title="Download tlg0059.tlg034.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg035.perseus-grc2.html" title="Read Epinomis">Epinomis</a></td><td class="toc-steph">973a–992e</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg035.perseus-grc2.xml" download title="Download tlg0059.tlg035.perseus-grc2.xml">XML</a></td></tr>
+            <tr><td class="toc-en"><a href="tlg0059.tlg036.perseus-grc2.html" title="Read Letters">Letters</a></td><td class="toc-steph">309a–363e</td><td class="toc-xml"><a class="btn-xml" href="xml/tlg0059.tlg036.perseus-grc2.xml" download title="Download tlg0059.tlg036.perseus-grc2.xml">XML</a></td></tr>
+          </table>
+        </div>
+        <div class="tetralogy-block">
+          <div class="tetralogy-label">Appendix (PDF only)</div>
+          <table class="toc-table">
+            <tr><td class="toc-en is-appendix">Definitions</td><td class="toc-steph">411a–416a</td><td class="toc-xml"></td></tr>
+            <tr><td class="toc-en is-appendix">Spuria (De Iusto, De Virtute, Demodocus, Sisyphus, Eryxias, Axiochus)</td><td class="toc-steph">364a–406a</td><td class="toc-xml"></td></tr>
+          </table>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <footer lang="en">
+      <div class="footer-left">
+        <span><b>Related Sites :</b></span>
+        <a href="https://www.alexandreia.info/" target="_blank" rel="noopener noreferrer">ALEXANDREIA</a>
+        <span>·</span>
+        <a href="https://www.alexandreia.info/Homer/" target="_blank" rel="noopener noreferrer">Homer’s Epics</a>
+        <span>·</span>
+        <a href="https://www.alexandreia.info/Lexicon/" target="_blank" rel="noopener noreferrer">Ancient Greek Lexicon</a>
+      </div>
+      <div class="footer-links">
+        <span>ALEXANDREIA Press</span>
+        <span>·</span>
+        <span>Est. 2022</span>
+        <span>·</span>
+        <a href="mailto:alexandreia.press@gmail.com">alexandreia.press@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const headerTop = document.getElementById("headerTop");
+      if (!headerTop) return;
+      function onScroll() {
+        headerTop.classList.toggle("is-scrolled", window.scrollY > 4);
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+  <!-- GoatCounter 트래킹 스크립트 -->
+  <script data-goatcounter="https://classicaholic.synology.me/count"
+          async src="//classicaholic.synology.me/count.js"></script>
+</body>
+</html>
