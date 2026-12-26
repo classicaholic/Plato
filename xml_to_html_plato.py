@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-GreekLit TEI P5 XML -> 인터랙티브 입체 HTML 일괄 변환기 (v26)
+GreekLit TEI P5 XML -> 인터랙티브 입체 HTML 일괄 변환기 (v29)
 - 단일 XML 파일 또는 폴더 전체 일괄 변환 지원 (+ index.html, oct.html, search_index.js 생성; about.html 링크 연동)
 - Stephanus / Burnet OCT 행 번호 토글, Morpheus+Diorisis Lemma 검색, Beta Code 입력기 지원
 - Perseus div 경계 rend="merge" 자동 병합 및 첫머리 중복 para-break 제거
 - 1차/중첩 발화 따옴표 제거 (명도 대비 + 화자 표기 + 중첩 내·외부 inquit 정확 처리)
 - ἔφη ὁ <명사>, ἦ δʼ ὅς, ὁ <고유명사> 동격 주어 삽입구 통합 처리 (줄바꿈 오류 수정)
+- 마일스톤(Burnet 행 번호 등) 절단 3인칭 반응 판별, ἐδόκει/συνεχώρει/συνωμολόγει/συνεδόκει/ἐπένευσε 처리 및 단답 한정 교대 추정(dash_turn_alt) 지원
 - 영·한 대칭 범례 및 ALEXANDREIA Press Revision History 정리
 - 표준 라이브러리만 사용 (추가 설치 불필요)
 """
@@ -529,8 +530,10 @@ DIRECT_IMPERATIVE_OR_CUE_RE = re.compile(
 NARRATIVE_OPENER_RE = re.compile(
     r"^(?:"
     r"και\s+(?:ος|η|οι)\b"
+    r"|και\s+αμα\s+\S+"
     r"|και\s+εγω\s+(?:ειπον|εφην|ηρομην|απεκριναμην|υπολαβων|επιλαβομενος|εγελασα|ιδων|ακουσας|θαυμασας|γνους|επι\s+μεν)\b"
     r"|και\s+(?:ο|η)\s+\S+\s+(?:ειπεν|εφη|ηρετο|απεκρινατο|γελασας|υπελαβεν|ερυθριασας|μειδιασας|ακουσας)\b"
+    r"|(?:γελασας|μειδιασας|ερυθριασας|υπολαβων|ακουσας|θαυμασας)\s+(?:ουν|δε|δη)\s+(?:ο|η)\s+\S+"
     r"|(?:ο|η|οι)\s+(?:δε|δ[ʼ'’])\s+(?:ειπεν|εφη|ηρετο|απεκρινατο|υπελαβεν|γελασας|ερυθριασας|μειδιασας|θαυμασας|επιγελασας|ακουσας|ιδων)\b"
     r"|(?:ενταυθα\s+δη|εν\s+τουτω|μετα\s+ταυτα|ταυτα\s+(?:δε\s+)?(?:ειπων|ειποντος|ακουσας)|ειπων\s+ταυτα|ακουσας\s+δε|ως\s+δε\s+(?:ηκουσεν|ειπεν|ταυτα)|επειδη\s+δε|επει\s+δε|ηδη\s+γαρ)\b"
     r"|(?:ειπεν|εφη|η\s+δ[ʼ'’]\s+ος|ηρομην|ειπον|απεκρινατο)\b"
@@ -554,10 +557,31 @@ STRICT_NARRATION_RESUME_RE = re.compile(
 
 THIRD_PERSON_RESPONSE_RE = re.compile(
     r"^(?:"
-    r"(?:ουκ|ουχ|ου)\s+(?:εφη|ειπεν|ωμολογησεν|συνεφη|απεκρινατο|ηθελεν|εφησεν)\b"
-    r"|και\s+(?:τουτο|ταυτα|τουτον|ταυτην|παλιν|αυ|μαλα)\s+(?:συνεφη|ωμολογησεν|εφη|ειπεν|επηνεσεν|συνεδοξεν)\b"
-    r"|(?:συνεφη|ωμολογησεν|ωμολογει|συνεδοξεν|επηνεσεν|ανενευσεν|κατενευσεν|εγελασεν|εμειδιασεν|απεκρινατο)\b"
+    r"(?:ουκ|ουχ|ου)\s+(?:εφη|ειπεν?|ωμολογησεν?|ωμολογει|συνεφη|συνωμολογησεν?|συνωμολογει|συνεχωρησεν?|συνεχωρει|απεκρινατο|ηθελεν?|εφησεν?)\b"
+    r"|και\s+(?:τουτο|ταυτα|τουτον|ταυτην|παλιν|αυ|μαλα)\s+(?:(?:πασιν?|απασιν?|αυτω|αυτοις|ημιν|εκεινω)\s+)?(?:συνεφη|ωμολογησεν?|ωμολογει|συνωμολογησεν?|συνωμολογει|συνεχωρησεν?|συνεχωρει|εφη|ειπεν?|επηνεσεν?|συνεδοξεν?|συνεδοκει|εδοκει|εδοξεν?)\b"
+    r"|(?:απαντα|παντα)\s+ταυτα\s+(?:συνεδοκει|συνεδοξεν?|εδοκει|εδοξεν?|ωμολογειτο)\b"
+    r"|(?:υπερφυως|σφοδρα|μαλα)\s+(?:εδοκει|εδοξεν?|συνεδοκει|συνεφη|ωμολογει|ωμολογησεν?|συνωμολογει|συνωμολογησεν?)\b"
+    r"|και\s+ενταυθα(?:\s+ετι)?\s+(?:επενευσεν?|κατενευσεν?|ανενευσεν?|συνεφη|ωμολογησεν?)\b"
+    r"|(?:πανυ\s+)?μογις(?:\s+ενταυθα)?\s+(?:επενευσεν?|κατενευσεν?|ανενευσεν?|συνεφη|ωμολογησεν?|εφη)\b"
+    r"|ουκετι\s+ενταυθα\b"
+    r"|(?:συνεφη|ωμολογησεν?|ωμολογει|συνωμολογησεν?|συνωμολογει|συνεχωρησεν?|συνεχωρει|συνεδοξεν?|συνεδοκει|επηνεσεν?|επηνει|επενευσεν?|ανενευσεν?|κατενευσεν?|εγελασεν?|εμειδιασεν?|απεκρινατο)\b"
+    r"|(?:εδοκει|εδοκουν|εδοξεν?)(?!\s+(?:μοι|σοι|εμοι|εμοιγε)\b)(?=\s*[.;·?!]|\s+|$)"
     r")"
+)
+
+# 1차 화자 발화 직후 줄표 뒤에 태그 없이 등장한 명백한 단답 응답만 상대 화자로 교대 추정
+SHORT_INTERLOCUTOR_REPLY_RE = re.compile(
+    r"^(?:"
+    r"(?:ναι|πανυ\s+γε|πανυ\s+μεν\s+ουν|μαλιστα|ουδαμως|εγωγε|αναγκη|φαινεται|εοικεν?"
+    r"|αληθη|ουκ\s+εστιν?|εστιν?|εικος\s+γε|και\s+πολυ\s+γε|κομιδη\s+γε|ουτως|εγω\s+μεν"
+    r"|συνδοκει\s+μοι|εμοιγε\s+δοκει|καμοι|εστω|πως\s+γαρ\s+ου|τι\s+μην)\s*[.;?!·]*"
+    r"|(?:φησουσιν?|συμφησουσιν?|φαιεν\s+αν|ομολογοιεν\s+αν|ομολογησουσιν?|συνομολογοιεν\s+αν|συνομολογησουσιν?|ειποιεν\s+αν|ερουσιν?|(?:ουκ|ουχ|ου)\s+αν\s+(?:φαιεν|ομολογοιεν|ειποιεν))\s*[.·]*"
+    r")$"
+)
+
+# 단락 전환 직후 소크라테스 자신의 가상 문답(φήσω, φαίην ἄν) 및 직접 명령문 표지
+PARA_HYPOTHETICAL_SPEECH_RE = re.compile(
+    r"(?:,\s*(?:φησω|φησομεν|φαιην\s+αν|φαιμεν\s+αν)(?=\s*[,.;·?!]|$)|\b(?:αποκρινασθε|ακουετε\s+δη)\b)"
 )
 
 SHORT_INQUIT_RE = re.compile(
@@ -1041,6 +1065,8 @@ class TEIHTMLConverter:
         self.span_targets: dict[str, str] = {}
         self.last_speaker_by_depth: dict[int, str] = {}
         self.active_speaker_by_depth: dict[int, str] = {}
+        self.last_other_nested_speaker: str = ""
+        self.inferred_nested_speaker: str = ""
         self.after_nested_said: bool = False
         self.pending_dash_after_nested: bool = False
         self.after_para_milestone: bool = False
@@ -1481,6 +1507,9 @@ class TEIHTMLConverter:
         if in_quote or not self.has_nested_said:
             return "none"
         if self.in_inferred_nested_turn:
+            main_speaker = self.active_speaker_by_depth.get(1, "")
+            if self.inferred_nested_speaker and main_speaker and self.inferred_nested_speaker != main_speaker:
+                return "all"
             return "fp"
         if said_depth < 2:
             return "none"
@@ -1622,6 +1651,8 @@ class TEIHTMLConverter:
         norm = clean_ws(strip_greek_diacritics(text))
         if DIRECT_IMPERATIVE_OR_CUE_RE.match(norm):
             return True
+        if PARENTHETICAL_FP_INQUIT_RE.search(norm) or PARA_HYPOTHETICAL_SPEECH_RE.search(norm):
+            return True
         if extract_vocative_tokens(text[:80]):
             return True
         return False
@@ -1718,15 +1749,18 @@ class TEIHTMLConverter:
         rule_key: str,
         reason: str = "과거 발화 추정",
         same_line: bool = False,
+        speaker_override: str = "",
     ) -> None:
         outer_speaker = self.active_speaker_by_depth.get(1, "")
-        show_speaker = bool(outer_speaker and self.last_speaker_by_depth.get(2) != outer_speaker)
-        if outer_speaker:
-            self.last_speaker_by_depth[2] = outer_speaker
+        target_speaker = speaker_override or outer_speaker
+        show_speaker = bool(target_speaker and self.last_speaker_by_depth.get(2) != target_speaker)
+        if target_speaker:
+            self.last_speaker_by_depth[2] = target_speaker
             self._reset_deeper_speakers(2)
 
         self.rule_counts[rule_key] += 1
         self.in_inferred_nested_turn = True
+        self.inferred_nested_speaker = target_speaker
         self.after_nested_said = False
         self.pending_dash_after_nested = False
         self.after_para_milestone = False
@@ -1734,11 +1768,12 @@ class TEIHTMLConverter:
 
         brk = "" if same_line else "<span class='turn-break'></span>"
         if show_speaker:
-            tip = f"추정 1차 화자 ({outer_speaker}) — 원본 XML에 <said> 태그 없음 ({reason})"
+            role_label = "추정 상대 화자" if speaker_override else "추정 1차 화자"
+            tip = f"{role_label} ({target_speaker}) — 원본 XML에 <said> 태그 없음 ({reason})"
             parts.append(
                 f"{brk}<span class='said-l2-inferred'>"
                 f"<span class='speaker-self-inferred' data-tip='{esc(tip)}'>"
-                f"({esc(outer_speaker)})</span> "
+                f"({esc(target_speaker)})</span> "
             )
         else:
             lead_sp = " " if same_line else ""
@@ -1748,6 +1783,7 @@ class TEIHTMLConverter:
         if not self.in_inferred_nested_turn:
             return
         self.in_inferred_nested_turn = False
+        self.inferred_nested_speaker = ""
 
         idx = len(parts) - 1
         while idx >= 0:
@@ -1794,30 +1830,34 @@ class TEIHTMLConverter:
                 continue
 
             is_last = s_idx == last_idx
-            combined = sent + (peek_after if (is_last and peek_after) else "")
+            needs_peek = bool(is_last and peek_after and not re.search(r"[.;?!]\s*$", sent))
+            combined = append_text_with_space(sent, peek_after) if needs_peek else sent
             prefix_break = "<span class='turn-break'></span>" if (s_idx == 0 and force_break_first) else ""
 
             # A. 이미 추정 중첩 발화 안에 있는 경우
             if self.in_inferred_nested_turn:
+                active_inq = self._inquit_highlight_mode(1, in_quote)
                 if (
-                    (self._has_outer_vocative(sent) and not self._has_nested_vocative(sent))
+                    (self._has_outer_vocative(combined) and not self._has_nested_vocative(combined))
                     or (
-                        is_strict_narration_resume(sent)
-                        and not has_parenthetical_fp_inquit(sent)
-                        and not self._has_nested_vocative(sent)
+                        is_strict_narration_resume(combined)
+                        and not has_parenthetical_fp_inquit(combined)
+                        and not self._has_nested_vocative(combined)
                     )
                 ):
                     self._close_inferred_turn(parts)
+                    if is_third_person_response(combined):
+                        self._reset_deeper_speakers(1)
                     prefix_break = "<span class='turn-break'></span>"
                 else:
                     trail_split = split_trailing_fp_inquit_narration(sent)
                     if trail_split:
                         sp_part, nr_part = trail_split
-                        parts.append(self._render_text(sp_part, highlight_inquit=inferred_inq))
+                        parts.append(self._render_text(sp_part, highlight_inquit=active_inq))
                         self._close_inferred_turn(parts)
                         parts.append(" " + self._render_text(nr_part.lstrip(), highlight_inquit=False))
                         continue
-                    parts.append(self._render_text(sent, highlight_inquit=inferred_inq))
+                    parts.append(self._render_text(sent, highlight_inquit=active_inq))
                     continue
 
             # B. 서술문(검정) 상태
@@ -1900,7 +1940,7 @@ class TEIHTMLConverter:
                     continue
 
             intro_later_in_peek = bool(
-                is_last and peek_after and find_fp_intro_split(peek_after, allow_comma=True)
+                needs_peek and find_fp_intro_split(peek_after, allow_comma=True)
             )
 
             # 원칙 2-A: 삽입형 1인칭 발화 동사 (', ἔφην,' / ', ἔφην ἐγώ' / ', ἦν δʼ ἐγώ <분사>')
@@ -1961,6 +2001,13 @@ class TEIHTMLConverter:
             parts.append(f"<span class='turn-break'></span>{self._render_text(rest.lstrip(), highlight_inquit=False)}")
             return
 
+        # 마일스톤(Stephanus/Burnet 행 번호)에 문장이 잘린 경우 첫 문장 완성본으로 선행 판별
+        rest_first = (
+            rest
+            if (not peek_after or re.search(r"[.;?!]", rest))
+            else append_text_with_space(rest, peek_after)
+        )
+
         # 1) 1인칭 발화 도입 동사 + 방백(—...—) 또는 가운뎃점(·)
         fp_main = find_fp_intro_split(rest, allow_comma=False)
         if fp_main:
@@ -1976,27 +2023,48 @@ class TEIHTMLConverter:
             )
             return
 
-        # 2) 3인칭 서술 도입(—καὶ ὃς...) 또는 짧은 3인칭 반응(—ἔφη. / —οὐκ ἔφη. / —συνέφη ὁ Πρωταγόρας.)
-        if is_narrative_opener(rest) or is_third_person_response(rest):
+        # 2) 3인칭 서술 도입(—καὶ ὃς...) 또는 짧은 3인칭 반응(—ἐδόκει. / —οὐκ {6} ἔφη. / —καὶ τοῦτο {5} συνέφη.)
+        if is_narrative_opener(rest_first) or is_third_person_response(rest_first):
             self._close_inferred_turn(parts)
             self._reset_deeper_speakers(1)
-            self.after_nested_said = True
+            self.after_nested_said = False
             self.pending_dash_after_nested = False
             self.last_nested_ended_with_comma = False
             self._process_narration_sentences(
                 parts, rest.lstrip(), peek_after=peek_after, force_break_first=True, in_quote=in_quote
             )
+            if not self.in_inferred_nested_turn and self.last_text_ended_with_sentence_punct:
+                self.after_nested_said = True
             return
 
         # 3) 외곽 청자 방백이면 서술문 유지
-        if self._has_outer_vocative(rest) and not self._has_nested_vocative(rest):
+        if self._has_outer_vocative(rest_first) and not self._has_nested_vocative(rest_first):
             self._close_inferred_turn(parts)
             parts.append(f"<span class='turn-break'></span>{self._render_text(rest.lstrip(), highlight_inquit=False)}")
             return
 
-        # 4) 줄표 뒤 비태그 과거 발화 -> (1차화자) + 밝은 회색 본문 (직전 줄표 제거)
+        # 4) 줄표 뒤 비태그 과거 발화 -> 원칙적으로 (1차화자), 명백한 3인칭 삽입구 또는 단답 응답(ναί./πάνυ γε. 등)에 한해 상대 화자 교대 추정
+        outer_speaker = self.active_speaker_by_depth.get(1, "")
+        rest_first_norm = clean_ws(strip_greek_diacritics(rest_first))
+        has_3p_attr = bool(THIRD_PERSON_ATTRIBUTION_RE.search(rest_first_norm))
+        is_short_reply = bool(SHORT_INTERLOCUTOR_REPLY_RE.fullmatch(rest_first_norm))
+        speaker_override = ""
+        if (
+            outer_speaker
+            and self.last_other_nested_speaker
+            and not has_parenthetical_fp_inquit(rest_first)
+            and not self._has_nested_vocative(rest_first)
+            and (has_3p_attr or (self.last_speaker_by_depth.get(2) == outer_speaker and is_short_reply))
+        ):
+            speaker_override = self.last_other_nested_speaker
+
         self._close_inferred_turn(parts)
-        self._open_inferred_turn(parts, "dash_turn", reason="줄표 뒤 과거 발화 추정")
+        self._open_inferred_turn(
+            parts,
+            "dash_turn_alt" if speaker_override else "dash_turn",
+            reason="줄표 뒤 미태그 상대 응답 교대 추정" if speaker_override else "줄표 뒤 과거 발화 추정",
+            speaker_override=speaker_override,
+        )
         self._process_narration_sentences(parts, rest.lstrip(), peek_after=peek_after, in_quote=in_quote)
 
     def _process_after_nested_first_piece(
@@ -2980,6 +3048,11 @@ class TEIHTMLConverter:
             else:
                 self.active_speaker_by_depth.pop(next_depth, None)
 
+            if next_depth == 1:
+                self.last_other_nested_speaker = ""
+            elif next_depth == 2 and speaker and speaker != self.active_speaker_by_depth.get(1, ""):
+                self.last_other_nested_speaker = speaker
+
             show_speaker = False
             if speaker:
                 prev_speaker = self.last_speaker_by_depth.get(next_depth)
@@ -2995,6 +3068,7 @@ class TEIHTMLConverter:
             self.pending_dash_after_nested = False
             self.after_para_milestone = False
             self.in_inferred_nested_turn = False
+            self.inferred_nested_speaker = ""
             self._reset_last_text_state()
 
             inner = strip_inner_edge_spaces(
@@ -3022,6 +3096,7 @@ class TEIHTMLConverter:
                 self.after_para_milestone = False
                 self.last_nested_ended_with_comma = False
                 self.in_inferred_nested_turn = False
+                self.inferred_nested_speaker = ""
 
             tip = f"said (depth={next_depth}" + (f", {format_attrs(elem)}" if elem.attrib else "") + ")"
             turn_break = "<span class='turn-break'></span>" if show_speaker else ""
@@ -3076,6 +3151,8 @@ class TEIHTMLConverter:
 
             if is_nested_speech_q:
                 speaker = q_who or outer_speaker
+                if speaker and outer_speaker and speaker != outer_speaker:
+                    self.last_other_nested_speaker = speaker
                 show_speaker = False
                 if speaker and self.last_speaker_by_depth.get(2) != speaker:
                     show_speaker = True
@@ -3092,6 +3169,7 @@ class TEIHTMLConverter:
                 self.pending_dash_after_nested = False
                 self.after_para_milestone = False
                 self.in_inferred_nested_turn = False
+                self.inferred_nested_speaker = ""
                 self._reset_last_text_state()
                 inner = strip_inner_edge_spaces(
                     self.render_children(elem, said_depth=2, in_quote=in_quote)
@@ -3332,10 +3410,12 @@ class TEIHTMLConverter:
 
                 # 새 Book/Letter 시작 시 화자 표시 상태 초기화
                 self.last_speaker_by_depth.clear()
+                self.last_other_nested_speaker = ""
                 self.after_nested_said = False
                 self.pending_dash_after_nested = False
                 self.after_para_milestone = False
                 self.in_inferred_nested_turn = False
+                self.inferred_nested_speaker = ""
                 self._reset_last_text_state()
 
                 heading_html = f"<h2 class='section-anchor-head'>{esc(label)}</h2>\n"
