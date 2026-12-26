@@ -81,6 +81,7 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <change who="Byung-hwak Kim" when="2026-12-26">Corrected typo 'νεουογὸν' → 'νεουργὸν' in 495e6 per Burnet OCT (identified via corpus-wide lexical audit).</change>
       <change who="Byung-hwak Kim" when="2026-12-22">Added Burnet OCT Stephanus line milestones (unit="line" ed="Burnet"); manual Burnet OCT PDF audit (331e, 334e, 341a, 344e–345a, 376e, 395c, 440e, 475d, 518e, 533a, 602e, 607a); reinstated dropped preposition 'ἐν' in 559e1; corrected typos 'νέρους' → 'ἐνέρους' in 387c1 and 'μέτε' → 'μήτε' in 488b5; capitalized 8 proper nouns (Ἀφροδίτης 390c6, Μούσας 547a7, Ἔρωτα 574d8, Ἀνάγκης 616c4, 617b4, 617c2, 617d6, 621a1); aligned Stephanus 345/345a milestones before οὔτοι (after ἐνδείξασθαι—); corrected comma to period in 559b6 (παρέχεται, → παρέχεται.); removed stray apostrophe in 596b1 (ʼθʼέλεις → ʼθέλεις) and stray '&gt;' in 351a1, 360a1, and 394a1.</change>
       <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
       <change when="2017-09-26" who="Lisa Cerrato">improvements to CTS conversion work; various header updates</change>
@@ -7617,7 +7618,7 @@
             <milestone unit="line" ed="Burnet" n="495e3"/>καὶ μάλα, ἔφη. <milestone ed="P" unit="para"/>
             <milestone unit="line" ed="Burnet" n="495e4"/>δοκεῖς οὖν τι, ἦν δʼ ἐγώ, διαφέρειν αὐτοὺς ἰδεῖν ἀργύριον
             <milestone unit="line" ed="Burnet" n="495e5"/>κτησαμένου χαλκέως φαλακροῦ καὶ σμικροῦ, νεωστὶ μὲν ἐκ
-            <milestone unit="line" ed="Burnet" n="495e6"/>δεσμῶν λελυμένου, ἐν βαλανείῳ δὲ λελουμένου, νεουογὸν
+            <milestone unit="line" ed="Burnet" n="495e6"/>δεσμῶν λελυμένου, ἐν βαλανείῳ δὲ λελουμένου, νεουργὸν
             <milestone unit="line" ed="Burnet" n="495e7"/>ἱμάτιον ἔχοντος, ὡς νυμφίου παρεσκευασμένου, διὰ πενίαν
             <milestone unit="line" ed="Burnet" n="495e8"/>καὶ ἐρημίαν τοῦ δεσπότου τὴν θυγατέρα μέλλοντος γαμεῖν;</said></p>
           </div>

@@ -778,10 +778,10 @@
       <section class="work-section" id="sec-errata">
         <div class="sec-head">
           <h2><span class="sec-num">01</span> Textual Corrections &amp; TEI XML Normalization</h2>
-          <span class="sec-en">27 Dialogues · 203 Core Fixes + 511 Symbol Unifications</span>
+          <span class="sec-en">27 Dialogues · 204 Core Fixes + 511 Symbol Unifications</span>
         </div>
         <p class="sec-lead">
-          Unlike the regular stichic layout of the Homeric epics, Plato’s dialogues interweave rapid dramatic exchange, nested narration, and verse quotation. As a result, the upstream Perseus XML files—originally digitized through Beta Code-to-Unicode conversion—retained omitted clauses and words, word and spelling errors, diacritical corruptions, lowercased proper nouns, misaligned Stephanus section boundaries, punctuation and symbol inconsistencies, missing spaces, and stray ASCII artifacts. Through direct collation against John Burnet’s Oxford Classical Texts (OCT) and corpus-wide programmatic audits, <strong>203 core textual corrections across 27 dialogues</strong>—together with <strong>511 symbol unifications</strong> (510 elision apostrophes, 1 em-dash), <strong>7 missing-space restorations</strong>, and <strong>9 TEI structural repairs</strong> (6 section boundaries, 3 tag-markup fixes; speaker attribution supplemented separately)—have been applied and recorded in priority order in each file’s <code>&lt;revisionDesc&gt;</code> (see Section 04 for the 14 XML <code>&lt;bibl&gt;</code> citation normalizations).
+          Unlike the regular stichic layout of the Homeric epics, Plato’s dialogues interweave rapid dramatic exchange, nested narration, and verse quotation. As a result, the upstream Perseus XML files—originally digitized through Beta Code-to-Unicode conversion—retained omitted clauses and words, word and spelling errors, diacritical corruptions, lowercased proper nouns, misaligned Stephanus section boundaries, punctuation and symbol inconsistencies, missing spaces, and stray ASCII artifacts. Through direct collation against John Burnet’s Oxford Classical Texts (OCT) and corpus-wide programmatic audits (including full-corpus lexical verification via the Morpheus API), <strong>204 core textual corrections across 27 dialogues</strong>—together with <strong>511 symbol unifications</strong> (510 elision apostrophes, 1 em-dash), <strong>7 missing-space restorations</strong>, and <strong>9 TEI structural repairs</strong> (6 section boundaries, 3 tag-markup fixes; speaker attribution supplemented separately)—have been applied and recorded in priority order in each file’s <code>&lt;revisionDesc&gt;</code> (see Section 04 for the 14 XML <code>&lt;bibl&gt;</code> citation normalizations).
         </p>
 
         <div class="feature-grid cols-4">
@@ -789,7 +789,7 @@
             <h3>1. Textual &amp; Spelling Fixes</h3>
             <ul>
               <li><strong>Omitted Text (4 passages):</strong> <em>Alcibiades 1</em> 104a7 (6 words), <em>Phaedrus</em> 239a7 (3 words), <em>Protagoras</em> 346c9–10 (2 lines), <em>Republic</em> 559e1 (<span lang="grc">ἐν</span>)</li>
-              <li><strong>Word &amp; Spelling Errors (16 across 9 dialogues):</strong> <em>Cratylus</em> 397d4 (<span lang="grc">δαήμονες → θεῖν</span>), <em>Hippias Minor</em> 365b3 (<span lang="grc">πρότον → τρόπον</span>), <em>Timaeus</em> 19a9·88a7, <em>Republic</em> 387c1·488b5, <em>Laws</em> 778b5 (OCT misprint), etc.</li>
+              <li><strong>Word &amp; Spelling Errors (17 across 9 dialogues):</strong> <em>Cratylus</em> 397d4 (<span lang="grc">δαήμονες → θεῖν</span>), <em>Hippias Minor</em> 365b3 (<span lang="grc">πρότον → τρόπον</span>), <em>Timaeus</em> 19a9·88a7, <em>Republic</em> 387c1·488b5·495e6, <em>Laws</em> 778b5 (OCT misprint), etc.</li>
             </ul>
           </div>
           <div class="feature-box">
@@ -819,7 +819,7 @@
         </div>
 
         <details class="errata-details" open>
-          <summary>Detailed Log of Textual &amp; XML Corrections (27 Dialogues · Audited as of 2026-12-22)</summary>
+          <summary>Detailed Log of Textual &amp; XML Corrections (27 Dialogues · Audited as of 2026-12-26)</summary>
           <div class="errata-priority-note">
             <strong>Priority Order:</strong> Entries within each dialogue follow the exact four-category hierarchy above — <strong>① Textual &amp; Spelling Fixes</strong> (Omitted Text → Word &amp; Spelling Errors) → <strong>② Greek Orthography</strong> (Diacritics &amp; Breathings → Proper Nouns) → <strong>③ TEI Structure</strong> (Speaker Attribution → Section Boundaries → Tag Markup) → <strong>④ Symbols &amp; Spacing</strong> (Punctuation Errors → Symbol Unification → Missing Spaces → Stray Characters).
           </div>
@@ -1138,11 +1138,11 @@
                 <td class="col-work" rowspan="6"><a href="tlg0059.tlg030.perseus-grc2.html">Republic</a><span class="tlg-chip">tlg030</span></td>
                 <td class="col-desc"><strong>Omitted Text:</strong> Reinstated dropped preposition <span lang="grc">ἐν</span></td>
                 <td class="col-loc">559e1</td>
-                <td class="col-date" rowspan="6">2026-12-22</td>
+                <td class="col-date" rowspan="6">2026-12-22<br>2026-12-26</td>
               </tr>
               <tr>
-                <td class="col-desc"><strong>Word &amp; Spelling Errors:</strong> Corrected <span lang="grc">νέρους → ἐνέρους</span> and <span lang="grc">μέτε → μήτε</span></td>
-                <td class="col-loc">387c1, 488b5</td>
+                <td class="col-desc"><strong>Word &amp; Spelling Errors:</strong> Corrected <span lang="grc">νέρους → ἐνέρους</span>, <span lang="grc">μέτε → μήτε</span>, and <span lang="grc">νεουογὸν → νεουργὸν</span></td>
+                <td class="col-loc">387c1, 488b5, 495e6</td>
               </tr>
               <tr>
                 <td class="col-desc"><strong>Proper Nouns:</strong> Capitalized 8 proper nouns (<span lang="grc">Ἀφροδίτης, Μούσας, Ἔρωτα</span> 1× each; <span lang="grc">Ἀνάγκης</span> 5×)</td>
@@ -1267,7 +1267,7 @@
         </div>
 
         <div class="note-banner">
-          <strong>Verification Principles:</strong> Every textual emendation and line-break adjustment was verified directly against scanned PDFs of John Burnet’s six-volume Oxford Classical Texts. The entire release (<code>v.2026.12.22</code>) is 100% reproducible via the open-source pipeline (<a href="https://github.com/classicaholic/Plato/blob/main/inject_burnet_lines_to_xml.py" target="_blank" rel="noopener noreferrer"><code>inject_burnet_lines_to_xml.py</code></a>, <a href="https://github.com/classicaholic/Plato/blob/main/xml_to_html_plato.py" target="_blank" rel="noopener noreferrer"><code>xml_to_html_plato.py</code></a>) and the locked audit file (<a href="https://github.com/classicaholic/Plato/blob/main/manual_pdf_overrides.json" target="_blank" rel="noopener noreferrer"><code>manual_pdf_overrides.json</code></a>). Non-whitespace divergences from the upstream Perseus XML consist exclusively of 203 documented core textual corrections across 27 works (4 omitted-text restorations, 16 word and spelling errors, 35 diacritical and breathing fixes, 122 proper-noun capitalizations, 3 punctuation errors, 19 stray character removals, and 4 <em>Apology</em> ellipses), 511 symbol unifications (510 elision apostrophes [<em>Phaedo</em> 509, <em>Meno</em> 1; <code>’</code>/<code>᾽</code> → <code>ʼ</code> U+02BC] and 1 double-hyphen em-dash in <em>Ion</em> 539b3 [<code>-- → —</code>]), and 14 <code>&lt;bibl&gt;</code> citation normalizations across 6 works, with zero unintended alterations; 7 missing-space restorations across 4 works (<em>Philebus</em> 1, <em>Theaetetus</em> 1, <em>Charmides</em> 1, <em>Protagoras</em> 4) and 9 TEI structural repairs (6 section boundaries and 3 tag-markup fixes [<em>Cratylus</em> 1, <em>Sophist</em> 1, <em>Charmides</em> 1]) were applied separately. For end-of-line hyphenated splits, whole words attach to the preceding line by default for Stephanus consistency and full-word searchability, except where the next line contains only the trailing fragment, in which case the word is assigned to the following line to preserve Burnet line numbering.
+          <strong>Verification Principles:</strong> Every textual emendation and line-break adjustment was verified directly against scanned PDFs of John Burnet’s six-volume Oxford Classical Texts. The entire release (<code>v.2026.12.26</code>) is 100% reproducible via the open-source pipeline (<a href="https://github.com/classicaholic/Plato/blob/main/inject_burnet_lines_to_xml.py" target="_blank" rel="noopener noreferrer"><code>inject_burnet_lines_to_xml.py</code></a>, <a href="https://github.com/classicaholic/Plato/blob/main/xml_to_html_plato.py" target="_blank" rel="noopener noreferrer"><code>xml_to_html_plato.py</code></a>) and the locked audit file (<a href="https://github.com/classicaholic/Plato/blob/main/manual_pdf_overrides.json" target="_blank" rel="noopener noreferrer"><code>manual_pdf_overrides.json</code></a>). Non-whitespace divergences from the upstream Perseus XML consist exclusively of 204 documented core textual corrections across 27 works (4 omitted-text restorations, 17 word and spelling errors, 35 diacritical and breathing fixes, 122 proper-noun capitalizations, 3 punctuation errors, 19 stray character removals, and 4 <em>Apology</em> ellipses), 511 symbol unifications (510 elision apostrophes [<em>Phaedo</em> 509, <em>Meno</em> 1; <code>’</code>/<code>᾽</code> → <code>ʼ</code> U+02BC] and 1 double-hyphen em-dash in <em>Ion</em> 539b3 [<code>-- → —</code>]), and 14 <code>&lt;bibl&gt;</code> citation normalizations across 6 works, with zero unintended alterations; 7 missing-space restorations across 4 works (<em>Philebus</em> 1, <em>Theaetetus</em> 1, <em>Charmides</em> 1, <em>Protagoras</em> 4) and 9 TEI structural repairs (6 section boundaries and 3 tag-markup fixes [<em>Cratylus</em> 1, <em>Sophist</em> 1, <em>Charmides</em> 1]) were applied separately. For end-of-line hyphenated splits, whole words attach to the preceding line by default for Stephanus consistency and full-word searchability, except where the next line contains only the trailing fragment, in which case the word is assigned to the following line to preserve Burnet line numbering.
         </div>
       </section>
 

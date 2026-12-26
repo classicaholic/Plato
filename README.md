@@ -8,7 +8,7 @@ A corrected TEI P5 XML corpus of all 36 works attributed to Plato (`TLG 0059`), 
 - **Publisher:** ALEXANDREIA Press
 
 ## Primary Contribution: Textual Corrections & OCT Alignment
-- **Textual & TEI XML Corrections:** Applied 203 core textual fixes across 27 works (4 omitted-text restorations, 16 word/spelling errors, 35 diacritical and breathing repairs, 122 proper-noun capitalizations, 3 punctuation fixes, 19 stray character removals, and 4 *Apology* ellipses), together with 511 symbol unifications, 7 missing-space restorations, 9 TEI structural repairs, and 14 XML `<bibl>` citation normalizations. Every modification is logged in each file’s `<revisionDesc>` and documented in `about.html`.
+- **Textual & TEI XML Corrections:** Applied 203 core textual fixes across 27 works (4 omitted-text restorations, 17 word/spelling errors, 35 diacritical and breathing repairs, 122 proper-noun capitalizations, 3 punctuation fixes, 19 stray character removals, and 4 *Apology* ellipses), together with 511 symbol unifications, 7 missing-space restorations, 9 TEI structural repairs, and 14 XML `<bibl>` citation normalizations. Every modification is logged in each file’s `<revisionDesc>` and documented in `about.html`.
 - **Burnet OCT Lineation:** Injected 71,652 `<milestone unit="line" ed="Burnet" n="..."/>` markers across all 36 works (`xml/tlg0059.tlg*.perseus-grc*.xml`) so passages can be cited and verified directly against the standard Oxford edition.
 - **Reproducible PDF Audits:** Collated and locked 783 manually verified sections (6,762 lines across 34 works) via contextual anchors in `manual_pdf_overrides.json`, enabling deterministic reproduction with `inject_burnet_lines_to_xml.py`.
 - **Canonical Filenames:** Standardized both the corrected XML (`xml/tlg0059.tlg*.perseus-grc*.xml`) and companion HTML (`tlg0059.tlg*.perseus-grc*.html`) files to Perseus canonical identifiers.
@@ -28,4 +28,4 @@ A corrected TEI P5 XML corpus of all 36 works attributed to Plato (`TLG 0059`), 
 - **Citation:** See [`CITATION.cff`](CITATION.cff) or GitHub’s **Cite this repository** button.
 
 ```text
-Kim, Byung-hwak. (2026). Plato’s Dialogues - Complete Works: Burnet OCT Line-Numbered TEI P5 XML & Digital Reading Edition (Version 2026.12.22). ALEXANDREIA Press. https://www.alexandreia.info/Plato/
+Kim, Byung-hwak. (2026). Plato’s Dialogues - Complete Works: Burnet OCT Line-Numbered TEI P5 XML & Digital Reading Edition (Version 2026.12.26). ALEXANDREIA Press. https://www.alexandreia.info/Plato/

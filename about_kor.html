@@ -780,10 +780,10 @@
       <section class="work-section" id="sec-errata">
         <div class="sec-head">
           <h2><span class="sec-num">01</span> 원문 교정 및 TEI XML 마크업 정비</h2>
-          <span class="sec-en">27개 대화편 · 본문 203건 + 특수기호 통일 511건</span>
+          <span class="sec-en">27개 대화편 · 본문 204건 + 특수기호 통일 511건</span>
         </div>
         <p class="sec-lead">
-          정형화된 서사시 구조의 호메로스 서사시 XML과 달리, 대화체·중첩 발화·인용이 얽힌 플라톤 대화편 XML에는 과거 Beta Code → Unicode 변환 및 디지털화 과정에서 남은 탈락 어절, 단어·철자 오류, 기식·악센트 오변환, 고유명사 소문자화, 스테파누스 절 경계 어긋남, 구두점 오류·특수기호 혼용, 누락 공백, 잔여 영숫자·기호가 다수 확인되었습니다. Burnet OCT 원판 대조와 전집 정밀 스캔을 통해 총 <strong>27개 대화편에서 본문 핵심 교정 203건</strong>과 함께 <strong>특수기호 통일 511건</strong>(아포스트로피 510·줄표 1), <strong>누락 공백 복원 7건</strong>, <strong>TEI 구조 정비 9건</strong>(절 경계 6·태그 정비 3, 화자 보완 별도)을 교정하고, 모든 변경 내역을 중요도 우선순위에 따라 각 XML의 <code>&lt;revisionDesc&gt;</code>에 기록했습니다(고전 인용 출처 <code>&lt;bibl&gt;</code> 14건 정규화는 04절 참조).
+          정형화된 서사시 구조의 호메로스 서사시 XML과 달리, 대화체·중첩 발화·인용이 얽힌 플라톤 대화편 XML에는 과거 Beta Code → Unicode 변환 및 디지털화 과정에서 남은 탈락 어절, 단어·철자 오류, 기식·악센트 오변환, 고유명사 소문자화, 스테파누스 절 경계 어긋남, 구두점 오류·특수기호 혼용, 누락 공백, 잔여 영숫자·기호가 다수 확인되었습니다. Burnet OCT 원판 대조와 전집 정밀 스캔(Morpheus API 전집 어휘 감사 포함)을 통해 총 <strong>27개 대화편에서 본문 핵심 교정 204건</strong>과 함께 <strong>특수기호 통일 511건</strong>(아포스트로피 510·줄표 1), <strong>누락 공백 복원 7건</strong>, <strong>TEI 구조 정비 9건</strong>(절 경계 6·태그 정비 3, 화자 보완 별도)을 교정하고, 모든 변경 내역을 중요도 우선순위에 따라 각 XML의 <code>&lt;revisionDesc&gt;</code>에 기록했습니다(고전 인용 출처 <code>&lt;bibl&gt;</code> 14건 정규화는 04절 참조).
         </p>
 
         <div class="feature-grid cols-4">
@@ -791,7 +791,7 @@
             <h3>1. 오탈자 교정</h3>
             <ul>
               <li><strong>탈락 어절 (4곳):</strong> <em>Alcibiades 1</em> 104a7(6어절), <em>Phaedrus</em> 239a7(3어절), <em>Protagoras</em> 346c9–10(2행), <em>Republic</em> 559e1(<span lang="grc">ἐν</span>)</li>
-              <li><strong>단어·철자 오류 (9편 16곳):</strong> <em>Cratylus</em> 397d4(<span lang="grc">δαήμονες → θεῖν</span>), <em>Hippias Minor</em> 365b3(<span lang="grc">πρότον → τρόπον</span>), <em>Timaeus</em> 19a9·88a7, <em>Republic</em> 387c1·488b5, <em>Laws</em> 778b5(원판 오식) 등</li>
+              <li><strong>단어·철자 오류 (9편 17곳):</strong> <em>Cratylus</em> 397d4(<span lang="grc">δαήμονες → θεῖν</span>), <em>Hippias Minor</em> 365b3(<span lang="grc">πρότον → τρόπον</span>), <em>Timaeus</em> 19a9·88a7, <em>Republic</em> 387c1·488b5·495e6, <em>Laws</em> 778b5(원판 오식) 등</li>
             </ul>
           </div>
           <div class="feature-box">
@@ -821,7 +821,7 @@
         </div>
 
         <details class="errata-details" open>
-          <summary>원문·XML 교정 상세 이력 보기 (27개 대화편 · 2026-12-22 기준 전수 대조 완료)</summary>
+          <summary>원문·XML 교정 상세 이력 보기 (27개 대화편 · 2026-12-26 기준 전수 대조 완료)</summary>
           <div class="errata-priority-note">
             <strong>교정 우선순위 정렬:</strong> 각 대화편의 세부 내역은 상단 4개 분류의 소제목과 동일한 우선순위로 정리했습니다 — <strong>① 오탈자 교정</strong>(탈락 어절 → 단어·철자 오류) → <strong>② 그리스어 표기 정비</strong>(기식·악센트 → 고유명사) → <strong>③ TEI 구조 정비</strong>(화자 보완 → 절 경계 → 태그 정비) → <strong>④ 부호·공백 정비</strong>(구두점 오류 → 특수기호 통일 → 누락 공백 복원 → 잔여 문자 제거).
           </div>
@@ -1140,11 +1140,11 @@
                 <td class="col-work" rowspan="6"><a href="tlg0059.tlg030.perseus-grc2.html">Republic</a><span class="tlg-chip">tlg030</span></td>
                 <td class="col-desc"><strong>탈락 어절:</strong> 전치사 <span lang="grc">ἐν</span> 복원</td>
                 <td class="col-loc">559e1</td>
-                <td class="col-date" rowspan="6">2026-12-22</td>
+                <td class="col-date" rowspan="6">2026-12-22<br>2026-12-26</td>
               </tr>
               <tr>
-                <td class="col-desc"><strong>단어·철자 오류:</strong> <span lang="grc">νέρους → ἐνέρους</span>, <span lang="grc">μέτε → μήτε</span> 교정</td>
-                <td class="col-loc">387c1, 488b5</td>
+                <td class="col-desc"><strong>단어·철자 오류:</strong> <span lang="grc">νέρους → ἐνέρους</span>, <span lang="grc">μέτε → μήτε</span>, <span lang="grc">νεουογὸν → νεουργὸν</span> 교정</td>
+                <td class="col-loc">387c1, 488b5, 495e6</td>
               </tr>
               <tr>
                 <td class="col-desc"><strong>고유명사:</strong> 8곳 대문자화 (<span lang="grc">Ἀφροδίτης, Μούσας, Ἔρωτα</span> 각 1곳; <span lang="grc">Ἀνάγκης</span> 5곳)</td>
@@ -1269,7 +1269,7 @@
         </div>
 
         <div class="note-banner">
-          <strong>검증 원칙:</strong> 모든 원문 교정과 행 번호 수정은 John Burnet의 Oxford Classical Texts 6책 원판 PDF를 직접 대조해 확정했으며, 자동화 스크립트(<a href="https://github.com/classicaholic/Plato/blob/main/inject_burnet_lines_to_xml.py" target="_blank" rel="noopener noreferrer"><code>inject_burnet_lines_to_xml.py</code></a>, <a href="https://github.com/classicaholic/Plato/blob/main/xml_to_html_plato.py" target="_blank" rel="noopener noreferrer"><code>xml_to_html_plato.py</code></a>)와 수동 잠금 파일(<a href="https://github.com/classicaholic/Plato/blob/main/manual_pdf_overrides.json" target="_blank" rel="noopener noreferrer"><code>manual_pdf_overrides.json</code></a>)을 통해 동일한 판본(<code>v.2026.12.22</code>)을 100% 재현할 수 있습니다. 원본 Perseus XML 대비 비공백 문자 차이는 의도된 핵심 원문 교정 203건(27편 — 탈락 어절 4건, 단어·철자 오류 16건, 기식·악센트 35건, 고유명사 122건, 구두점 오류 3건, 잔여 문자 제거 19건, <em>Apology</em> 말줄임표 4건), 특수기호 통일 511건(아포스트로피 510건[<em>Phaedo</em> 509·<em>Meno</em> 1; <code>’</code>/<code>᾽</code> → <code>ʼ</code> U+02BC] 및 <em>Ion</em> 539b3 이중 하이픈 <code>-- → —</code> 1건), 그리고 <code>&lt;bibl&gt;</code> 인용 출처 정규화 14건(6편) 외 0건으로 검증되었으며, 별도로 누락 공백 복원 7건(4편 — <em>Philebus</em> 1·<em>Theaetetus</em> 1·<em>Charmides</em> 1·<em>Protagoras</em> 4)과 TEI 구조 정비 9건(절 경계 6·태그 정비 3[<em>Cratylus</em> 1·<em>Sophist</em> 1·<em>Charmides</em> 1])을 적용했습니다. 행번호 주입 시 인쇄본 줄 끝에서 하이픈으로 갈린 단어는 스테파누스 경계와의 일관성과 단어 검색 편의를 위해 기본적으로 앞줄에 붙이되, 다음 줄이 그 잘린 조각 하나로만 끝나는 예외적인 경우에는 행번호가 사라지지 않도록 뒷줄에 배정하는 원칙을 적용했습니다.
+          <strong>검증 원칙:</strong> 모든 원문 교정과 행 번호 수정은 John Burnet의 Oxford Classical Texts 6책 원판 PDF를 직접 대조해 확정했으며, 자동화 스크립트(<a href="https://github.com/classicaholic/Plato/blob/main/inject_burnet_lines_to_xml.py" target="_blank" rel="noopener noreferrer"><code>inject_burnet_lines_to_xml.py</code></a>, <a href="https://github.com/classicaholic/Plato/blob/main/xml_to_html_plato.py" target="_blank" rel="noopener noreferrer"><code>xml_to_html_plato.py</code></a>)와 수동 잠금 파일(<a href="https://github.com/classicaholic/Plato/blob/main/manual_pdf_overrides.json" target="_blank" rel="noopener noreferrer"><code>manual_pdf_overrides.json</code></a>)을 통해 동일한 판본(<code>v.2026.12.26</code>)을 100% 재현할 수 있습니다. 원본 Perseus XML 대비 비공백 문자 차이는 의도된 핵심 원문 교정 204건(27편 — 탈락 어절 4건, 단어·철자 오류 17건, 기식·악센트 35건, 고유명사 122건, 구두점 오류 3건, 잔여 문자 제거 19건, <em>Apology</em> 말줄임표 4건), 특수기호 통일 511건(아포스트로피 510건[<em>Phaedo</em> 509·<em>Meno</em> 1; <code>’</code>/<code>᾽</code> → <code>ʼ</code> U+02BC] 및 <em>Ion</em> 539b3 이중 하이픈 <code>-- → —</code> 1건), 그리고 <code>&lt;bibl&gt;</code> 인용 출처 정규화 14건(6편) 외 0건으로 검증되었으며, 별도로 누락 공백 복원 7건(4편 — <em>Philebus</em> 1·<em>Theaetetus</em> 1·<em>Charmides</em> 1·<em>Protagoras</em> 4)과 TEI 구조 정비 9건(절 경계 6·태그 정비 3[<em>Cratylus</em> 1·<em>Sophist</em> 1·<em>Charmides</em> 1])을 적용했습니다. 행번호 주입 시 인쇄본 줄 끝에서 하이픈으로 갈린 단어는 스테파누스 경계와의 일관성과 단어 검색 편의를 위해 기본적으로 앞줄에 붙이되, 다음 줄이 그 잘린 조각 하나로만 끝나는 예외적인 경우에는 행번호가 사라지지 않도록 뒷줄에 배정하는 원칙을 적용했습니다.
         </div>
       </section>
 
